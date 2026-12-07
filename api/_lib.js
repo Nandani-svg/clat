@@ -160,10 +160,35 @@ function weekKey(now = Date.now()) {
   return 'lb:' + t.toISOString().slice(0, 10);
 }
 
+// Case points behind the advocate ranks: 10 per finished topic, 2 per watched lecture, 3 per known maxim.
+function casePoints(done) {
+  let p = 0;
+  for (const k of Object.keys(done || {})) p += k.startsWith('v:') ? 2 : k.startsWith('m:') ? 3 : 10;
+  return p;
+}
+
+// Points for a set of users, read from the stored totals; anyone saved before ranks existed is worked out once.
+async function pointsOf(users) {
+  const list = [...new Set(users)];
+  if (!list.length) return {};
+  const vals = (await redis('MGET', ...list.map(u => 'pts:' + u))) || [];
+  const out = {};
+  for (let i = 0; i < list.length; i++) {
+    let v = vals[i];
+    if (v === null || v === undefined) {
+      const raw = await redis('GET', 'prog:' + list[i]);
+      v = casePoints(raw ? JSON.parse(raw) : {});
+      await redis('SET', 'pts:' + list[i], String(v));
+    }
+    out[list[i]] = +v;
+  }
+  return out;
+}
+
 const isAdmin = user => String(process.env.ADMIN_USERS || '').toLowerCase().split(',').map(s => s.trim()).includes(user);
 
 module.exports = {
-  weekKey, isAdmin,
+  weekKey, isAdmin, casePoints, pointsOf,
   HttpError, storage, redis, hashPassword, verifyPassword, dummyHash, cleanUsername, checkPassword,
   createSession, currentUser, endSession, clientIp, overLimit, body, route,
 };

@@ -31,6 +31,7 @@ function render(){
   for(const d of app.querySelectorAll('details[open]'))open.add(d.dataset.id);
   const nt=TOP.filter(fin).length,nv=ALLV.filter(seen).length;
   drawScore();
+  drawStanding(false);
   document.getElementById('tot').innerHTML=`<b>${nt} of ${TOP.length}</b> topics finished and <b>${nv} of ${ALLV.length}</b> lectures watched.`;
   const q=qEl.value.trim().toLowerCase();
   app.innerHTML=Object.keys(SEC).map(s=>{
@@ -49,7 +50,44 @@ let remote=null,saving=false,dirty=false,tm;
 const $=id=>document.getElementById(id);
 const syncEl=$('sync');
 const setSync=k=>syncEl.textContent={ok:'Your marks are saved to your account, so every device you sign in on shows the same progress.',claude:'Your marks are saved to your Claude account, so your phone and laptop show the same progress.',local:'Ticks are saved in this browser on this device.',err:'Couldn’t reach your account just now. Your marks are kept on this device and will save when the connection is back.',slow:'Connecting to your account…'}[k];
-function persist(){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}dirty=true;clearTimeout(tm);tm=setTimeout(flush,600)}
+function persist(){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}dirty=true;clearTimeout(tm);tm=setTimeout(flush,600);drawStanding(true)}
+
+// ---- advocate ranks ----
+const RANKS=[{key:'intern',name:'Law Intern',min:0},{key:'junior',name:'Junior Advocate',min:150},{key:'senior',name:'Senior Advocate',min:400},{key:'judge',name:'Judge',min:700}];
+const EMBLEM={
+  intern:'<path d="M32 74q14-6 28 0q14-6 28 0V52q-14-6-28 0q-14-6-28 0z"/><path d="M60 52v22"/><path d="M60 28l-6 12 6 7 6-7z"/><path d="M60 36v8"/>',
+  junior:'<path d="M46 36q14 9 28 0"/><path d="M36 46l10-10 14 14 14-14 10 10"/><path d="M55 50v26h5V50M60 50v26h5V50"/>',
+  senior:'<path d="M60 22l1.8 4 4.2.4-3.2 2.8 1 4.2L60 31l-3.8 2.4 1-4.2-3.2-2.8 4.2-.4z"/><path d="M50 40l10 6 10-6 12 8 6 30H32l6-30z"/><path d="M57 46v14M63 46v14"/><path d="M44 54l-4 24M76 54l4 24"/>',
+  judge:'<path d="M60 30v48M48 80h24M36 40h48"/><circle cx="60" cy="29" r="2"/><path d="M36 40l-8 18M36 40l8 18M84 40l-8 18M84 40l8 18"/><path d="M27 58q9 8 18 0M75 58q9 8 18 0"/>'};
+const DOTS=Array.from({length:40},(_,i)=>{const a=i/40*Math.PI*2;return `<circle cx="${(60+46.5*Math.cos(a)).toFixed(2)}" cy="${(60+46.5*Math.sin(a)).toFixed(2)}" r="0.9" fill="currentColor" stroke="none"/>`}).join('');
+function seal(key,sw=2.2){
+  let rings='<circle cx="60" cy="60" r="56"/>';
+  if(key!=='intern')rings+='<circle cx="60" cy="60" r="51" stroke-width="1"/>';
+  if(key==='senior')rings+='<circle cx="60" cy="60" r="46" stroke-width="1.2" stroke-dasharray="0.1 4.2"/>';
+  if(key==='judge')rings+=DOTS+'<circle cx="60" cy="60" r="42" stroke-width="1"/>';
+  return `<svg class="seal" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${rings}<g>${EMBLEM[key]}</g></svg>`;
+}
+const casePoints=d=>Object.keys(d||{}).reduce((p,k)=>p+(k.startsWith('v:')?2:k.startsWith('m:')?3:10),0);
+const rankFor=p=>{let r=RANKS[0];for(const x of RANKS)if(p>=x.min)r=x;return r};
+const rankTag=p=>{const r=rankFor(p||0),t=document.createElement('span');t.className='rtag rk-'+r.key;t.innerHTML=seal(r.key,5)+esc(r.name);return t};
+let shownRank=null,topRank=-1,promoT=0;
+function drawStanding(acted){
+  const box=$('standing');if(!box||remote?.kind!=='ok'){if(box)box.hidden=true;return}
+  const p=casePoints(S.done),r=rankFor(p),i=RANKS.indexOf(r),next=RANKS[i+1];
+  box.hidden=false;
+  // A promotion note appears only the first time a rank is reached, and only from the student's own action.
+  const promoted=acted&&topRank>=0&&i>topRank;
+  const nx=$('snext');
+  if(shownRank!==r){box.className='standing rk-'+r.key+(promoted?' up':'');$('sseal').innerHTML=seal(r.key);$('sname').textContent=r.name;if(!promoted){clearTimeout(promoT);nx.classList.remove('promo')}}
+  shownRank=r;topRank=Math.max(topRank,i);
+  $('spts').textContent=plural(p,'case point');
+  $('sbar').style.width=(next?Math.min(100,(p-r.min)/(next.min-r.min)*100):100)+'%';
+  const rest=next?`${next.min-p} more to ${next.name}`:'The highest rank on the board';
+  if(promoted){clearTimeout(promoT);nx.classList.add('promo');nx.textContent=`Promoted to ${r.name}.`;promoT=setTimeout(()=>{nx.classList.remove('promo');nx.textContent=rest},5000)}
+  else if(!nx.classList.contains('promo'))nx.textContent=rest;
+}
+
+
 async function flush(){if(!remote||saving||!dirty)return;saving=true;dirty=false;try{await remote({...S.done});setSync(remote.kind)}catch(e){if(e.status===401){signedOut('You were signed out. Sign in again to keep saving your progress.');return}setSync('err');dirty=true}saving=false;if(dirty)tm=setTimeout(flush,3000)}
 app.addEventListener('click',e=>{const b=e.target.closest('.chk');if(!b)return;const k=b.dataset.t||'v:'+b.dataset.v,d={...S.done};if(d[k])delete d[k];else{d[k]=b.dataset.t?today():true;if(b.dataset.t)justStamped=k}S={done:d};persist();render();
   const again=app.querySelector(b.dataset.t?`.box[data-t="${b.dataset.t}"]`:`.ring[data-v="${b.dataset.v}"]`);if(again)again.focus()});
@@ -92,6 +130,7 @@ async function startUser(user){
     else{const g=load(GUEST);const merged={...g,...S.done};if(Object.keys(merged).length){S={done:merged};persist();render()}}
     setSync('ok');
   }catch(e){if(e.status===401)return signedOut('Your session ended. Sign in again.');setSync('err')}
+  shownRank=null;topRank=-1;drawStanding(false);
   chat.poll(true);
 }
 let mode='in';
@@ -107,6 +146,7 @@ function setMode(m){
 function signedOut(msg){
   remote=null;clearTimeout(tm);dirty=false;saving=false;
   $('board').hidden=true;$('acct').hidden=true;$('auth').hidden=false;$('facts').hidden=false;document.body.classList.remove('in');setCase(null);
+  $('standing').hidden=true;shownRank=null;topRank=-1;
   showTab('syl');chat.msgs=[];chat.seen=null;chat.drawnMax=0;clearTimeout(chat.timer);$('msgs').textContent='';$('newc').hidden=true;
   $('pw').value='';$('pw2').value='';$('aerr').textContent=msg||'';
   $('un').focus();
@@ -288,7 +328,7 @@ const chat={msgs:[],seen:null,me:'',admin:false,timer:null,busy:false,
     clearTimeout(this.timer);
     if(remote?.kind!=='ok'||$('board').hidden)return;
     if(!now&&document.hidden){this.timer=setTimeout(()=>this.poll(),30000);return}
-    if(!this.busy){this.busy=true;try{const r=await api('chat');this.me=r.me;this.admin=r.admin;this.update(r.msgs);if(tab==='chat')$('cerr').textContent=''}
+    if(!this.busy){this.busy=true;try{const r=await api('chat');this.me=r.me;this.admin=r.admin;this.pts=r.pts||{};this.update(r.msgs);if(tab==='chat')$('cerr').textContent=''}
       catch(e){if(e.status===401)return signedOut('Your session ended. Sign in again.');if(tab==='chat')$('cerr').textContent='Couldn’t load new messages. Retrying…'}
       this.busy=false}
     this.timer=setTimeout(()=>this.poll(),tab==='chat'?8000:60000);
@@ -312,7 +352,7 @@ const chat={msgs:[],seen:null,me:'',admin:false,timer:null,busy:false,
       const h=document.createElement('div');h.className='mh';
       const u=document.createElement('span');u.className='mu';u.textContent=m.u===this.me?'You':m.u;
       const t=document.createElement('time');t.className='mt';t.dateTime=new Date(m.ts).toISOString();t.textContent=fmtTime(m.ts);
-      h.append(u,t);
+      h.append(u,rankTag(m.u===this.me?casePoints(S.done):this.pts[m.u]),t);
       const acts=document.createElement('span');acts.className='acts';
       if(m.u===this.me||this.admin)acts.append(this.btn('Delete','delete',m));
       if(this.admin&&m.u!==this.me)acts.append(this.btn('Mute '+m.u,'mute',m));
@@ -331,6 +371,7 @@ const chat={msgs:[],seen:null,me:'',admin:false,timer:null,busy:false,
 };
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tab==='chat')chat.poll(true)});
 const ct=$('ct');
+if(matchMedia('(max-width: 640px)').matches)ct.placeholder='Ask a doubt…';
 const fitCt=()=>{ct.style.height='auto';ct.style.height=Math.min(ct.scrollHeight+3,160)+'px';$('ccount').textContent=ct.value.length>400?`${500-ct.value.length} characters left`:''};
 ct.addEventListener('input',fitCt);
 ct.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('chatf').requestSubmit()}});
@@ -352,7 +393,7 @@ async function loadBoard(){
     const ol=document.createElement('ol');
     r.top.forEach((x,i)=>{const li=document.createElement('li');if(x.u===r.me.u)li.className='me';
       const rk=document.createElement('span');rk.className='rk';rk.textContent=i+1;
-      const nm=document.createElement('span');nm.className='nm';nm.textContent=x.u===r.me.u?x.u+' (you)':x.u;
+      const nm=document.createElement('span');nm.className='nm';const nn=document.createElement('span');nn.textContent=x.u===r.me.u?x.u+' (you)':x.u;nm.append(nn,rankTag(x.u===r.me.u?casePoints(S.done):(r.pts||{})[x.u]));
       const n=document.createElement('span');n.className='n';n.textContent=plural(x.n,'topic');
       li.append(rk,nm,n);ol.append(li)});
     box.append(ol);

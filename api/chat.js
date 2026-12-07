@@ -14,7 +14,8 @@ module.exports = L.route(['GET', 'POST'], async req => {
 
   if (req.method === 'GET') {
     const raw = (await L.redis('LRANGE', KEY, 0, SHOW - 1)) || [];
-    return { msgs: raw.map(r => JSON.parse(r)).reverse(), me: user, admin };
+    const msgs = raw.map(r => JSON.parse(r)).reverse();
+    return { msgs, me: user, admin, pts: await L.pointsOf(msgs.map(m => m.u)) };
   }
 
   const b = L.body(req);

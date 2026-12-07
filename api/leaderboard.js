@@ -10,5 +10,5 @@ module.exports = L.route(['GET'], async req => {
   for (let i = 0; i < flat.length; i += 2) if (+flat[i + 1] > 0) top.push({ u: flat[i], n: +flat[i + 1] });
   const n = +(await L.redis('ZSCORE', wk, user)) || 0;
   const rank = n > 0 ? (await L.redis('ZREVRANK', wk, user)) + 1 : null;
-  return { top, me: { u: user, n, rank } };
+  return { top, me: { u: user, n, rank }, pts: await L.pointsOf([user, ...top.map(t => t.u)]) };
 });

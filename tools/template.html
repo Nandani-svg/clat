@@ -34,6 +34,21 @@ h1{font-size:clamp(42px,8.4vw,78px);line-height:.98;text-wrap:balance;overflow-w
 h1 .v{color:var(--tape)}
 .due{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:baseline;margin-top:14px;color:var(--mute)}
 .due b{background:var(--hl);color:#16181d;padding:1px 8px;font-weight:700}
+/* advocate ranks: fine-line seals in one ink each (lighter inks in dark mode) */
+.rk-intern{--rk:light-dark(#4f6b5e,#9cc4b0)}.rk-junior{--rk:light-dark(#5a2d91,#c3a6f2)}.rk-senior{--rk:light-dark(#3b1e66,#a993e0)}.rk-judge{--rk:light-dark(#7a5200,#e0b45a)}
+.seal{display:block;color:var(--rk);flex:none}
+.standing{display:flex;gap:14px;align-items:center;margin-top:18px;max-width:420px}
+.standing .seal{width:52px;height:52px;transition:opacity .3s}
+.stext{flex:1}.stext p{margin:0}
+.sname{font:700 19px/1.2 "Zilla Slab",serif;color:var(--rk)}
+.spts{font-size:14px;color:var(--mute)}
+.sline{height:2px;background:var(--line);margin:7px 0 5px}.sline i{display:block;height:100%;width:0;background:var(--rk);transition:width .6s}
+.snext{font-size:13.5px;color:var(--mute)}
+.snext.promo{color:var(--rk);font-weight:600}
+.standing.up .seal{animation:sealin .5s ease-out}
+@keyframes sealin{from{opacity:0;transform:scale(.85)}}
+.rtag{display:inline-flex;align-items:center;gap:5px;font:600 12px/1.6 "Hanken Grotesk",sans-serif;color:var(--rk);border:1px solid color-mix(in srgb,var(--rk) 45%,transparent);border-radius:20px;padding:0 8px 0 3px;white-space:nowrap}
+.rtag .seal{width:15px;height:15px}
 
 /* tabs as file dividers sitting on the sheet */
 .tabs{display:flex;gap:6px;align-items:flex-end}
@@ -177,7 +192,7 @@ mark{background:var(--hl);color:#16181d;padding:0 1px}
 .lb .rk{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 19px "Zilla Slab",serif;color:var(--violet);border:2px dashed var(--line)}
 .lb li:nth-child(1) .rk{background:var(--violet);color:var(--on-v);border:3px double var(--sheet);box-shadow:0 0 0 2px var(--violet)}
 .lb li:nth-child(2) .rk,.lb li:nth-child(3) .rk{border:2px solid var(--violet)}
-.lb .nm{font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.lb .nm{font-weight:600;font-size:17px;overflow-wrap:anywhere;display:grid;justify-items:start;gap:3px}
 .lb .n{font-size:15px;color:var(--mute);white-space:nowrap}
 .lb li.me{background:light-dark(#fff3a6,#2d2540)}
 .lb .you{margin:20px 0 0;font-size:16px}
@@ -260,6 +275,7 @@ footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 <p class="im">In the matter of</p>
 <h1 id="case">You <span class="v">v.</span> CLAT 2028</h1>
 <p class="due" id="due" hidden><b id="days"></b><span id="duetxt"></span></p>
+<div class="standing" id="standing" hidden><span class="sseal" id="sseal"></span><div class="stext"><p class="sname" id="sname"></p><p class="spts" id="spts"></p><div class="sline"><i id="sbar"></i></div><p class="snext" id="snext" aria-live="polite"></p></div></div>
 </header>
 
 <section class="auth" id="auth" hidden aria-labelledby="authh">

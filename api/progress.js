@@ -23,6 +23,7 @@ module.exports = L.route(['GET', 'PUT'], async req => {
   const prevRaw = await L.redis('GET', 'prog:' + user);
   const delta = topics(done) - topics(prevRaw ? JSON.parse(prevRaw) : {});
   await L.redis('SET', 'prog:' + user, JSON.stringify(done));
+  await L.redis('SET', 'pts:' + user, String(L.casePoints(done)));
   // Weekly leaderboard: topics finished minus topics un-finished, so ticking and unticking gains nothing.
   if (delta) {
     const wk = L.weekKey();
