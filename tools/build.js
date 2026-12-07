@@ -38,4 +38,5 @@ const ids = { topics: D.TOP.map(t => t.id), videos: [...new Set(D.TOP.flatMap(t 
 fs.writeFileSync(__dirname + '/../api/_ids.json', JSON.stringify(ids) + '\n');
 const ver = require('crypto').createHash('sha256').update(fs.readFileSync(out + 'app.js')).update(fs.readFileSync(out + 'index.html')).digest('hex').slice(0, 12);
 fs.writeFileSync(out + 'sw.js', fs.readFileSync(__dirname + '/sw.template.js', 'utf8').replace('/*VERSION*/', ver));
-console.log('built', D.TOP.length, 'topics,', MX.cards.length, 'maxims');
+const pages = require('./pages.js')(D, MX, out);
+console.log('built', D.TOP.length, 'topics,', MX.cards.length, 'maxims,', pages, 'public pages');

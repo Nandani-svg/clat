@@ -135,7 +135,7 @@ function drawDue(){
   $('duetxt').textContent='Exam expected Sunday 5 December 2027 (date not announced yet)';
 }
 function showBoard(who){
-  $('auth').hidden=true;$('board').hidden=false;$('facts').hidden=true;document.body.classList.add('in');setCase(who);drawDue();
+  $('auth').hidden=true;$('board').hidden=false;$('facts').hidden=true;$('explore').hidden=true;document.body.classList.add('in');setCase(who);drawDue();
   $('tabs').hidden=!who;if(!who)showTab('syl');
   $('acct').hidden=!who;if(who){$('who').textContent='Signed in as ';const b=document.createElement('b');b.textContent=who;$('who').append(b)}
   render();
@@ -158,7 +158,7 @@ async function startUser(user){
 const SIGNIN={unavailable:'Google sign-in isn’t set up on this site yet. Try again later.',busy:'Too many sign-in attempts from here. Wait a few minutes and try again.',cancelled:'Google sign-in was cancelled. Try again whenever you’re ready.',expired:'That sign-in took too long. Continue with Google again.',unverified:'That Google account’s email isn’t verified. Verify it with Google, or use a different account.',error:'Google sign-in didn’t work. Try again.'};
 function signedOut(msg){
   remote=null;clearTimeout(tm);dirty=false;saving=false;
-  $('board').hidden=true;$('acct').hidden=true;$('auth').hidden=false;$('facts').hidden=false;document.body.classList.remove('in');setCase(null);
+  $('board').hidden=true;$('acct').hidden=true;$('auth').hidden=false;$('facts').hidden=false;$('explore').hidden=false;document.body.classList.remove('in');setCase(null);
   $('standing').hidden=true;shownRank=null;topRank=-1;
   showTab('syl');chat.msgs=[];chat.seen=null;chat.drawnMax=0;clearTimeout(chat.timer);$('msgs').textContent='';$('newc').hidden=true;
   $('gstep').hidden=false;$('pick').hidden=true;$('aerr').textContent=msg||'';$('delacct').hidden=true;

@@ -1,0 +1,40 @@
+/* Public pages (syllabus, topics, maxims): the board's case-file look, readable without signing in. */
+:root{color-scheme:light dark;--paper:light-dark(#eef3ea,#14161a);--sheet:light-dark(#fff,#1d2026);--ink:light-dark(#16181d,#eceef1);--mute:light-dark(#5e6470,#9ba1ab);--line:light-dark(#dbe2d6,#333842);--violet:light-dark(#5a2d91,#bb9ef2);--vtint:light-dark(#efe8f7,#2a2338);--tape:light-dark(#c8203a,#ff7486);--on-v:light-dark(#fff,#14161a)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+a{color:var(--violet)}
+.page{max-width:900px;margin:auto;padding:0 max(4vw,16px)}
+.top{display:flex;gap:8px 20px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{font:700 19px "Zilla Slab",serif;color:var(--tape);text-decoration:none}
+.top nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:15px}
+.top nav a{color:var(--ink);text-decoration:none}.top nav a:hover{text-decoration:underline}
+.top nav .go{background:var(--violet);color:var(--on-v);padding:7px 14px;border-radius:8px;font-weight:600}
+main{background:var(--sheet);border-radius:12px;padding:34px clamp(18px,4.6vw,44px) 40px;margin:6px 0 26px}
+h1,h2{font-family:"Zilla Slab",Georgia,serif;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+h1{font-size:clamp(32px,6vw,48px);margin:4px 0 14px}
+h2{font-size:clamp(23px,3.4vw,28px);margin:0 0 6px}
+.kicker{color:var(--tape);font-weight:700;margin:0}
+.lead{color:var(--mute);font-size:18px;max-width:68ch;margin:0 0 10px}
+.crumbs{font-size:14.5px;color:var(--mute)}.crumbs a{color:var(--mute)}
+.part{padding-top:30px;scroll-margin-top:16px}
+.part .rn{color:var(--tape);font:700 15px "Hanken Grotesk",sans-serif;margin-right:8px;vertical-align:4px}
+.meta{color:var(--mute);margin:0 0 8px;font-size:15px}
+.tl,.lec,.cov{list-style:none;margin:0;padding:0}
+.tl li,.lec li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.tl li span,.lec li span{color:var(--mute);font-size:14.5px;white-space:nowrap}
+.tl a{font-weight:600;text-decoration:none;color:var(--ink)}.tl a:hover{color:var(--violet);text-decoration:underline}
+.two{display:grid;gap:24px;margin-top:24px}
+@media(min-width:760px){.two{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px}}
+.cov li{padding:5px 0 5px 18px;position:relative}.cov li::before{content:"";position:absolute;left:0;top:.8em;width:7px;height:7px;border-radius:50%;background:var(--tape)}
+.more{font-size:15px}
+.cta{margin:34px 0 6px;background:var(--vtint);border-radius:12px;padding:20px 22px;display:flex;gap:16px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta p{margin:0;max-width:56ch}
+.btn{background:var(--violet);color:var(--on-v);font:700 17px "Zilla Slab",serif;text-decoration:none;padding:12px 22px;border-radius:8px;white-space:nowrap}
+.pn{display:flex;justify-content:space-between;gap:16px;margin-top:22px;font-weight:600}.pn a{text-decoration:none}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.toc a{background:var(--paper);color:var(--ink);text-decoration:none;border-radius:20px;padding:6px 13px;font-size:14.5px;font-weight:600}
+.mx{margin:6px 0 0}.mx>div{padding:14px 0;border-bottom:1px solid var(--line)}
+.mx dt{font:700 21px "Zilla Slab",serif}.mx dt i{font:400 15px "Hanken Grotesk",sans-serif;color:var(--mute);margin-left:6px}
+.mx dd{margin:4px 0 0}.mx dd p{margin:2px 0}.mx .ex,.mx .src{font-size:15.5px}.mx b{color:var(--tape);font-weight:700}
+footer{padding:8px 0 50px;color:var(--mute);font-size:15px}footer b{color:var(--ink)}
+:focus-visible{outline:2.5px solid var(--violet);outline-offset:2px}
