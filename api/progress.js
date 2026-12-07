@@ -16,6 +16,15 @@ module.exports = L.route(['GET', 'PUT'], async req => {
   const keys = Object.keys(d);
   if (keys.length > 2000 || !keys.every(k => KEY.test(k) && d[k] === true)) throw new L.HttpError(400, 'Invalid checklist.');
   const done = Object.fromEntries(keys.map(k => [k, true]));
+  const topics = o => Object.keys(o).filter(k => !k.startsWith('v:')).length;
+  const prevRaw = await L.redis('GET', 'prog:' + user);
+  const delta = topics(done) - topics(prevRaw ? JSON.parse(prevRaw) : {});
   await L.redis('SET', 'prog:' + user, JSON.stringify(done));
+  // Weekly leaderboard: topics finished minus topics un-finished, so ticking and unticking gains nothing.
+  if (delta) {
+    const wk = L.weekKey();
+    await L.redis('ZINCRBY', wk, delta, user);
+    await L.redis('EXPIRE', wk, 60 * 60 * 24 * 21);
+  }
   return { ok: true };
 });

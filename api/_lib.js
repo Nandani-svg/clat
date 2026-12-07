@@ -153,7 +153,17 @@ const route = (methods, fn) => async (req, res) => {
   }
 };
 
+// Leaderboard key for the current week. Weeks start on Monday, Indian time.
+function weekKey(now = Date.now()) {
+  const t = new Date(now + 5.5 * 3600e3);
+  t.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7));
+  return 'lb:' + t.toISOString().slice(0, 10);
+}
+
+const isAdmin = user => String(process.env.ADMIN_USERS || '').toLowerCase().split(',').map(s => s.trim()).includes(user);
+
 module.exports = {
+  weekKey, isAdmin,
   HttpError, storage, redis, hashPassword, verifyPassword, dummyHash, cleanUsername, checkPassword,
   createSession, currentUser, endSession, clientIp, overLimit, body, route,
 };

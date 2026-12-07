@@ -126,6 +126,78 @@ footer p{margin:0;max-width:70ch}footer b{color:var(--ink);font-weight:650}
 :focus-visible{outline:2px solid var(--pen);outline-offset:2px}
 mark{background:var(--tint);color:inherit;box-shadow:0 2px 0 var(--form)}
 [hidden]{display:none!important}
+body.in .instr{display:none}
+body.in h1{font-size:clamp(28px,4.6vw,40px);margin:10px 0 18px}
+
+/* tabs: printed like the section strip on a form */
+.tabs{display:flex;border:1.5px solid var(--form);margin:0 0 26px}
+.tabs button{flex:1;font:700 16px Archivo,sans-serif;font-stretch:88%;color:var(--form);background:none;border:0;padding:11px 8px;min-height:48px;cursor:pointer;display:flex;gap:8px;justify-content:center;align-items:center}
+.tabs button+button{border-left:1.5px solid var(--form)}
+.tabs button[aria-selected=true]{background:var(--form);color:var(--paper)}
+.tabs button:not([aria-selected=true]):hover{background:var(--tint)}
+.tabs .new{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--pen);color:var(--pen-ink);font-size:12px;line-height:20px;font-stretch:100%}
+
+/* score: one big ring for the whole sheet, a small ring per part */
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 34px;align-items:center;margin:0 0 30px}
+.ringv{display:block;transform:rotate(-90deg)}
+.ringv .trk{stroke:var(--line)}
+.ringv .val{stroke:var(--pen);stroke-linecap:round;transition:stroke-dasharray .9s cubic-bezier(.3,.7,.2,1)}
+.big{position:relative;width:150px;height:150px}
+.big .pct,.small .pct{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.big .pct b{font:850 40px/1 Archivo,sans-serif;font-stretch:115%;letter-spacing:-.03em;color:var(--pen)}
+.big .pct span{font-size:12.5px;font-stretch:80%;color:var(--mute);margin-top:4px}
+.parts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.parts a{display:grid;justify-items:center;gap:8px;text-decoration:none;padding:4px 0}
+.small{position:relative;width:64px;height:64px}
+.small .pct b{font:750 15px/1 Archivo,sans-serif;color:var(--ink)}
+.parts .lbl{font:600 13.5px/1.2 Archivo,sans-serif;font-stretch:80%;color:var(--form);text-align:center}
+.parts a:hover .lbl{text-decoration:underline;text-underline-offset:3px}
+.parts .sub{font-size:12px;color:var(--mute);margin-top:-4px}
+
+/* study room */
+.room{border:1.5px solid var(--form)}
+.room header{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;align-items:baseline;background:var(--tint);padding:12px 16px;border-bottom:1.5px solid var(--form)}
+.room header h2{font-size:22px}
+.room header p{margin:0;font-size:14px;color:var(--mute)}
+#msgs{list-style:none;margin:0;padding:6px 16px;height:min(56vh,520px);overflow-y:auto;overscroll-behavior:contain}
+.msg{padding:10px 0 10px 14px;border-bottom:1px solid var(--line);position:relative}
+.msg.me::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;background:var(--pen)}
+.msg .mh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.msg .mu{font:700 14.5px Archivo,sans-serif;font-stretch:80%;color:var(--form)}
+.msg.me .mu{color:var(--pen)}
+.msg .mt{font-size:12.5px;color:var(--mute)}
+.msg .mx{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px}
+.msg .acts{margin-left:auto;display:flex;gap:14px}
+.msg .acts button{border:0;background:none;padding:6px 0;font:13px Archivo,sans-serif;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.msg .acts button:hover{color:var(--form)}
+.day{text-align:center;font:600 12.5px Archivo,sans-serif;font-stretch:80%;color:var(--form);padding:14px 0 4px;list-style:none}
+.roomempty{color:var(--mute);padding:30px 0;text-align:center;list-style:none}
+#chatf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 16px;border-top:1.5px solid var(--form);align-items:end}
+#ct{font:16px/1.45 Archivo,sans-serif;color:var(--pen);background:var(--tint);border:1.5px solid var(--line);border-radius:0;padding:10px 12px;min-height:48px;max-height:160px;resize:vertical;outline:0}
+#ct:focus{border-color:var(--form)}
+.chatfoot{display:flex;justify-content:space-between;gap:10px;padding:0 16px 12px;font-size:13px;color:var(--mute)}
+.chatfoot .err{color:var(--form);font-weight:600}
+
+/* leaderboard */
+.lb h2{font-size:22px;margin-bottom:4px}
+.lb .sub{margin:0 0 16px;color:var(--mute);font-size:14.5px}
+.lb ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.lb li{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.lb .rk{font:800 20px Archivo,sans-serif;font-stretch:75%;color:var(--form)}
+.lb li:nth-child(-n+3) .rk{color:var(--pen)}
+.lb .nm{font-weight:600;overflow-wrap:anywhere}
+.lb .n{font-size:14.5px;color:var(--mute);white-space:nowrap}
+.lb li.me{background:var(--tint);box-shadow:-10px 0 0 var(--tint),10px 0 0 var(--tint)}
+.lb .you{margin:18px 0 0;font-size:15.5px}
+.lb .you b{color:var(--pen)}
+@media(max-width:600px){
+ .score{grid-template-columns:1fr;justify-items:center}
+ .parts{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:100%}
+ .small{width:54px;height:54px}.parts .sub{display:none}
+ .tabs button{font-size:15px;padding:10px 4px}
+ #chatf{padding:10px}#msgs{padding:4px 12px}.room header{padding:10px 12px}
+}
+@media(prefers-reduced-motion:reduce){.ringv .val{transition:none}}
 @media(max-width:600px){
  .crow{grid-template-columns:2em minmax(0,1fr) auto}.crow .dots{grid-column:2/4;grid-row:2}
  summary{grid-template-columns:minmax(0,1fr);position:relative;padding-right:30px}.code{display:none}
@@ -155,10 +227,29 @@ mark{background:var(--tint);color:inherit;box-shadow:0 2px 0 var(--form)}
 </section>
 
 <div id="board" hidden>
+<nav class="tabs" role="tablist" aria-label="Board sections" id="tabs">
+<button role="tab" id="t-syl" aria-controls="p-syl" aria-selected="true" data-tab="syl">Syllabus</button>
+<button role="tab" id="t-chat" aria-controls="p-chat" aria-selected="false" data-tab="chat" tabindex="-1">Study room <span class="new" id="newc" hidden></span></button>
+<button role="tab" id="t-lb" aria-controls="p-lb" aria-selected="false" data-tab="lb" tabindex="-1">Leaderboard</button>
+</nav>
+<div role="tabpanel" id="p-syl" aria-labelledby="t-syl">
+<div class="score" id="score"></div>
 <p class="tot" id="tot"></p>
 <nav class="contents" aria-label="Contents" id="toc"></nav>
 <div class="tools"><input type="search" id="q" placeholder="Find a topic or lecture, e.g. negligence" aria-label="Find a topic or lecture"><label><input type="checkbox" id="hide"> Hide finished topics</label></div>
 <main id="app"></main>
+</div>
+<div role="tabpanel" id="p-chat" aria-labelledby="t-chat" hidden>
+<section class="room" aria-labelledby="roomh">
+<header><h2 id="roomh">Study room</h2><p>One room for every student on the board. Be kind, and don’t share phone numbers.</p></header>
+<ol id="msgs" aria-live="polite"></ol>
+<form id="chatf"><label class="sr" for="ct" hidden>Message</label><textarea id="ct" rows="1" maxlength="500" placeholder="Ask a doubt or share what you’re studying" aria-label="Message"></textarea><button class="btn" id="csend" type="submit">Send</button></form>
+<div class="chatfoot"><span class="err" id="cerr" role="alert"></span><span id="ccount"></span></div>
+</section>
+</div>
+<div role="tabpanel" id="p-lb" aria-labelledby="t-lb" hidden>
+<section class="lb" aria-labelledby="lbh"><h2 id="lbh">This week’s leaderboard</h2><p class="sub">Topics finished since Monday. The board starts fresh every Monday.</p><div id="lbody"></div></section>
+</div>
 </div>
 <footer>
 <p><b>Lectures</b> are from <a href="https://www.youtube.com/@OriginCLAT">Origin CLAT</a> (Abhyuday Pandey). Where he has no lesson on a topic, the best CLAT lesson from another channel is listed with its channel name under it.</p>

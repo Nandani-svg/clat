@@ -24,6 +24,7 @@ const plural=(n,w)=>n+' '+w+(n===1?'':'s');
 function render(){
   for(const d of app.querySelectorAll('details[open]'))open.add(d.dataset.id);
   const nt=TOP.filter(fin).length,nv=ALLV.filter(seen).length;
+  drawScore();
   document.getElementById('tot').innerHTML=`You’ve finished <b>${nt} of ${TOP.length}</b> topics and watched <b>${nv} of ${ALLV.length}</b> lectures.`;
   document.getElementById('toc').innerHTML=Object.keys(SEC).map(s=>{const ts=inSec(s),d=ts.filter(fin).length;
     return `<a class="crow" href="#sec-${s}"><span class="rn">${RN[s]}</span><span class="nm">${esc(SEC[s][0])}</span><span class="dots" aria-hidden="true">${ts.map(t=>`<i class="${fin(t)?'f':''}"></i>`).join('')}</span><span class="ct">${d} of ${ts.length}</span></a>`}).join('');
@@ -58,7 +59,8 @@ async function api(path,method='GET',body){
   return j;
 }
 function showBoard(who){
-  $('auth').hidden=true;$('board').hidden=false;
+  $('auth').hidden=true;$('board').hidden=false;document.body.classList.add('in');
+  $('tabs').hidden=!who;if(!who)showTab('syl');
   $('acct').hidden=!who;if(who){$('who').textContent='Signed in as ';const b=document.createElement('b');b.textContent=who;$('who').append(b)}
   render();
 }
@@ -71,6 +73,7 @@ async function startUser(user){
     else{const g=load(GUEST);const merged={...g,...S.done};if(Object.keys(merged).length){S={done:merged};persist();render()}}
     setSync('ok');
   }catch(e){if(e.status===401)return signedOut('Your session ended. Sign in again.');setSync('err')}
+  chat.poll(true);
 }
 let mode='in';
 function setMode(m){
@@ -84,7 +87,8 @@ function setMode(m){
 }
 function signedOut(msg){
   remote=null;clearTimeout(tm);dirty=false;saving=false;
-  $('board').hidden=true;$('acct').hidden=true;$('auth').hidden=false;
+  $('board').hidden=true;$('acct').hidden=true;$('auth').hidden=false;document.body.classList.remove('in');
+  showTab('syl');chat.msgs=[];chat.seen=null;clearTimeout(chat.timer);$('msgs').textContent='';$('newc').hidden=true;
   $('pw').value='';$('pw2').value='';$('aerr').textContent=msg||'';
   $('un').focus();
 }
@@ -109,6 +113,123 @@ $('logout').addEventListener('click',async()=>{
   try{localStorage.removeItem(LK)}catch(e){} // don't leave this account's ticks on a shared device
   LK=GUEST;S={done:{}};setMode('in');signedOut('You’re signed out.');
 });
+
+// ---- score rings ----
+const SHORT={E:'English',G:'GK',L:'Legal',R:'Logical',Q:'Quant'};
+const ringSvg=(size,w)=>{const r=(size-w)/2;return `<svg class="ringv" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle class="trk" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke-width="${w}"/><circle class="val" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke-width="${w}" pathLength="100" stroke-dasharray="0 100"/></svg>`};
+let scoreBuilt=false;
+function drawScore(){
+  const el=$('score');
+  if(!scoreBuilt){
+    el.innerHTML=`<div class="big">${ringSvg(150,14)}<div class="pct"><b id="pall">0%</b><span>of the syllabus done</span></div></div>
+    <ul class="parts">${Object.keys(SEC).map(s=>`<li><a href="#sec-${s}"><span class="small">${ringSvg(64,7)}<span class="pct"><b data-p="${s}">0%</b></span></span><span class="lbl">${SHORT[s]||esc(SEC[s][0])}</span><span class="sub" data-n="${s}"></span></a></li>`).join('')}</ul>`;
+    scoreBuilt=true;
+  }
+  const pct=(a,b)=>b?Math.round(a/b*100):0;
+  const set=(ring,p)=>{ring.setAttribute('stroke-dasharray',`${p} 100`);ring.style.opacity=p?1:0};
+  const all=pct(TOP.filter(fin).length,TOP.length);
+  // Draw on the next frame so the rings sweep up from zero the first time, and on every change after.
+  requestAnimationFrame(()=>{
+    set(el.querySelector('.big .val'),all);$('pall').textContent=all+'%';
+    for(const s of Object.keys(SEC)){const ts=inSec(s),d=ts.filter(fin).length,p=pct(d,ts.length);
+      const a=el.querySelector(`[data-p="${s}"]`);set(a.closest('.small').querySelector('.val'),p);a.textContent=p+'%';
+      el.querySelector(`[data-n="${s}"]`).textContent=`${d} of ${ts.length}`;}
+    el.querySelector('.big').setAttribute('aria-label',`${all}% of the syllabus done`);
+  });
+}
+
+// ---- tabs ----
+let tab='syl';
+function showTab(t){
+  tab=t;
+  for(const b of document.querySelectorAll('#tabs [role=tab]')){const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('p-'+b.dataset.tab).hidden=!on}
+  if(t==='chat'){$('newc').hidden=true;chat.poll(true)}
+  if(t==='lb')loadBoard();
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)showTab(b.dataset.tab)});
+$('tabs').addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;const bs=[...document.querySelectorAll('#tabs [role=tab]')];const i=(bs.findIndex(b=>b.dataset.tab===tab)+k+bs.length)%bs.length;showTab(bs[i].dataset.tab);bs[i].focus()});
+
+// ---- study room ----
+const fmtTime=ts=>new Date(ts).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+const dayOf=ts=>{const d=new Date(ts),n=new Date(),y=new Date(Date.now()-864e5);const same=(a,b)=>a.toDateString()===b.toDateString();return same(d,n)?'Today':same(d,y)?'Yesterday':d.toLocaleDateString([], {day:'numeric',month:'long'})};
+const chat={msgs:[],seen:null,me:'',admin:false,timer:null,busy:false,
+  async poll(now){
+    clearTimeout(this.timer);
+    if(remote?.kind!=='ok'||$('board').hidden)return;
+    if(!now&&document.hidden){this.timer=setTimeout(()=>this.poll(),30000);return}
+    if(!this.busy){this.busy=true;try{const r=await api('chat');this.me=r.me;this.admin=r.admin;this.update(r.msgs);if(tab==='chat')$('cerr').textContent=''}
+      catch(e){if(e.status===401)return signedOut('Your session ended. Sign in again.');if(tab==='chat')$('cerr').textContent='Couldn’t load new messages. Retrying…'}
+      this.busy=false}
+    this.timer=setTimeout(()=>this.poll(),tab==='chat'?8000:60000);
+  },
+  update(msgs){
+    const last=msgs.length?msgs[msgs.length-1].id:0;
+    // The first load after sign-in only sets the starting point; after that, count what others posted while you were away.
+    if(this.seen===null||tab==='chat')this.seen=last;
+    else{const fresh=msgs.filter(m=>m.id>this.seen&&m.u!==this.me).length;if(fresh){$('newc').textContent=fresh>9?'9+':fresh;$('newc').hidden=false}}
+    const same=msgs.length===this.msgs.length&&msgs.every((m,i)=>m.id===this.msgs[i].id);
+    this.msgs=msgs;if(!same)this.draw();
+  },
+  draw(){
+    const box=$('msgs'),atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<80;
+    box.textContent='';
+    if(!this.msgs.length){const li=document.createElement('li');li.className='roomempty';li.textContent='No messages yet. Say hello and tell everyone what you’re studying today.';box.append(li)}
+    let day='';
+    for(const m of this.msgs){
+      const d=dayOf(m.ts);if(d!==day){day=d;const s=document.createElement('li');s.className='day';s.textContent=d;box.append(s)}
+      const li=document.createElement('li');li.className='msg'+(m.u===this.me?' me':'');
+      const h=document.createElement('div');h.className='mh';
+      const u=document.createElement('span');u.className='mu';u.textContent=m.u===this.me?'You':m.u;
+      const t=document.createElement('time');t.className='mt';t.dateTime=new Date(m.ts).toISOString();t.textContent=fmtTime(m.ts);
+      h.append(u,t);
+      const acts=document.createElement('span');acts.className='acts';
+      if(m.u===this.me||this.admin)acts.append(this.btn('Delete','delete',m));
+      if(this.admin&&m.u!==this.me)acts.append(this.btn('Mute '+m.u,'mute',m));
+      if(acts.childNodes.length)h.append(acts);
+      const x=document.createElement('p');x.className='mx';x.textContent=m.t;
+      li.append(h,x);box.append(li);
+    }
+    if(atEnd||this.justSent){box.scrollTop=box.scrollHeight;this.justSent=false}
+  },
+  btn(label,action,m){const b=document.createElement('button');b.type='button';b.textContent=label;
+    b.addEventListener('click',async()=>{
+      if(action==='mute'&&!confirm(`Mute ${m.u}? They won’t be able to post, and their messages will be removed.`))return;
+      if(action==='delete'&&!confirm('Delete this message?'))return;
+      try{await api('chat','POST',{action,id:m.id});this.poll(true)}catch(e){$('cerr').textContent=e.message}});
+    return b}
+};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tab==='chat')chat.poll(true)});
+const ct=$('ct');
+const fitCt=()=>{ct.style.height='auto';ct.style.height=Math.min(ct.scrollHeight+3,160)+'px';$('ccount').textContent=ct.value.length>400?`${500-ct.value.length} characters left`:''};
+ct.addEventListener('input',fitCt);
+ct.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('chatf').requestSubmit()}});
+$('chatf').addEventListener('submit',async e=>{
+  e.preventDefault();const text=ct.value.trim();if(!text)return;
+  const b=$('csend');b.disabled=true;$('cerr').textContent='';
+  try{await api('chat','POST',{text});ct.value='';fitCt();chat.justSent=true;await chat.poll(true)}
+  catch(x){if(x.status===401)return signedOut('Your session ended. Sign in again.');$('cerr').textContent=x.message}
+  finally{b.disabled=false;ct.focus()}
+});
+
+// ---- leaderboard ----
+async function loadBoard(){
+  const box=$('lbody');if(!box.childNodes.length)box.textContent='Loading…';
+  try{
+    await flush(); // make sure your latest ticks are counted
+    const r=await api('leaderboard');box.textContent='';
+    if(!r.top.length){const p=document.createElement('p');p.className='sub';p.textContent='Nobody has finished a topic this week yet. Shade a topic bubble to get on the board.';box.append(p);return}
+    const ol=document.createElement('ol');
+    r.top.forEach((x,i)=>{const li=document.createElement('li');if(x.u===r.me.u)li.className='me';
+      const rk=document.createElement('span');rk.className='rk';rk.textContent=i+1;
+      const nm=document.createElement('span');nm.className='nm';nm.textContent=x.u===r.me.u?x.u+' (you)':x.u;
+      const n=document.createElement('span');n.className='n';n.textContent=plural(x.n,'topic');
+      li.append(rk,nm,n);ol.append(li)});
+    box.append(ol);
+    const you=document.createElement('p');you.className='you';
+    you.innerHTML=r.me.rank?`You’re <b>#${r.me.rank}</b> this week with ${esc(plural(r.me.n,'topic'))}.`:'You haven’t finished a topic this week yet. Finish one to join the board.';
+    box.append(you);
+  }catch(e){if(e.status===401)return signedOut('Your session ended. Sign in again.');box.textContent=e.message}
+}
 
 (async()=>{
   // Inside Claude, the Claude account is the login.
