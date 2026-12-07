@@ -3,252 +3,252 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CLAT Study Board</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* IDEA: the CLAT OMR answer sheet. White paper, the sheet's pink drop-out "form ink" for every printed
-   line and label, and blue ballpoint for everything the student fills in. Ticks are bubbles you shade.
-   TYPE: Archivo only — expanded + black for headings, condensed for form labels, regular for reading.
-   ONE BOLD THING: the bubbles (topic, lecture, and the per-part answer rows in Contents). Everything else stays quiet. */
+/* IDEA: your CLAT prep as a law-office case file — "Meera v. CLAT 2028".
+   Pale stamp-paper green behind white file sheets; violet rubber-stamp ink for everything you finish,
+   red-tape red for file labels, a yellow highlighter for the one number that matters (days left).
+   TYPE: Zilla Slab for titles and stamps, Hanken Grotesk for everything else.
+   ONE BOLD THING: finishing a topic thumps a dated DONE stamp onto it. */
 :root{color-scheme:light dark;
- --paper:light-dark(#fff,#16131a);--ink:light-dark(#1e1b22,#ece8ef);--mute:light-dark(#6a6270,#a69eaa);
- --form:light-dark(#c2304f,#ee8aa1);--line:light-dark(#efc3cd,#4a2f38);--tint:light-dark(#fdf0f3,#221b23);
- --pen:light-dark(#22308c,#a9b5ff);--pen-ink:light-dark(#fff,#16131a)}
+ --paper:light-dark(#eef3ea,#14161a);--sheet:light-dark(#fff,#1d2026);--ink:light-dark(#16181d,#eceef1);--mute:light-dark(#5e6470,#9ba1ab);
+ --line:light-dark(#dbe2d6,#333842);--violet:light-dark(#5a2d91,#bb9ef2);--vtint:light-dark(#efe8f7,#2a2338);--tape:light-dark(#c8203a,#ff7486);
+ --hl:#ffe24a;--on-v:light-dark(#fff,#14161a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 "Hanken Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
 a{color:inherit}
-.page{max-width:780px;margin:auto;padding:0 max(5vw,20px) 0 max(5vw,34px);position:relative}
-/* OMR timing track down the left edge of the sheet */
-.page::before{content:"";position:absolute;left:max(calc(5vw - 22px),8px);top:28px;bottom:0;width:9px;
- background:repeating-linear-gradient(var(--ink) 0 5px,transparent 5px 22px);opacity:.85;pointer-events:none}
-.cond{font-stretch:75%}
-h1,h2{font-stretch:118%;font-weight:850;letter-spacing:-.025em;margin:0}
-h1{font-size:clamp(34px,6.6vw,56px);line-height:1;margin:14px 0 20px;text-wrap:balance}
-h2{font-size:24px;line-height:1.15}
+.page{max-width:900px;margin:auto;padding:0 max(4vw,16px)}
+.slab{font-family:"Zilla Slab",Georgia,serif;font-weight:700}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;font-weight:700;margin:0;letter-spacing:-.015em}
 
-.top{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;padding-top:26px;font-size:14px}
-.brand{font-stretch:75%;font-weight:700;color:var(--form);font-size:15px}
-.who{color:var(--mute)}.who b{color:var(--ink);font-weight:650}
-.link{border:0;background:none;padding:10px 0;font:inherit;color:var(--ink);text-decoration:underline;text-decoration-color:var(--form);text-underline-offset:3px;cursor:pointer;min-height:44px;text-align:left}
+/* top bar + case title */
+.top{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-top:22px;font-size:14px}
+.brand{font:700 18px "Zilla Slab",serif;color:var(--tape)}
+.who{color:var(--mute)}.who b{color:var(--ink);font-weight:600}
+.link{border:0;background:none;padding:10px 0;font:inherit;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;text-align:left}
+.link:hover{color:var(--ink)}
+.case{padding:30px 0 26px}
+.case .im{font-weight:500;color:var(--mute);margin:0 0 2px}
+h1{font-size:clamp(42px,8.4vw,78px);line-height:.98;text-wrap:balance;overflow-wrap:anywhere}
+h1 .v{color:var(--tape)}
+.due{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:baseline;margin-top:14px;color:var(--mute)}
+.due b{background:var(--hl);color:#16181d;padding:1px 8px;font-weight:700}
 
-/* the instructions box at the head of every answer sheet */
-.instr{border:1.5px solid var(--form);background:var(--tint);padding:12px 16px 14px;margin:0 0 26px}
-.instr h3{margin:0 0 2px;font:700 14px/1.3 Archivo,sans-serif;font-stretch:75%;color:var(--form)}
-.instr p{margin:0;font-size:15.5px;max-width:62ch}
+/* tabs as file dividers sitting on the sheet */
+.tabs{display:flex;gap:6px;align-items:flex-end}
+.tabs button{font:700 17px "Zilla Slab",serif;color:var(--violet);background:var(--vtint);border:0;border-radius:10px 10px 0 0;padding:12px 20px 11px;min-height:48px;cursor:pointer;display:flex;gap:8px;align-items:center;transition:padding .15s}
+.tabs button:hover{background:color-mix(in srgb,var(--vtint) 70%,var(--violet) 12%)}
+.tabs button[aria-selected=true]{background:var(--sheet);color:var(--ink);padding-top:15px}
+.tabs .new{min-width:21px;height:21px;padding:0 6px;border-radius:11px;background:var(--tape);color:#fff;font:700 12px/21px "Hanken Grotesk",sans-serif;text-align:center}
+.sheet{background:var(--sheet);border-radius:0 10px 10px 10px;padding:34px clamp(18px,4.6vw,44px) 40px;margin-bottom:28px}
 
-.field{font:600 13.5px/1.3 Archivo,sans-serif;font-stretch:75%;color:var(--form)}
-.tot{margin:0 0 8px;font-size:17px}.tot b{font-weight:750;color:var(--pen)}
+/* progress seals */
+.score{display:flex;gap:22px 34px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+.ringv{display:block;width:100%;height:100%;transform:rotate(-90deg)}
+.ringv .trk{stroke:var(--line)}
+.ringv .val{stroke:var(--violet);stroke-linecap:round;transition:stroke-dasharray 1s cubic-bezier(.3,.7,.2,1)}
+.big{position:relative;width:168px;height:168px;flex:none}
+.big .pct,.small .pct{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.big .pct b{font:700 46px/1 "Zilla Slab",serif;color:var(--violet)}
+.big .pct span{font-size:13px;color:var(--mute);margin-top:4px}
+.parts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;flex:1}
+.parts a{display:grid;justify-items:center;gap:6px;text-decoration:none;padding:4px 2px;min-width:72px}
+.small{position:relative;width:72px;height:72px}
+.small .pct b{font:700 15px/1 "Hanken Grotesk",sans-serif}
+.parts .lbl{font:700 15px/1.1 "Zilla Slab",serif;color:var(--violet)}
+.parts a:hover .lbl{text-decoration:underline;text-underline-offset:3px}
+.parts .sub{font-size:12.5px;color:var(--mute);margin-top:-4px}
+.tot{margin:0 0 6px;color:var(--mute)}.tot b{color:var(--ink);font-weight:600}
 
-/* Contents as answer rows: one bubble per topic */
-.contents{margin:6px 0 10px}
-.crow{display:grid;grid-template-columns:2.2em minmax(0,13em) minmax(0,1fr) auto;gap:4px 14px;align-items:center;text-decoration:none;padding:9px 0;min-height:48px;border-bottom:1px solid var(--line)}
-.crow:first-of-type{border-top:1px solid var(--line)}
-.crow .rn{font-stretch:75%;font-weight:700;color:var(--form)}
-.crow .nm{font-weight:600}
-.crow:hover .nm{text-decoration:underline;text-decoration-color:var(--form);text-underline-offset:3px}
-.dots{display:flex;flex-wrap:wrap;gap:5px}
-.dots i{width:13px;height:13px;border-radius:50%;border:1.25px solid var(--form)}
-.dots i.f{background:var(--pen);border-color:var(--pen)}
-.crow .ct{font-size:14px;color:var(--mute);white-space:nowrap}
-
-.tools{position:sticky;top:0;z-index:3;background:var(--paper);display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1.5px solid var(--form);margin-top:18px}
-.tools input[type=search]{flex:1 1 240px;font:16px Archivo,sans-serif;color:var(--ink);background:var(--tint);border:1.5px solid var(--line);border-radius:0;padding:10px 12px;min-height:44px;outline:0}
+.tools{position:sticky;top:0;z-index:3;background:var(--sheet);display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap;padding:12px 0;margin-top:14px;border-bottom:2px solid var(--ink)}
+.tools input[type=search]{flex:1 1 240px;font:16px "Hanken Grotesk",sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:8px;padding:11px 14px;min-height:46px;outline:2px solid transparent}
+.tools input[type=search]:focus{outline-color:var(--violet)}
 .tools input[type=search]::placeholder{color:var(--mute)}
-.tools input[type=search]:focus{border-color:var(--form)}
 .tools label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px;cursor:pointer;white-space:nowrap}
-.tools input[type=checkbox]{width:18px;height:18px;accent-color:var(--pen)}
+.tools input[type=checkbox]{width:18px;height:18px;accent-color:var(--violet)}
 
-section.part{padding:44px 0 6px;scroll-margin-top:70px}
-.phead{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
-.phead .rn{font-stretch:75%;font-weight:800;font-size:24px;color:var(--form)}
-.phead .ct{margin-left:auto;font-size:14px;color:var(--mute);white-space:nowrap}
-.pmeta{font-size:14.5px;color:var(--mute);margin:4px 0 12px}
+/* parts and topics */
+section.part{padding:42px 0 4px;scroll-margin-top:80px}
+.phead{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+.phead .rn{font-weight:700;font-size:14px;color:var(--tape)}
+.phead h2{font-size:clamp(26px,4vw,34px);line-height:1.1}
+.phead .ct{margin-left:auto;font-size:14.5px;color:var(--mute);white-space:nowrap}
+.pmeta{font-size:14.5px;color:var(--mute);margin:0 0 12px}
 
-/* bubbles */
-.bub{border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;color:var(--pen-ink)}
-.bub span{border-radius:50%;border:1.5px solid var(--form);display:grid;place-items:center;font:700 11px/1 Archivo,sans-serif;font-stretch:75%;color:var(--form);position:relative;overflow:hidden}
-.bub span::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--pen);transform:scale(0);transition:transform .18s ease-out}
-.bub[aria-pressed=true] span{border-color:var(--pen)}
-.bub[aria-pressed=true] span::after{transform:scale(1)}
-.bub:hover span{background:var(--tint)}
-.box{width:48px;height:56px;justify-items:start}
-.box span{width:28px;height:28px}
-.ring{width:34px;height:40px;justify-items:start}
-.ring span{width:18px;height:18px}
+.chk{border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;color:var(--on-v)}
+.chk span{border:2px solid var(--ink);border-radius:5px;display:grid;place-items:center;transition:background .12s,border-color .12s,transform .12s}
+.chk span svg{width:70%;height:70%;opacity:0}
+.chk:hover span{background:var(--vtint)}
+.chk:active span{transform:scale(.88)}
+.chk[aria-pressed=true] span{background:var(--violet);border-color:var(--violet)}
+.chk[aria-pressed=true] span svg{opacity:1}
+.box{width:52px;height:60px;justify-items:start}.box span{width:26px;height:26px}
+.ring{width:34px;height:40px;justify-items:start}.ring span{width:19px;height:19px;border-width:1.75px;border-radius:4px}
 
-.topic{display:grid;grid-template-columns:48px minmax(0,1fr);border-top:1px solid var(--line)}
+.topic{display:grid;grid-template-columns:52px minmax(0,1fr);border-top:1px solid var(--line);position:relative}
 .topic:last-of-type{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:15px 0;min-height:56px}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:2.8em minmax(0,1fr) auto auto;gap:2px 12px;align-items:center;padding:16px 0;min-height:60px}
 summary::-webkit-details-marker{display:none}
-summary:hover .name{text-decoration:underline;text-decoration-color:var(--form);text-underline-offset:3px}
-.code{font-size:13px;font-stretch:75%;font-weight:700;color:var(--form)}
-.name{font-weight:600;font-size:17px}
-.meta{font-size:13.5px;color:var(--mute);white-space:nowrap;display:flex;gap:12px;align-items:baseline}
-.meta::after{content:"+";width:1em;text-align:center;font:500 20px/0 Archivo,sans-serif;color:var(--form)}
-details[open] .meta::after{content:"−"}
-.topic.done .name{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--pen);text-decoration-thickness:1.5px}
-.body{display:grid;gap:18px;padding:0 0 22px 3.7em}
-@media(min-width:720px){.body{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px}}
+summary:hover .name{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.code{font-size:13px;font-weight:700;color:var(--tape)}
+.name{font-weight:600;font-size:17.5px}
+.meta{font-size:14px;color:var(--mute);white-space:nowrap;display:flex;gap:14px;align-items:center}
+.meta::after{content:"";width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+details[open] .meta::after{transform:rotate(225deg) translate(-2px,-2px)}
+.topic.done .name{color:var(--mute)}
+
+/* the rubber stamp */
+.stamp{margin:-10px 6px;display:grid;justify-items:center;padding:3px 12px 5px;border:3px solid var(--violet);border-radius:7px;color:var(--violet);transform:rotate(-8deg);opacity:.88;pointer-events:none;filter:url(#ink);line-height:1}
+.stamp b{font:700 21px/1 "Zilla Slab",serif;letter-spacing:.14em;margin-right:-.14em}
+.stamp i{font:700 9.5px/1.2 "Hanken Grotesk",sans-serif;font-style:normal;letter-spacing:.12em;margin-top:2px}
+.stamp.thump{animation:thump .42s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes thump{0%{transform:scale(2.4) rotate(-16deg);opacity:0}55%{transform:scale(.93) rotate(-7deg);opacity:1}75%{transform:scale(1.04) rotate(-8.5deg)}100%{transform:scale(1) rotate(-8deg);opacity:.88}}
+.topic.shake{animation:shake .3s .18s}
+@keyframes shake{30%{transform:translateY(2px)}60%{transform:translateY(-1px)}}
+
+.body{display:grid;gap:18px;padding:0 0 24px 2.8em}
+@media(min-width:760px){.body{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px}}
+.field{font:700 15px "Zilla Slab",serif;color:var(--violet);margin-bottom:2px}
 .covers ul{margin:0;padding:0;list-style:none;font-size:15px}
-.covers li{padding:3px 0 3px 14px;position:relative}
-.covers li::before{content:"";position:absolute;left:0;top:.75em;width:7px;height:2px;background:var(--form)}
-.lects ol,ol.lects{margin:4px 0 0;padding:0;list-style:none}
+.covers li{padding:3px 0 3px 16px;position:relative}
+.covers li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--tape)}
+.lects ol,ol.lects{margin:2px 0 0;padding:0;list-style:none}
 .lec{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start}
 .lec a{display:flex;align-items:baseline;gap:10px;text-decoration:none;padding:9px 0;font-size:15px;min-height:40px}
 .lec a .lt{flex:1;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
-.lec a:hover .lt{text-decoration-color:var(--ink)}
+.lec a:hover .lt{text-decoration-color:var(--violet)}
 .lec .dur{white-space:nowrap;font-size:13.5px;color:var(--mute)}
 .lec .by{grid-column:2;font-size:12.5px;color:var(--mute);margin:-8px 0 6px}
 .lec.seen .lt{color:var(--mute)}
-.tag{font-size:12px;font-weight:600;font-stretch:75%;color:var(--form);border:1px solid currentColor;padding:0 5px;white-space:nowrap}
+.tag{font-size:12px;font-weight:700;color:var(--tape);background:color-mix(in srgb,var(--tape) 10%,transparent);padding:1px 6px;border-radius:4px;white-space:nowrap}
 .more{display:inline-block;margin:6px 0 0 34px;font-size:14px;color:var(--mute);padding:8px 0}
 .whole{padding:22px 0 0}
 .empty{padding:28px 0;color:var(--mute)}
+mark{background:var(--hl);color:#16181d;padding:0 1px}
 
-/* sign-in: the candidate-details block of the sheet */
-.auth{max-width:440px;margin:8px 0 10px;border:1.5px solid var(--form)}
-.auth header{background:var(--form);color:var(--paper);padding:10px 16px}
-.auth header h2{font-size:22px;color:inherit}
-.auth .inner{padding:16px 16px 18px}
-.auth p{margin:0 0 16px;color:var(--mute);font-size:15px}
+/* sign-in */
+.auth{max-width:520px;background:var(--sheet);border-radius:10px;padding:30px clamp(18px,4vw,36px) 26px;margin-bottom:28px;position:relative;overflow:hidden}
+.auth::before{content:"";position:absolute;left:-52px;top:12px;width:150px;height:14px;background:var(--tape);transform:rotate(-38deg)}
+.auth h2{font-size:30px;margin:0 0 6px}
+.auth p{margin:0 0 18px;color:var(--mute)}
 .auth form{display:grid;gap:14px}
-.auth label{display:grid;gap:4px}
-.auth input{font:17px Archivo,sans-serif;color:var(--pen);background:var(--tint);border:1.5px solid var(--line);border-radius:0;padding:10px 12px;min-height:46px;outline:0}
-.auth input:focus{border-color:var(--form)}
-.auth .hint{font-weight:400;color:var(--mute)}
-.auth .err{color:var(--form);font-size:15px;font-weight:600;min-height:1.4em;margin:0}
-.btn{font:700 16px Archivo,sans-serif;color:var(--pen-ink);background:var(--pen);border:0;border-radius:0;padding:12px 22px;min-height:48px;cursor:pointer;justify-self:start}
+.auth label{display:grid;gap:5px;font-weight:600;font-size:14.5px}
+.auth label .hint{font-weight:400;color:var(--mute)}
+.auth input{font:17px "Hanken Grotesk",sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:8px;padding:12px 14px;min-height:48px;outline:2px solid transparent}
+.auth input:focus{outline-color:var(--violet)}
+.auth .err{color:var(--tape);font-weight:600;min-height:1.4em;margin:0}
+.btn{font:700 17px "Zilla Slab",serif;color:var(--on-v);background:var(--violet);border:0;border-radius:8px;padding:12px 24px;min-height:50px;cursor:pointer;justify-self:start;transition:transform .1s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:translateY(1px) scale(.98)}
 .btn[disabled]{opacity:.6;cursor:progress}
-.auth .alt{border-top:1px solid var(--line);margin-top:16px;padding-top:4px}
-
-footer{margin-top:56px;border-top:1.5px solid var(--form);padding:16px 0 56px;font-size:14px;color:var(--mute);display:grid;gap:10px}
-footer p{margin:0;max-width:70ch}footer b{color:var(--ink);font-weight:650}
-:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
-mark{background:var(--tint);color:inherit;box-shadow:0 2px 0 var(--form)}
-[hidden]{display:none!important}
-body.in .instr{display:none}
-body.in h1{font-size:clamp(28px,4.6vw,40px);margin:10px 0 18px}
-
-/* tabs: printed like the section strip on a form */
-.tabs{display:flex;border:1.5px solid var(--form);margin:0 0 26px}
-.tabs button{flex:1;font:700 16px Archivo,sans-serif;font-stretch:88%;color:var(--form);background:none;border:0;padding:11px 8px;min-height:48px;cursor:pointer;display:flex;gap:8px;justify-content:center;align-items:center}
-.tabs button+button{border-left:1.5px solid var(--form)}
-.tabs button[aria-selected=true]{background:var(--form);color:var(--paper)}
-.tabs button:not([aria-selected=true]):hover{background:var(--tint)}
-.tabs .new{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--pen);color:var(--pen-ink);font-size:12px;line-height:20px;font-stretch:100%}
-
-/* score: one big ring for the whole sheet, a small ring per part */
-.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 34px;align-items:center;margin:0 0 30px}
-.ringv{display:block;transform:rotate(-90deg)}
-.ringv .trk{stroke:var(--line)}
-.ringv .val{stroke:var(--pen);stroke-linecap:round;transition:stroke-dasharray .9s cubic-bezier(.3,.7,.2,1)}
-.big{position:relative;width:150px;height:150px}
-.big .pct,.small .pct{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.big .pct b{font:850 40px/1 Archivo,sans-serif;font-stretch:115%;letter-spacing:-.03em;color:var(--pen)}
-.big .pct span{font-size:12.5px;font-stretch:80%;color:var(--mute);margin-top:4px}
-.parts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.parts a{display:grid;justify-items:center;gap:8px;text-decoration:none;padding:4px 0}
-.small{position:relative;width:64px;height:64px}
-.small .pct b{font:750 15px/1 Archivo,sans-serif;color:var(--ink)}
-.parts .lbl{font:600 13.5px/1.2 Archivo,sans-serif;font-stretch:80%;color:var(--form);text-align:center}
-.parts a:hover .lbl{text-decoration:underline;text-underline-offset:3px}
-.parts .sub{font-size:12px;color:var(--mute);margin-top:-4px}
+.auth .alt{border-top:1px solid var(--line);margin-top:18px;padding-top:4px}
+.paperfacts{max-width:520px;color:var(--mute);font-size:15px;margin:0 0 10px}
 
 /* study room */
-.room{border:1.5px solid var(--form)}
-.room header{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;align-items:baseline;background:var(--tint);padding:12px 16px;border-bottom:1.5px solid var(--form)}
-.room header h2{font-size:22px}
-.room header p{margin:0;font-size:14px;color:var(--mute)}
-#msgs{list-style:none;margin:0;padding:6px 16px;height:min(56vh,520px);overflow-y:auto;overscroll-behavior:contain}
-.msg{padding:10px 0 10px 14px;border-bottom:1px solid var(--line);position:relative}
-.msg.me::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;background:var(--pen)}
+.room header{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;align-items:baseline;margin-bottom:12px}
+.room header h2{font-size:30px}
+.room header p{margin:0;font-size:14.5px;color:var(--mute)}
+#msgs{list-style:none;margin:0;padding:4px 14px;height:min(56vh,540px);overflow-y:auto;overscroll-behavior:contain;background:var(--paper);border-radius:10px 10px 0 0}
+.msg{padding:11px 0 11px 14px;border-bottom:1px solid var(--line);position:relative}
+.msg.me::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;border-radius:2px;background:var(--violet)}
 .msg .mh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-.msg .mu{font:700 14.5px Archivo,sans-serif;font-stretch:80%;color:var(--form)}
-.msg.me .mu{color:var(--pen)}
+.msg .mu{font:700 16px "Zilla Slab",serif;color:var(--tape)}
+.msg.me .mu{color:var(--violet)}
 .msg .mt{font-size:12.5px;color:var(--mute)}
 .msg .mx{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px}
+.msg.fresh{animation:drop .35s ease-out}
+@keyframes drop{from{opacity:0;transform:translateY(8px)}}
 .msg .acts{margin-left:auto;display:flex;gap:14px}
-.msg .acts button{border:0;background:none;padding:6px 0;font:13px Archivo,sans-serif;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.msg .acts button:hover{color:var(--form)}
-.day{text-align:center;font:600 12.5px Archivo,sans-serif;font-stretch:80%;color:var(--form);padding:14px 0 4px;list-style:none}
-.roomempty{color:var(--mute);padding:30px 0;text-align:center;list-style:none}
-#chatf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 16px;border-top:1.5px solid var(--form);align-items:end}
-#ct{font:16px/1.45 Archivo,sans-serif;color:var(--pen);background:var(--tint);border:1.5px solid var(--line);border-radius:0;padding:10px 12px;min-height:48px;max-height:160px;resize:vertical;outline:0}
-#ct:focus{border-color:var(--form)}
-.chatfoot{display:flex;justify-content:space-between;gap:10px;padding:0 16px 12px;font-size:13px;color:var(--mute)}
-.chatfoot .err{color:var(--form);font-weight:600}
+.msg .acts button{border:0;background:none;padding:6px 0;font:13px "Hanken Grotesk",sans-serif;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.msg .acts button:hover{color:var(--tape)}
+.day{text-align:center;font:700 13px "Zilla Slab",serif;color:var(--violet);padding:14px 0 4px;list-style:none}
+.roomempty{color:var(--mute);padding:40px 10px;text-align:center;list-style:none}
+#chatf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px;background:var(--paper);border-top:2px solid var(--sheet);border-radius:0 0 10px 10px;align-items:end}
+#ct{font:16px/1.45 "Hanken Grotesk",sans-serif;color:var(--ink);background:var(--sheet);border:0;border-radius:8px;padding:12px 14px;min-height:50px;max-height:160px;resize:none;outline:2px solid transparent}
+#ct:focus{outline-color:var(--violet)}
+.chatfoot{display:flex;justify-content:space-between;gap:10px;padding:8px 2px 0;font-size:13.5px;color:var(--mute)}
+.chatfoot .err{color:var(--tape);font-weight:600}
 
-/* leaderboard */
-.lb h2{font-size:22px;margin-bottom:4px}
-.lb .sub{margin:0 0 16px;color:var(--mute);font-size:14.5px}
-.lb ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.lb li{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.lb .rk{font:800 20px Archivo,sans-serif;font-stretch:75%;color:var(--form)}
-.lb li:nth-child(-n+3) .rk{color:var(--pen)}
-.lb .nm{font-weight:600;overflow-wrap:anywhere}
-.lb .n{font-size:14.5px;color:var(--mute);white-space:nowrap}
-.lb li.me{background:var(--tint);box-shadow:-10px 0 0 var(--tint),10px 0 0 var(--tint)}
-.lb .you{margin:18px 0 0;font-size:15.5px}
-.lb .you b{color:var(--pen)}
-@media(max-width:600px){
- .score{grid-template-columns:1fr;justify-items:center}
- .parts{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:100%}
- .small{width:54px;height:54px}.parts .sub{display:none}
- .tabs button{font-size:15px;padding:10px 4px}
- #chatf{padding:10px}#msgs{padding:4px 12px}.room header{padding:10px 12px}
-}
-@media(prefers-reduced-motion:reduce){.ringv .val{transition:none}}
-@media(max-width:600px){
- .crow{grid-template-columns:2em minmax(0,1fr) auto}.crow .dots{grid-column:2/4;grid-row:2}
- summary{grid-template-columns:minmax(0,1fr);position:relative;padding-right:30px}.code{display:none}
- .meta::after{position:absolute;right:0;top:27px}
+/* merit list */
+.lb h2{font-size:30px;margin-bottom:4px}
+.lb .sub{margin:0 0 18px;color:var(--mute)}
+.lb ol{list-style:none;margin:0;padding:0}
+.lb li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line);border-radius:8px}
+.lb .rk{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 19px "Zilla Slab",serif;color:var(--violet);border:2px dashed var(--line)}
+.lb li:nth-child(1) .rk{background:var(--violet);color:var(--on-v);border:3px double var(--sheet);box-shadow:0 0 0 2px var(--violet)}
+.lb li:nth-child(2) .rk,.lb li:nth-child(3) .rk{border:2px solid var(--violet)}
+.lb .nm{font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.lb .n{font-size:15px;color:var(--mute);white-space:nowrap}
+.lb li.me{background:light-dark(#fff3a6,#2d2540)}
+.lb .you{margin:20px 0 0;font-size:16px}
+.lb .you b{color:var(--violet)}
+
+footer{padding:8px 0 56px;font-size:14px;color:var(--mute);display:grid;gap:10px}
+footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
+:focus-visible{outline:2.5px solid var(--violet);outline-offset:2px}
+[hidden]{display:none!important}
+@media(max-width:640px){
+ summary{grid-template-columns:minmax(0,1fr);position:relative;padding-right:24px}.code{display:none}
+ .meta::after{position:absolute;right:4px;top:26px}
+ summary .stamp{position:absolute;right:30px;top:12px;margin:0;transform:rotate(-8deg) scale(.78);transform-origin:right top}
+ .stamp.thump{animation-name:thumpm}
+ @keyframes thumpm{0%{transform:scale(1.9) rotate(-16deg);opacity:0}60%{transform:scale(.74) rotate(-7deg);opacity:1}100%{transform:scale(.78) rotate(-8deg);opacity:.88}}
+ .topic.done summary{padding-right:110px}
  .body{padding-left:0}
+ .big{width:140px;height:140px}.big .pct b{font-size:38px}
+ .score{flex-direction:column;gap:18px}.parts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:100%}.parts a{min-width:0;padding:2px 0}.small{width:54px;height:54px}.small .pct b{font-size:13px}.parts .lbl{font-size:13.5px}.parts .sub{display:none}
+ .tabs button{font-size:15.5px;padding:11px 12px 10px}.tabs button[aria-selected=true]{padding-top:13px}
+ #msgs{padding:4px 10px}
 }
-@media(prefers-reduced-motion:reduce){.bub span::after{transition:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.8"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
 <div class="page">
-<div class="top"><span class="brand">CLAT study board</span><span id="acct" hidden><span class="who" id="who"></span> <button class="link" id="logout" type="button">Log out</button></span></div>
-<h1>The whole CLAT syllabus, with a lecture for every topic</h1>
-<div class="instr"><h3>About the paper</h3><p>120 passage-based questions in 2 hours, across five parts. Each right answer gets 1 mark and each wrong one loses a quarter, so leave a bubble blank when you’re guessing blind.</p></div>
+<div class="top"><span class="brand">CLAT case file</span><span id="acct" hidden><span class="who" id="who"></span> <button class="link" id="logout" type="button">Log out</button></span></div>
+<header class="case">
+<p class="im">In the matter of</p>
+<h1 id="case">You <span class="v">v.</span> CLAT 2028</h1>
+<p class="due" id="due" hidden><b id="days"></b><span id="duetxt"></span></p>
+</header>
 
 <section class="auth" id="auth" hidden aria-labelledby="authh">
-<header><h2 id="authh">Sign in</h2></header>
-<div class="inner">
-<p id="authsub">Your progress is saved to your account, so it shows up on every device you sign in on.</p>
+<h2 id="authh">Open your case file</h2>
+<p id="authsub">Sign in to pick up where you left off, on any device.</p>
 <form id="authf" novalidate>
-<label><span class="field">Username</span><input id="un" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" required></label>
-<label><span class="field">Password <span class="hint" id="pwhint" hidden>(at least 8 characters)</span></span><input id="pw" name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
-<label id="pw2l" hidden><span class="field">Repeat password</span><input id="pw2" type="password" autocomplete="new-password" maxlength="128"></label>
+<label>Username <input id="un" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" required></label>
+<label><span>Password <span class="hint" id="pwhint" hidden>(at least 8 characters)</span></span><input id="pw" name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+<label id="pw2l" hidden>Repeat password <input id="pw2" type="password" autocomplete="new-password" maxlength="128"></label>
 <p class="err" id="aerr" role="alert"></p>
 <button class="btn" id="asub" type="submit">Sign in</button>
 </form>
 <div class="alt"><button class="link" id="aswap" type="button">New here? Create an account</button></div>
-</div>
 </section>
+<p class="paperfacts" id="facts">The paper: 120 passage-based questions in 2 hours. +1 for a right answer, −0.25 for a wrong one. Every topic comes with a free lecture.</p>
 
 <div id="board" hidden>
 <nav class="tabs" role="tablist" aria-label="Board sections" id="tabs">
 <button role="tab" id="t-syl" aria-controls="p-syl" aria-selected="true" data-tab="syl">Syllabus</button>
 <button role="tab" id="t-chat" aria-controls="p-chat" aria-selected="false" data-tab="chat" tabindex="-1">Study room <span class="new" id="newc" hidden></span></button>
-<button role="tab" id="t-lb" aria-controls="p-lb" aria-selected="false" data-tab="lb" tabindex="-1">Leaderboard</button>
+<button role="tab" id="t-lb" aria-controls="p-lb" aria-selected="false" data-tab="lb" tabindex="-1">Merit list</button>
 </nav>
+<div class="sheet">
 <div role="tabpanel" id="p-syl" aria-labelledby="t-syl">
 <div class="score" id="score"></div>
 <p class="tot" id="tot"></p>
-<nav class="contents" aria-label="Contents" id="toc"></nav>
 <div class="tools"><input type="search" id="q" placeholder="Find a topic or lecture, e.g. negligence" aria-label="Find a topic or lecture"><label><input type="checkbox" id="hide"> Hide finished topics</label></div>
 <main id="app"></main>
 </div>
 <div role="tabpanel" id="p-chat" aria-labelledby="t-chat" hidden>
 <section class="room" aria-labelledby="roomh">
-<header><h2 id="roomh">Study room</h2><p>One room for every student on the board. Be kind, and don’t share phone numbers.</p></header>
+<header><h2 id="roomh">Study room</h2><p>Everyone on the board, in one room. Be kind, and keep phone numbers to yourself.</p></header>
 <ol id="msgs" aria-live="polite"></ol>
-<form id="chatf"><label class="sr" for="ct" hidden>Message</label><textarea id="ct" rows="1" maxlength="500" placeholder="Ask a doubt or share what you’re studying" aria-label="Message"></textarea><button class="btn" id="csend" type="submit">Send</button></form>
+<form id="chatf"><textarea id="ct" rows="1" maxlength="500" placeholder="Ask a doubt or say what you’re studying" aria-label="Message"></textarea><button class="btn" id="csend" type="submit">Send</button></form>
 <div class="chatfoot"><span class="err" id="cerr" role="alert"></span><span id="ccount"></span></div>
 </section>
 </div>
 <div role="tabpanel" id="p-lb" aria-labelledby="t-lb" hidden>
-<section class="lb" aria-labelledby="lbh"><h2 id="lbh">This week’s leaderboard</h2><p class="sub">Topics finished since Monday. The board starts fresh every Monday.</p><div id="lbody"></div></section>
+<section class="lb" aria-labelledby="lbh"><h2 id="lbh">This week’s merit list</h2><p class="sub">Ranked by topics finished since Monday. A fresh list starts every Monday.</p><div id="lbody"></div></section>
+</div>
 </div>
 </div>
 <footer>

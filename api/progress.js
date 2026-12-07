@@ -14,8 +14,10 @@ module.exports = L.route(['GET', 'PUT'], async req => {
   const d = L.body(req).done;
   if (!d || typeof d !== 'object' || Array.isArray(d)) throw new L.HttpError(400, 'Invalid checklist.');
   const keys = Object.keys(d);
-  if (keys.length > 2000 || !keys.every(k => KEY.test(k) && d[k] === true)) throw new L.HttpError(400, 'Invalid checklist.');
-  const done = Object.fromEntries(keys.map(k => [k, true]));
+  // A topic may hold the day it was finished (days since 1970), shown on its DONE stamp.
+  const ok = (k, v) => v === true || (!k.startsWith('v:') && Number.isInteger(v) && v > 18000 && v < 40000);
+  if (keys.length > 2000 || !keys.every(k => KEY.test(k) && ok(k, d[k]))) throw new L.HttpError(400, 'Invalid checklist.');
+  const done = Object.fromEntries(keys.map(k => [k, d[k]]));
   const topics = o => Object.keys(o).filter(k => !k.startsWith('v:')).length;
   const prevRaw = await L.redis('GET', 'prog:' + user);
   const delta = topics(done) - topics(prevRaw ? JSON.parse(prevRaw) : {});

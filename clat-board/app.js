@@ -17,27 +17,32 @@ const fin=t=>!!S.done[t.id];
 const inSec=s=>TOP.filter(t=>t.s===s);
 const app=document.getElementById('app'),qEl=document.getElementById('q');
 const hl=(txt,q)=>{const e=esc(txt);if(!q)return e;const i=txt.toLowerCase().indexOf(q);return i<0?e:esc(txt.slice(0,i))+'<mark>'+esc(txt.slice(i,i+q.length))+'</mark>'+esc(txt.slice(i+q.length))};
-const lec=([n,id,sec,ch],q)=>`<li class="lec ${seen(id)?'seen':''}"><button class="bub ring" data-v="${id}" aria-pressed="${seen(id)}" aria-label="Watched: ${esc(n)}"><span></span></button><a href="${url(id)}" target="_blank" rel="noopener"><span class="lt">${hl(n,q)}</span>${sec<120?'<span class="tag">1-min short</span>':''}<span class="dur">${dur(sec)}</span></a>${ch?`<div class="by">${esc(ch)}</div>`:''}</li>`;
-const metaOf=t=>{const w=t.v.filter(v=>seen(v[1])).length,tot=t.v.reduce((a,v)=>a+v[2],0);return `<span>${w} of ${t.v.length} watched</span><span>${dur(tot)}</span>`};
+const CHECK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4L16 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const PART={E:'Part I',G:'Part II',L:'Part III',R:'Part IV',Q:'Part V'};
+// Topics store the day they were finished (days since 1970) so the stamp can carry a date; old ticks are just `true`.
+const today=()=>Math.floor((Date.now()+5.5*3600e3)/864e5);
+const stampDate=v=>typeof v==='number'?new Date(v*864e5).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}).toUpperCase():'CLAT 2028';
+let justStamped=null;
+const lec=([n,id,sec,ch],q)=>`<li class="lec ${seen(id)?'seen':''}"><button class="chk ring" data-v="${id}" aria-pressed="${seen(id)}" aria-label="Watched: ${esc(n)}"><span>${CHECK}</span></button><a href="${url(id)}" target="_blank" rel="noopener"><span class="lt">${hl(n,q)}</span>${sec<120?'<span class="tag">1-min short</span>':''}<span class="dur">${dur(sec)}</span></a>${ch?`<div class="by">${esc(ch)}</div>`:''}</li>`;
+const metaOf=t=>{const w=t.v.filter(v=>seen(v[1])).length,tot=t.v.reduce((a,v)=>a+v[2],0);return `<span>${w} of ${t.v.length} lectures</span><span>${dur(tot)}</span>`};
 const match=(t,q)=>!q||(t.t+' '+t.sub.join(' ')+' '+t.v.map(v=>v[0]).join(' ')).toLowerCase().includes(q);
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
 function render(){
   for(const d of app.querySelectorAll('details[open]'))open.add(d.dataset.id);
   const nt=TOP.filter(fin).length,nv=ALLV.filter(seen).length;
   drawScore();
-  document.getElementById('tot').innerHTML=`You’ve finished <b>${nt} of ${TOP.length}</b> topics and watched <b>${nv} of ${ALLV.length}</b> lectures.`;
-  document.getElementById('toc').innerHTML=Object.keys(SEC).map(s=>{const ts=inSec(s),d=ts.filter(fin).length;
-    return `<a class="crow" href="#sec-${s}"><span class="rn">${RN[s]}</span><span class="nm">${esc(SEC[s][0])}</span><span class="dots" aria-hidden="true">${ts.map(t=>`<i class="${fin(t)?'f':''}"></i>`).join('')}</span><span class="ct">${d} of ${ts.length}</span></a>`}).join('');
+  document.getElementById('tot').innerHTML=`<b>${nt} of ${TOP.length}</b> topics finished and <b>${nv} of ${ALLV.length}</b> lectures watched.`;
   const q=qEl.value.trim().toLowerCase();
   app.innerHTML=Object.keys(SEC).map(s=>{
     const l=inSec(s).filter(t=>(!hide||!fin(t))&&match(t,q));
     if(!l.length)return'';
-    return`<section class="part" id="sec-${s}"><div class="phead"><span class="rn">${RN[s]}</span><h2>${esc(SEC[s][0])}</h2><span class="ct">${inSec(s).filter(fin).length} of ${plural(inSec(s).length,'topic')} done</span></div><p class="pmeta">${esc(SEC[s][1].replace(/ · /g,', '))}</p>
-    ${l.map(t=>`<div class="topic ${fin(t)?'done':''}"><button class="bub box" data-t="${t.id}" aria-pressed="${fin(t)}" aria-label="Finished: ${esc(t.t)}"><span></span></button>
-    <details data-id="${t.id}" ${open.has(t.id)||q?'open':''}><summary><span class="code">${code(t.id)}</span><span class="name">${hl(t.t,q)}</span><span class="meta">${metaOf(t)}</span></summary>
+    return`<section class="part" id="sec-${s}"><div class="phead"><span class="rn">${PART[s]}</span><h2>${esc(SEC[s][0])}</h2><span class="ct">${inSec(s).filter(fin).length} of ${plural(inSec(s).length,'topic')} done</span></div><p class="pmeta">${esc(SEC[s][1].replace(/ · /g,', '))}</p>
+    ${l.map(t=>`<div class="topic ${fin(t)?'done':''} ${justStamped===t.id?'shake':''}"><button class="chk box" data-t="${t.id}" aria-pressed="${fin(t)}" aria-label="Finished: ${esc(t.t)}"><span>${CHECK}</span></button>
+    <details data-id="${t.id}" ${open.has(t.id)||q?'open':''}><summary><span class="code">${code(t.id)}</span><span class="name">${hl(t.t,q)}</span>${fin(t)?`<span class="stamp ${justStamped===t.id?'thump':''}" aria-hidden="true"><b>DONE</b><i>${stampDate(S.done[t.id])}</i></span>`:''}<span class="meta">${metaOf(t)}</span></summary>
     <div class="body"><div class="covers"><div class="field">Covers</div><ul>${t.sub.map(x=>`<li>${hl(x,q)}</li>`).join('')}</ul></div>
     <div class="lects"><div class="field">Lectures</div><ol>${t.v.map(v=>lec(v,q)).join('')}</ol><a class="more" href="${ys(t.q.replace(/^CLAT /,''))}" target="_blank" rel="noopener">Search Origin CLAT for “${esc(t.q.replace(/^CLAT /,''))}”</a></div></div></details></div>`).join('')}
     ${q||hide?'':`<div class="whole"><div class="field">Lectures covering the whole part</div><ol class="lects">${SECV[s].map(v=>lec(v,'')).join('')}</ol></div>`}</section>`}).join('')||`<p class="empty">Nothing matches “${esc(qEl.value)}”. Try a shorter word.</p>`;
+  justStamped=null;
 }
 let remote=null,saving=false,dirty=false,tm;
 const $=id=>document.getElementById(id);
@@ -45,7 +50,7 @@ const syncEl=$('sync');
 const setSync=k=>syncEl.textContent={ok:'Your marks are saved to your account, so every device you sign in on shows the same progress.',claude:'Your marks are saved to your Claude account, so your phone and laptop show the same progress.',local:'Ticks are saved in this browser on this device.',err:'Couldn’t reach your account just now. Your marks are kept on this device and will save when the connection is back.',slow:'Connecting to your account…'}[k];
 function persist(){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}dirty=true;clearTimeout(tm);tm=setTimeout(flush,600)}
 async function flush(){if(!remote||saving||!dirty)return;saving=true;dirty=false;try{await remote({...S.done});setSync(remote.kind)}catch(e){if(e.status===401){signedOut('You were signed out. Sign in again to keep saving your progress.');return}setSync('err');dirty=true}saving=false;if(dirty)tm=setTimeout(flush,3000)}
-app.addEventListener('click',e=>{const b=e.target.closest('.bub');if(!b)return;const k=b.dataset.t||'v:'+b.dataset.v,d={...S.done};d[k]?delete d[k]:d[k]=true;S={done:d};persist();render();
+app.addEventListener('click',e=>{const b=e.target.closest('.chk');if(!b)return;const k=b.dataset.t||'v:'+b.dataset.v,d={...S.done};if(d[k])delete d[k];else{d[k]=b.dataset.t?today():true;if(b.dataset.t)justStamped=k}S={done:d};persist();render();
   const again=app.querySelector(b.dataset.t?`.box[data-t="${b.dataset.t}"]`:`.ring[data-v="${b.dataset.v}"]`);if(again)again.focus()});
 app.addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS'&&!e.target.open)open.delete(e.target.dataset.id)},true);
 qEl.addEventListener('input',render);
@@ -58,8 +63,21 @@ async function api(path,method='GET',body){
   if(!r.ok)throw Object.assign(new Error(j.error||'Couldn’t reach the server. Check your connection and try again.'),{status:r.status});
   return j;
 }
+function setCase(who){
+  const h=$('case');h.textContent='';
+  h.append((who?who.charAt(0).toUpperCase()+who.slice(1):'You')+' ');
+  const v=document.createElement('span');v.className='v';v.textContent='v.';h.append(v,' CLAT 2028');
+}
+// CLAT is usually held on the first Sunday of December; the 2028 date isn't announced yet.
+const EXAM=Date.UTC(2027,11,5)-5.5*3600e3;
+function drawDue(){
+  const d=Math.ceil((EXAM-Date.now())/864e5);
+  $('due').hidden=d<1;if(d<1)return;
+  $('days').textContent=d===1?'1 day to go':d+' days to go';
+  $('duetxt').textContent='Exam expected Sunday 5 December 2027 (date not announced yet)';
+}
 function showBoard(who){
-  $('auth').hidden=true;$('board').hidden=false;document.body.classList.add('in');
+  $('auth').hidden=true;$('board').hidden=false;$('facts').hidden=true;document.body.classList.add('in');setCase(who);drawDue();
   $('tabs').hidden=!who;if(!who)showTab('syl');
   $('acct').hidden=!who;if(who){$('who').textContent='Signed in as ';const b=document.createElement('b');b.textContent=who;$('who').append(b)}
   render();
@@ -87,8 +105,8 @@ function setMode(m){
 }
 function signedOut(msg){
   remote=null;clearTimeout(tm);dirty=false;saving=false;
-  $('board').hidden=true;$('acct').hidden=true;$('auth').hidden=false;document.body.classList.remove('in');
-  showTab('syl');chat.msgs=[];chat.seen=null;clearTimeout(chat.timer);$('msgs').textContent='';$('newc').hidden=true;
+  $('board').hidden=true;$('acct').hidden=true;$('auth').hidden=false;$('facts').hidden=false;document.body.classList.remove('in');setCase(null);
+  showTab('syl');chat.msgs=[];chat.seen=null;chat.drawnMax=0;clearTimeout(chat.timer);$('msgs').textContent='';$('newc').hidden=true;
   $('pw').value='';$('pw2').value='';$('aerr').textContent=msg||'';
   $('un').focus();
 }
@@ -121,8 +139,8 @@ let scoreBuilt=false;
 function drawScore(){
   const el=$('score');
   if(!scoreBuilt){
-    el.innerHTML=`<div class="big">${ringSvg(150,14)}<div class="pct"><b id="pall">0%</b><span>of the syllabus done</span></div></div>
-    <ul class="parts">${Object.keys(SEC).map(s=>`<li><a href="#sec-${s}"><span class="small">${ringSvg(64,7)}<span class="pct"><b data-p="${s}">0%</b></span></span><span class="lbl">${SHORT[s]||esc(SEC[s][0])}</span><span class="sub" data-n="${s}"></span></a></li>`).join('')}</ul>`;
+    el.innerHTML=`<div class="big">${ringSvg(168,14)}<div class="pct"><b id="pall">0%</b><span>of the syllabus</span></div></div>
+    <ul class="parts">${Object.keys(SEC).map(s=>`<li><a href="#sec-${s}"><span class="small">${ringSvg(72,8)}<span class="pct"><b data-p="${s}">0%</b></span></span><span class="lbl">${SHORT[s]||esc(SEC[s][0])}</span><span class="sub" data-n="${s}"></span></a></li>`).join('')}</ul>`;
     scoreBuilt=true;
   }
   const pct=(a,b)=>b?Math.round(a/b*100):0;
@@ -174,10 +192,10 @@ const chat={msgs:[],seen:null,me:'',admin:false,timer:null,busy:false,
     const box=$('msgs'),atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<80;
     box.textContent='';
     if(!this.msgs.length){const li=document.createElement('li');li.className='roomempty';li.textContent='No messages yet. Say hello and tell everyone what you’re studying today.';box.append(li)}
-    let day='';
+    let day='';const prevMax=this.drawnMax||0;this.drawnMax=this.msgs.reduce((a,m)=>Math.max(a,m.id),prevMax);
     for(const m of this.msgs){
       const d=dayOf(m.ts);if(d!==day){day=d;const s=document.createElement('li');s.className='day';s.textContent=d;box.append(s)}
-      const li=document.createElement('li');li.className='msg'+(m.u===this.me?' me':'');
+      const li=document.createElement('li');li.className='msg'+(m.u===this.me?' me':'')+(prevMax&&m.id>prevMax?' fresh':'');
       const h=document.createElement('div');h.className='mh';
       const u=document.createElement('span');u.className='mu';u.textContent=m.u===this.me?'You':m.u;
       const t=document.createElement('time');t.className='mt';t.dateTime=new Date(m.ts).toISOString();t.textContent=fmtTime(m.ts);
