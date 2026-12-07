@@ -49,7 +49,7 @@ function render(){
 let remote=null,saving=false,dirty=false,tm;
 const $=id=>document.getElementById(id);
 const syncEl=$('sync');
-const setSync=k=>syncEl.textContent={ok:'Your marks are saved to your account, so every device you sign in on shows the same progress.',claude:'Your marks are saved to your Claude account, so your phone and laptop show the same progress.',local:'Ticks are saved in this browser on this device.',err:'Couldn’t reach your account just now. Your marks are kept on this device and will save when the connection is back.',slow:'Connecting to your account…'}[k];
+const setSync=k=>syncEl.textContent={offline:'You’re offline. Your marks are saved on this device and will sync when you’re back online.',ok:'Your marks are saved to your account, so every device you sign in on shows the same progress.',claude:'Your marks are saved to your Claude account, so your phone and laptop show the same progress.',local:'Ticks are saved in this browser on this device.',err:'Couldn’t reach your account just now. Your marks are kept on this device and will save when the connection is back.',slow:'Connecting to your account…'}[k];
 function persist(){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}dirty=true;clearTimeout(tm);tm=setTimeout(flush,600);drawStanding(true)}
 
 // ---- advocate ranks ----
@@ -88,7 +88,14 @@ function drawStanding(acted){
 }
 
 
-async function flush(){if(!remote||saving||!dirty)return;saving=true;dirty=false;try{await remote({...S.done});setSync(remote.kind)}catch(e){if(e.status===401){signedOut('You were signed out. Sign in again to keep saving your progress.');return}setSync('err');dirty=true}saving=false;if(dirty)tm=setTimeout(flush,3000)}
+let offlineStart=false;
+addEventListener('online',async()=>{
+  if(offlineStart){offlineStart=false;try{await api('me')}catch(e){if(e.status===401)return signedOut('Your session ended. Sign in again.')}chat.poll(true)}
+  flush();
+});
+addEventListener('offline',()=>{if(remote)setSync('offline')});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('/sw.js').catch(()=>{});
+async function flush(){if(!remote||saving||!dirty)return;if(!navigator.onLine){setSync('offline');return}saving=true;dirty=false;try{await remote({...S.done});setSync(remote.kind)}catch(e){if(e.status===401){signedOut('You were signed out. Sign in again to keep saving your progress.');return}setSync('err');dirty=true}saving=false;if(dirty)tm=setTimeout(flush,3000)}
 app.addEventListener('click',e=>{const b=e.target.closest('.chk');if(!b)return;const k=b.dataset.t||'v:'+b.dataset.v,d={...S.done};if(d[k])delete d[k];else{d[k]=b.dataset.t?today():true;if(b.dataset.t)justStamped=k}S={done:d};persist();render();
   const again=app.querySelector(b.dataset.t?`.box[data-t="${b.dataset.t}"]`:`.ring[data-v="${b.dataset.v}"]`);if(again)again.focus()});
 app.addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS'&&!e.target.open)open.delete(e.target.dataset.id)},true);
@@ -99,7 +106,7 @@ $('hide').addEventListener('change',e=>{hide=e.target.checked;render()});
 async function api(path,method='GET',body){
   const r=await fetch('/api/'+path,{method,credentials:'same-origin',cache:'no-store',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
   let j={};try{j=await r.json()}catch(e){}
-  if(!r.ok)throw Object.assign(new Error(j.error||'Couldn’t reach the server. Check your connection and try again.'),{status:r.status});
+  if(!r.ok)throw Object.assign(new Error(j.error||'Couldn’t reach the server. Check your connection and try again.'),{status:r.status,pending:!!j.pending});
   return j;
 }
 function setCase(who){
@@ -131,46 +138,45 @@ async function startUser(user){
     setSync('ok');
   }catch(e){if(e.status===401)return signedOut('Your session ended. Sign in again.');setSync('err')}
   shownRank=null;topRank=-1;drawStanding(false);
+  try{localStorage.setItem('clat-last-user',user)}catch(e){}
   chat.poll(true);
 }
-let mode='in';
-function setMode(m){
-  mode=m;const up=m==='up';
-  $('authh').textContent=up?'Create an account':'Sign in';
-  $('asub').textContent=up?'Create account':'Sign in';
-  $('aswap').textContent=up?'Already have an account? Sign in':'New here? Create an account';
-  $('pw2l').hidden=!up;$('pwhint').hidden=!up;
-  $('pw').autocomplete=up?'new-password':'current-password';
-  $('aerr').textContent='';
-}
+// ---- sign-in: Google only; new students choose a public username ----
+const SIGNIN={unavailable:'Google sign-in isn’t set up on this site yet. Try again later.',busy:'Too many sign-in attempts from here. Wait a few minutes and try again.',cancelled:'Google sign-in was cancelled. Try again whenever you’re ready.',expired:'That sign-in took too long. Continue with Google again.',unverified:'That Google account’s email isn’t verified. Verify it with Google, or use a different account.',error:'Google sign-in didn’t work. Try again.'};
 function signedOut(msg){
   remote=null;clearTimeout(tm);dirty=false;saving=false;
   $('board').hidden=true;$('acct').hidden=true;$('auth').hidden=false;$('facts').hidden=false;document.body.classList.remove('in');setCase(null);
   $('standing').hidden=true;shownRank=null;topRank=-1;
   showTab('syl');chat.msgs=[];chat.seen=null;chat.drawnMax=0;clearTimeout(chat.timer);$('msgs').textContent='';$('newc').hidden=true;
-  $('pw').value='';$('pw2').value='';$('aerr').textContent=msg||'';
-  $('un').focus();
+  $('gstep').hidden=false;$('pick').hidden=true;$('aerr').textContent=msg||'';
 }
-$('aswap').addEventListener('click',()=>{setMode(mode==='up'?'in':'up');$('un').focus()});
-$('authf').addEventListener('submit',async e=>{
+let linking=false;
+function showPick(){
+  remote=null;$('board').hidden=true;$('acct').hidden=true;$('auth').hidden=false;$('facts').hidden=true;
+  $('gstep').hidden=true;$('pick').hidden=false;linking=false;setPickMode();$('un').focus();
+}
+function setPickMode(){
+  $('pwl').hidden=!linking;$('perr').textContent='';
+  $('picksub').textContent=linking?'Enter the username and password of your older account here. Its progress moves to your Google account, and you won’t need the password again.':'This is the name other students see in the study room and on the merit list. Your Google name and email stay private.';
+  $('psub').textContent=linking?'Bring my progress':'Save and continue';
+  $('plink').textContent=linking?'Back to choosing a new username':'Already had an account here before Google sign-in? Bring your progress';
+}
+$('plink').addEventListener('click',()=>{linking=!linking;setPickMode();$('un').focus()});
+$('pick').addEventListener('submit',async e=>{
   e.preventDefault();
-  const username=$('un').value.trim(),password=$('pw').value,err=$('aerr');
-  if(!username||!password){err.textContent='Enter your username and password.';return}
-  if(mode==='up'){
-    if(!/^[A-Za-z0-9_.-]{3,32}$/.test(username)){err.textContent='Usernames are 3–32 characters: letters, numbers, dot, dash or underscore.';return}
-    if(password.length<8){err.textContent='Use a password of at least 8 characters.';return}
-    if(password!==$('pw2').value){err.textContent='The two passwords don’t match.';return}
-  }
-  const b=$('asub');b.disabled=true;err.textContent='';
-  try{const r=await api(mode==='up'?'signup':'login','POST',{username,password});$('pw').value='';$('pw2').value='';await startUser(r.user)}
-  catch(x){err.textContent=x.message}
+  const username=$('un').value.trim(),err=$('perr');err.textContent='';
+  if(!/^[A-Za-z0-9_.-]{3,32}$/.test(username)){err.textContent='Usernames are 3–32 characters: letters, numbers, dot, dash or underscore.';return}
+  if(linking&&!$('pw').value){err.textContent='Enter that account’s password.';return}
+  const b=$('psub');b.disabled=true;
+  try{const r=await api('google-finish','POST',linking?{action:'link',username,password:$('pw').value}:{action:'new',username});$('pw').value='';await startUser(r.user)}
+  catch(x){if(x.status===401&&/timed out/.test(x.message)){signedOut(x.message);return}err.textContent=x.message}
   finally{b.disabled=false}
 });
 $('logout').addEventListener('click',async()=>{
   await flush();
   try{await api('logout','POST',{})}catch(e){}
-  try{localStorage.removeItem(LK)}catch(e){} // don't leave this account's ticks on a shared device
-  LK=GUEST;S={done:{}};setMode('in');signedOut('You’re signed out.');
+  try{localStorage.removeItem(LK);localStorage.removeItem('clat-last-user')}catch(e){} // don't leave this account's ticks on a shared device
+  LK=GUEST;S={done:{}};signedOut('You’re signed out.');
 });
 
 // ---- score rings ----
@@ -328,7 +334,7 @@ const chat={msgs:[],seen:null,me:'',admin:false,timer:null,busy:false,
     clearTimeout(this.timer);
     if(remote?.kind!=='ok'||$('board').hidden)return;
     if(!now&&document.hidden){this.timer=setTimeout(()=>this.poll(),30000);return}
-    if(!this.busy){this.busy=true;try{const r=await api('chat');this.me=r.me;this.admin=r.admin;this.pts=r.pts||{};this.update(r.msgs);if(tab==='chat')$('cerr').textContent=''}
+    if(!this.busy){this.busy=true;try{const r=await api('chat');this.me=r.me;this.admin=r.admin;this.pts=r.pts||{};this.update(r.msgs);this.drawMuted(r.muted);if(tab==='chat'&&$('cerr').textContent.startsWith('Couldn’t load'))$('cerr').textContent=''}
       catch(e){if(e.status===401)return signedOut('Your session ended. Sign in again.');if(tab==='chat')$('cerr').textContent='Couldn’t load new messages. Retrying…'}
       this.busy=false}
     this.timer=setTimeout(()=>this.poll(),tab==='chat'?8000:60000);
@@ -338,7 +344,8 @@ const chat={msgs:[],seen:null,me:'',admin:false,timer:null,busy:false,
     // The first load after sign-in only sets the starting point; after that, count what others posted while you were away.
     if(this.seen===null||tab==='chat')this.seen=last;
     else{const fresh=msgs.filter(m=>m.id>this.seen&&m.u!==this.me).length;if(fresh){$('newc').textContent=fresh>9?'9+':fresh;$('newc').hidden=false}}
-    const same=msgs.length===this.msgs.length&&msgs.every((m,i)=>m.id===this.msgs[i].id);
+    const sig=l=>l.map(m=>m.id+':'+(m.reports||0)+(m.hidden?'h':'')).join();
+    const same=sig(msgs)===sig(this.msgs);
     this.msgs=msgs;if(!same)this.draw();
   },
   draw(){
@@ -354,19 +361,27 @@ const chat={msgs:[],seen:null,me:'',admin:false,timer:null,busy:false,
       const t=document.createElement('time');t.className='mt';t.dateTime=new Date(m.ts).toISOString();t.textContent=fmtTime(m.ts);
       h.append(u,rankTag(m.u===this.me?casePoints(S.done):this.pts[m.u]),t);
       const acts=document.createElement('span');acts.className='acts';
+      if(this.admin&&m.reports){li.classList.add('reported');const f=document.createElement('span');f.className='flag';f.textContent=m.reports===1?'Reported once':`Reported ${m.reports} times`;h.append(f);acts.append(this.btn('Keep','dismiss',m))}
       if(m.u===this.me||this.admin)acts.append(this.btn('Delete','delete',m));
       if(this.admin&&m.u!==this.me)acts.append(this.btn('Mute '+m.u,'mute',m));
+      if(!this.admin&&m.u!==this.me)acts.append(this.btn('Report','report',m));
       if(acts.childNodes.length)h.append(acts);
       const x=document.createElement('p');x.className='mx';x.textContent=m.t;
       li.append(h,x);box.append(li);
     }
     if(atEnd||this.justSent){box.scrollTop=box.scrollHeight;this.justSent=false}
   },
+  drawMuted(list){
+    const box=$('mutedbox');if(!this.admin||!list||!list.length){box.hidden=true;return}
+    box.hidden=false;const l=$('mutedlist');l.textContent='';
+    for(const u of list){const b=document.createElement('button');b.type='button';b.textContent='Unmute '+u;
+      b.onclick=async()=>{try{await api('chat','POST',{action:'unmute',user:u});this.poll(true)}catch(e){$('cerr').textContent=e.message}};l.append(b)}
+  },
   btn(label,action,m){const b=document.createElement('button');b.type='button';b.textContent=label;
     b.addEventListener('click',async()=>{
       if(action==='mute'&&!confirm(`Mute ${m.u}? They won’t be able to post, and their messages will be removed.`))return;
       if(action==='delete'&&!confirm('Delete this message?'))return;
-      try{await api('chat','POST',{action,id:m.id});this.poll(true)}catch(e){$('cerr').textContent=e.message}});
+      try{await api('chat','POST',{action,id:m.id});if(action==='report')$('cerr').textContent='Reported. It’s hidden for you, and the admin will review it.';this.poll(true)}catch(e){$('cerr').textContent=e.message}});
     return b}
 };
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tab==='chat')chat.poll(true)});
@@ -421,9 +436,14 @@ async function loadBoard(){
       return;
     }
   }catch(e){}}
+  const qp=new URLSearchParams(location.search),why=qp.get('signin');
+  if(why||qp.has('welcome'))history.replaceState(null,'',location.pathname);
   try{const r=await api('me');await startUser(r.user)}
   catch(e){
-    if(e.status===401){signedOut();return}
+    if(e.status===401){if(e.pending)showPick();else signedOut(SIGNIN[why]||'');return}
+    // No connection: open the board from this device for the last student who signed in here.
+    let last=null;try{last=localStorage.getItem('clat-last-user')}catch(x){}
+    if(!e.status&&last){LK='clat-board-v3:'+last;S={done:load(LK)};remote=d=>api('progress','PUT',{done:d});remote.kind='ok';showBoard(last);setSync('offline');offlineStart=true;return}
     signedOut(e.status===503?'Sign-in isn’t working on this site right now. Try again in a few minutes.':e.message);
   }
 })();

@@ -247,6 +247,19 @@ footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mxdone{text-align:center;max-width:420px}
 .mxdone h3{font-size:28px;margin:0 0 6px}.mxdone p{color:var(--mute);margin:0 0 16px}
+/* Google sign-in */
+.gbtn{display:inline-flex;align-items:center;gap:12px;font:600 16px "Hanken Grotesk",sans-serif;color:#1f1f1f;background:#fff;border:1px solid #747775;border-radius:24px;padding:0 22px 0 14px;min-height:48px;text-decoration:none;margin:4px 0 6px}
+.gbtn svg{width:20px;height:20px}
+.gbtn:hover{background:#f6f8f6}
+.gbtn:focus-visible{outline:2.5px solid var(--violet);outline-offset:2px}
+#pick h2{font-size:30px;margin:0 0 6px}
+/* chat moderation */
+.msg .flag{font-size:12px;font-weight:700;color:var(--tape);background:color-mix(in srgb,var(--tape) 10%,transparent);border-radius:4px;padding:0 6px}
+.msg.reported{background:color-mix(in srgb,var(--tape) 6%,transparent)}
+.msg.gone .mx{color:var(--mute);font-style:italic}
+.muted{margin-top:10px;font-size:14px;color:var(--mute);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted b{color:var(--ink)}
+.muted button{font:600 13px "Hanken Grotesk",sans-serif;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:16px;padding:4px 10px;cursor:pointer}
 @media(max-width:640px){
  .mxprog{text-align:left;margin-left:0}
  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px 6px;padding:0 18px 4px;scrollbar-width:none}.chips button{flex:none}
@@ -279,16 +292,21 @@ footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 </header>
 
 <section class="auth" id="auth" hidden aria-labelledby="authh">
+<div id="gstep">
 <h2 id="authh">Open your case file</h2>
-<p id="authsub">Sign in to pick up where you left off, on any device.</p>
-<form id="authf" novalidate>
-<label>Username <input id="un" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" required></label>
-<label><span>Password <span class="hint" id="pwhint" hidden>(at least 8 characters)</span></span><input id="pw" name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
-<label id="pw2l" hidden>Repeat password <input id="pw2" type="password" autocomplete="new-password" maxlength="128"></label>
+<p>Sign in with your Google account. Other students only see the username you choose, never your name or email.</p>
+<a class="gbtn" id="gbtn" href="/api/google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google</a>
 <p class="err" id="aerr" role="alert"></p>
-<button class="btn" id="asub" type="submit">Sign in</button>
+</div>
+<form id="pick" novalidate hidden>
+<h2>Choose a username</h2>
+<p id="picksub">This is the name other students see in the study room and on the merit list. Your Google name and email stay private.</p>
+<label>Username <input id="un" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32"></label>
+<label id="pwl" hidden>Password for that account <input id="pw" type="password" autocomplete="current-password" maxlength="128"></label>
+<p class="err" id="perr" role="alert"></p>
+<button class="btn" id="psub" type="submit">Save and continue</button>
+<div class="alt"><button class="link" id="plink" type="button">Already had an account here before Google sign-in? Bring your progress</button></div>
 </form>
-<div class="alt"><button class="link" id="aswap" type="button">New here? Create an account</button></div>
 </section>
 <p class="paperfacts" id="facts">The paper: 120 passage-based questions in 2 hours. +1 for a right answer, −0.25 for a wrong one. Every topic comes with a free lecture.</p>
 
@@ -322,10 +340,11 @@ footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 </div>
 <div role="tabpanel" id="p-chat" aria-labelledby="t-chat" hidden>
 <section class="room" aria-labelledby="roomh">
-<header><h2 id="roomh">Study room</h2><p>Everyone on the board, in one room. Be kind, and keep phone numbers to yourself.</p></header>
+<header><h2 id="roomh">Study room</h2><p>Everyone on the board, in one room. Be kind, and keep phone numbers to yourself. Messages disappear after 24 hours.</p></header>
 <ol id="msgs" aria-live="polite"></ol>
 <form id="chatf"><textarea id="ct" rows="1" maxlength="500" placeholder="Ask a doubt or say what you’re studying" aria-label="Message"></textarea><button class="btn" id="csend" type="submit">Send</button></form>
 <div class="chatfoot"><span class="err" id="cerr" role="alert"></span><span id="ccount"></span></div>
+<div class="muted" id="mutedbox" hidden><b>Muted students</b> <span id="mutedlist"></span></div>
 </section>
 </div>
 <div role="tabpanel" id="p-lb" aria-labelledby="t-lb" hidden>

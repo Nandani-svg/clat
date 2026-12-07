@@ -86,11 +86,31 @@ function sessionCookie(token, maxAge) {
   return `${COOKIE}=${token}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Strict`;
 }
 
+// Responses may set several cookies, so cookies are appended rather than replaced.
+function addCookie(res, c) {
+  const prev = res.getHeader('Set-Cookie');
+  res.setHeader('Set-Cookie', prev ? [].concat(prev, c) : c);
+}
+function redirect(res, to) { res.statusCode = 302; res.setHeader('Location', to); res.setHeader('Cache-Control', 'no-store'); res.end(); }
+const origin = req => (process.env.PUBLIC_ORIGIN || `${String(req.headers['x-forwarded-proto'] || 'https').split(',')[0]}://${req.headers.host}`).replace(/\/$/, '');
+
 async function createSession(res, username) {
   const token = crypto.randomBytes(32).toString('base64url');
   await redis('SET', 'sess:' + sha256(token), username, 'EX', SESSION_TTL);
-  res.setHeader('Set-Cookie', sessionCookie(token, SESSION_TTL));
+  await redis('SADD', 'usess:' + username, sha256(token)); // lets every session for a user be ended at once
+  addCookie(res, sessionCookie(token, SESSION_TTL));
 }
+
+// Ends every session for a user except the one making the request (if any).
+async function endOtherSessions(req, username) {
+  const token = parseCookies(req)[COOKIE];
+  const keep = token && token.length <= 100 ? sha256(token) : null;
+  const all = (await redis('SMEMBERS', 'usess:' + username)) || [];
+  for (const h of all) if (h !== keep) { await redis('DEL', 'sess:' + h); await redis('SREM', 'usess:' + username, h); }
+}
+
+async function getUser(username) { const raw = await redis('GET', 'user:' + username); return raw ? JSON.parse(raw) : null; }
+async function putUser(username, rec) { await redis('SET', 'user:' + username, JSON.stringify(rec)); }
 
 async function currentUser(req) {
   const token = parseCookies(req)[COOKIE];
@@ -100,8 +120,12 @@ async function currentUser(req) {
 
 async function endSession(req, res) {
   const token = parseCookies(req)[COOKIE];
-  if (token && token.length <= 100) await redis('DEL', 'sess:' + sha256(token));
-  res.setHeader('Set-Cookie', sessionCookie('', 0));
+  if (token && token.length <= 100) {
+    const h = sha256(token), u = await redis('GET', 'sess:' + h);
+    await redis('DEL', 'sess:' + h);
+    if (u) await redis('SREM', 'usess:' + u, h);
+  }
+  addCookie(res, sessionCookie('', 0));
 }
 
 function clientIp(req) {
@@ -147,7 +171,7 @@ const route = (methods, fn) => async (req, res) => {
     const out = await fn(req, res);
     res.status(200).json(out || { ok: true });
   } catch (e) {
-    if (e instanceof HttpError) return res.status(e.status).json({ error: e.message });
+    if (e instanceof HttpError) return res.status(e.status).json({ error: e.message, ...(e.pending ? { pending: true } : {}) });
     console.error(e);
     res.status(500).json({ error: 'Something went wrong. Try again.' });
   }
@@ -190,5 +214,5 @@ const isAdmin = user => String(process.env.ADMIN_USERS || '').toLowerCase().spli
 module.exports = {
   weekKey, isAdmin, casePoints, pointsOf,
   HttpError, storage, redis, hashPassword, verifyPassword, dummyHash, cleanUsername, checkPassword,
-  createSession, currentUser, endSession, clientIp, overLimit, body, route,
+  createSession, currentUser, endSession, endOtherSessions, getUser, putUser, addCookie, parseCookies, redirect, origin, sha256, clientIp, overLimit, body, route,
 };

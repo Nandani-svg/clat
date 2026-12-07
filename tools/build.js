@@ -33,4 +33,6 @@ const js = fs.readFileSync(__dirname + '/app.template.js', 'utf8');
 if (!js.includes('/*DATA*/')) throw new Error('app.template.js missing /*DATA*/');
 fs.writeFileSync(out + 'app.js', js.replace('/*DATA*/', () => 'const DATA=' + json + ';'));
 fs.copyFileSync(__dirname + '/template.html', out + 'index.html');
+const ver = require('crypto').createHash('sha256').update(fs.readFileSync(out + 'app.js')).update(fs.readFileSync(out + 'index.html')).digest('hex').slice(0, 12);
+fs.writeFileSync(out + 'sw.js', fs.readFileSync(__dirname + '/sw.template.js', 'utf8').replace('/*VERSION*/', ver));
 console.log('built', D.TOP.length, 'topics,', MX.cards.length, 'maxims');
