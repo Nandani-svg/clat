@@ -1,4 +1,4 @@
-// Builds clat-board/index.html from data.json + template.html, applying the audit fixes.
+// Builds clat-board/index.html + app.js from data.json, template.html and app.template.js, applying the audit fixes.
 const fs = require('fs');
 const D = JSON.parse(fs.readFileSync(__dirname + '/data.json', 'utf8'));
 const T = id => D.TOP.find(t => t.id === id);
@@ -25,7 +25,9 @@ D.SEC.G = ['General Knowledge (static)', '28–32 Qs in the paper · this board 
 
 for (const t of D.TOP) for (const v of t.v) if (!/^[\w-]{11}$/.test(v[1]) || !(v[2] > 0)) throw new Error('bad video ' + t.id + ' ' + v);
 const json = JSON.stringify({ SEC: D.SEC, TOP: D.TOP, SECV: D.SECV }).replace(/</g, '\\u003c');
-const tpl = fs.readFileSync(__dirname + '/template.html', 'utf8');
-if (!tpl.includes('/*DATA*/')) throw new Error('template missing /*DATA*/');
-fs.writeFileSync(__dirname + '/../clat-board/index.html', tpl.replace('/*DATA*/', 'const DATA=' + json + ';'));
+const out = __dirname + '/../clat-board/';
+const js = fs.readFileSync(__dirname + '/app.template.js', 'utf8');
+if (!js.includes('/*DATA*/')) throw new Error('app.template.js missing /*DATA*/');
+fs.writeFileSync(out + 'app.js', js.replace('/*DATA*/', () => 'const DATA=' + json + ';'));
+fs.copyFileSync(__dirname + '/template.html', out + 'index.html');
 console.log('built', D.TOP.length, 'topics');
