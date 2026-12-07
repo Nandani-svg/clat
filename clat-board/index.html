@@ -3,143 +3,168 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CLAT Study Board</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a printed syllabus booklet you mark up with a red pen.
-   IDEA: the contents page of an exam guide — roman-numeral parts, dotted leaders, ruled lines.
-   PICTURE: the contents index with each part's count, then the topic list as a ruled register.
-   COLOUR and TYPE: paper white, black ink, one red-pen accent used only for ticks. Newsreader + Public Sans.
-   LAYOUT: one 760px column; nothing boxed, nothing rounded; rules and whitespace do the grouping. */
-:root{color-scheme:light dark;--paper:light-dark(#fff,#161616);--ink:light-dark(#161616,#ecebe7);--mute:light-dark(#6b6b6b,#9b9a96);--rule:light-dark(#dcdcdc,#333);--red:light-dark(#c4161c,#ff6a5f);--hi:light-dark(#f4f4f2,#1f1f1f)}
+/* IDEA: the CLAT OMR answer sheet. White paper, the sheet's pink drop-out "form ink" for every printed
+   line and label, and blue ballpoint for everything the student fills in. Ticks are bubbles you shade.
+   TYPE: Archivo only — expanded + black for headings, condensed for form labels, regular for reading.
+   ONE BOLD THING: the bubbles (topic, lecture, and the per-part answer rows in Contents). Everything else stays quiet. */
+:root{color-scheme:light dark;
+ --paper:light-dark(#fff,#16131a);--ink:light-dark(#1e1b22,#ece8ef);--mute:light-dark(#6a6270,#a69eaa);
+ --form:light-dark(#c2304f,#ee8aa1);--line:light-dark(#efc3cd,#4a2f38);--tint:light-dark(#fdf0f3,#221b23);
+ --pen:light-dark(#22308c,#a9b5ff);--pen-ink:light-dark(#fff,#16131a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
 a{color:inherit}
-.page{max-width:760px;margin:auto;padding:0 max(5vw,18px)}
-h1,h2,.serif{font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:-.01em}
-h1{font-size:clamp(34px,7vw,50px);line-height:1.04;margin:10px 0 22px;text-wrap:balance}
-h2{font-size:28px;line-height:1.1;margin:0}
-.mast{padding:34px 0 8px;border-bottom:2px solid var(--ink)}
-.kicker{font-size:14px;color:var(--mute)}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);margin:0}
-.facts div{padding:10px 12px 12px 0;font-size:14px;color:var(--mute)}
-.facts b{display:block;font:600 22px/1.2 Newsreader,Georgia,serif;color:var(--ink)}
-.facts div+div{padding-left:12px;border-left:1px solid var(--rule)}
-.tot{margin:14px 0 18px;font-size:15px}
-.contents{padding:22px 0 6px}
-.contents h2{font-size:15px;font-family:inherit;font-weight:600;color:var(--mute);letter-spacing:0;margin-bottom:6px}
-.crow{display:flex;align-items:baseline;gap:10px;text-decoration:none;padding:9px 0;font-size:18px;min-height:44px}
-.crow .rn{font-family:Newsreader,Georgia,serif;width:1.6em;color:var(--mute)}
-.crow .nm{font-family:Newsreader,Georgia,serif;font-weight:500}
-.lead{flex:1;border-bottom:1px dotted var(--mute);transform:translateY(-5px);min-width:16px}
-.crow .ct{font-size:15px;white-space:nowrap}
-.crow:hover .nm{text-decoration:underline;text-underline-offset:3px}
-.tools{position:sticky;top:0;z-index:3;background:var(--paper);display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--rule);margin-top:10px}
-.tools input[type=search]{flex:1 1 220px;font:16px "Public Sans",sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;padding:10px 2px;min-height:44px;outline:0}
-.tools input[type=search]:focus{border-bottom-color:var(--red)}
+.page{max-width:780px;margin:auto;padding:0 max(5vw,20px) 0 max(5vw,34px);position:relative}
+/* OMR timing track down the left edge of the sheet */
+.page::before{content:"";position:absolute;left:max(calc(5vw - 22px),8px);top:28px;bottom:0;width:9px;
+ background:repeating-linear-gradient(var(--ink) 0 5px,transparent 5px 22px);opacity:.85;pointer-events:none}
+.cond{font-stretch:75%}
+h1,h2{font-stretch:118%;font-weight:850;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(34px,6.6vw,56px);line-height:1;margin:14px 0 20px;text-wrap:balance}
+h2{font-size:24px;line-height:1.15}
+
+.top{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;padding-top:26px;font-size:14px}
+.brand{font-stretch:75%;font-weight:700;color:var(--form);font-size:15px}
+.who{color:var(--mute)}.who b{color:var(--ink);font-weight:650}
+.link{border:0;background:none;padding:10px 0;font:inherit;color:var(--ink);text-decoration:underline;text-decoration-color:var(--form);text-underline-offset:3px;cursor:pointer;min-height:44px;text-align:left}
+
+/* the instructions box at the head of every answer sheet */
+.instr{border:1.5px solid var(--form);background:var(--tint);padding:12px 16px 14px;margin:0 0 26px}
+.instr h3{margin:0 0 2px;font:700 14px/1.3 Archivo,sans-serif;font-stretch:75%;color:var(--form)}
+.instr p{margin:0;font-size:15.5px;max-width:62ch}
+
+.field{font:600 13.5px/1.3 Archivo,sans-serif;font-stretch:75%;color:var(--form)}
+.tot{margin:0 0 8px;font-size:17px}.tot b{font-weight:750;color:var(--pen)}
+
+/* Contents as answer rows: one bubble per topic */
+.contents{margin:6px 0 10px}
+.crow{display:grid;grid-template-columns:2.2em minmax(0,13em) minmax(0,1fr) auto;gap:4px 14px;align-items:center;text-decoration:none;padding:9px 0;min-height:48px;border-bottom:1px solid var(--line)}
+.crow:first-of-type{border-top:1px solid var(--line)}
+.crow .rn{font-stretch:75%;font-weight:700;color:var(--form)}
+.crow .nm{font-weight:600}
+.crow:hover .nm{text-decoration:underline;text-decoration-color:var(--form);text-underline-offset:3px}
+.dots{display:flex;flex-wrap:wrap;gap:5px}
+.dots i{width:13px;height:13px;border-radius:50%;border:1.25px solid var(--form)}
+.dots i.f{background:var(--pen);border-color:var(--pen)}
+.crow .ct{font-size:14px;color:var(--mute);white-space:nowrap}
+
+.tools{position:sticky;top:0;z-index:3;background:var(--paper);display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1.5px solid var(--form);margin-top:18px}
+.tools input[type=search]{flex:1 1 240px;font:16px Archivo,sans-serif;color:var(--ink);background:var(--tint);border:1.5px solid var(--line);border-radius:0;padding:10px 12px;min-height:44px;outline:0}
+.tools input[type=search]::placeholder{color:var(--mute)}
+.tools input[type=search]:focus{border-color:var(--form)}
 .tools label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px;cursor:pointer;white-space:nowrap}
-.tools input[type=checkbox]{width:18px;height:18px;accent-color:var(--red)}
-section.part{padding:40px 0 8px;scroll-margin-top:66px}
-.phead{display:flex;gap:14px;align-items:baseline;border-bottom:1.5px solid var(--ink);padding-bottom:10px}
-.phead .rn{font:500 28px Newsreader,Georgia,serif;color:var(--red)}
+.tools input[type=checkbox]{width:18px;height:18px;accent-color:var(--pen)}
+
+section.part{padding:44px 0 6px;scroll-margin-top:70px}
+.phead{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.phead .rn{font-stretch:75%;font-weight:800;font-size:24px;color:var(--form)}
 .phead .ct{margin-left:auto;font-size:14px;color:var(--mute);white-space:nowrap}
-.pmeta{font-size:14px;color:var(--mute);font-style:italic;margin:8px 0 4px}
-.topic{display:grid;grid-template-columns:40px minmax(0,1fr);border-bottom:1px solid var(--rule)}
-.box,.ring{border:0;background:none;padding:0;cursor:pointer;color:var(--red);display:grid;place-items:center}
-.box{width:40px;height:52px;justify-items:start}
-.box span{width:20px;height:20px;border:1.5px solid var(--ink);display:grid;place-items:center;position:relative}
-.box svg,.ring svg{position:absolute;width:26px;height:26px;left:-2px;top:-9px;opacity:0;transition:opacity .15s}
-.box[aria-pressed=true] svg,.ring[aria-pressed=true] svg{opacity:1}
-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;padding:14px 0;min-height:52px}
+.pmeta{font-size:14.5px;color:var(--mute);margin:4px 0 12px}
+
+/* bubbles */
+.bub{border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;color:var(--pen-ink)}
+.bub span{border-radius:50%;border:1.5px solid var(--form);display:grid;place-items:center;font:700 11px/1 Archivo,sans-serif;font-stretch:75%;color:var(--form);position:relative;overflow:hidden}
+.bub span::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--pen);transform:scale(0);transition:transform .18s ease-out}
+.bub[aria-pressed=true] span{border-color:var(--pen)}
+.bub[aria-pressed=true] span::after{transform:scale(1)}
+.bub:hover span{background:var(--tint)}
+.box{width:48px;height:56px;justify-items:start}
+.box span{width:28px;height:28px}
+.ring{width:34px;height:40px;justify-items:start}
+.ring span{width:18px;height:18px}
+
+.topic{display:grid;grid-template-columns:48px minmax(0,1fr);border-top:1px solid var(--line)}
+.topic:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:15px 0;min-height:56px}
 summary::-webkit-details-marker{display:none}
-summary:hover .name{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--mute)}
-.code{font-size:13px;color:var(--mute)}
-.name{font-weight:500;font-size:17px}
-.meta{font-size:13.5px;color:var(--mute);white-space:nowrap}
-.meta::after{content:"+";display:inline-block;width:1em;margin-left:8px;text-align:center;font:400 20px/0 Newsreader,serif;color:var(--ink);transform:translateY(2px)}
-details[open] .meta::after{content:"–"}
-.topic.done .name{color:var(--mute)}
-.body{display:grid;gap:18px;padding:0 0 22px 3.6em}
-@media(min-width:720px){.body{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px}}
-.body h4{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--mute)}
+summary:hover .name{text-decoration:underline;text-decoration-color:var(--form);text-underline-offset:3px}
+.code{font-size:13px;font-stretch:75%;font-weight:700;color:var(--form)}
+.name{font-weight:600;font-size:17px}
+.meta{font-size:13.5px;color:var(--mute);white-space:nowrap;display:flex;gap:12px;align-items:baseline}
+.meta::after{content:"+";width:1em;text-align:center;font:500 20px/0 Archivo,sans-serif;color:var(--form)}
+details[open] .meta::after{content:"−"}
+.topic.done .name{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--pen);text-decoration-thickness:1.5px}
+.body{display:grid;gap:18px;padding:0 0 22px 3.7em}
+@media(min-width:720px){.body{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px}}
 .covers ul{margin:0;padding:0;list-style:none;font-size:15px}
 .covers li{padding:3px 0 3px 14px;position:relative}
-.covers li::before{content:"–";position:absolute;left:0;color:var(--mute)}
-.lects ol,ol.lects{margin:0;padding:0;list-style:none}
-.lec{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:start}
-.ring{width:30px;height:40px;justify-items:start}
-.ring span{width:15px;height:15px;border:1.5px solid var(--mute);border-radius:50%;position:relative}
-.ring svg{width:22px;height:22px;left:-2px;top:-8px}
-.lec a{display:flex;align-items:baseline;gap:6px;text-decoration:none;padding:9px 0;font-size:15px;min-height:40px}
-.lec a .lt{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.covers li::before{content:"";position:absolute;left:0;top:.75em;width:7px;height:2px;background:var(--form)}
+.lects ol,ol.lects{margin:4px 0 0;padding:0;list-style:none}
+.lec{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start}
+.lec a{display:flex;align-items:baseline;gap:10px;text-decoration:none;padding:9px 0;font-size:15px;min-height:40px}
+.lec a .lt{flex:1;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .lec a:hover .lt{text-decoration-color:var(--ink)}
-.lec .dur{white-space:nowrap;font-size:14px}
+.lec .dur{white-space:nowrap;font-size:13.5px;color:var(--mute)}
 .lec .by{grid-column:2;font-size:12.5px;color:var(--mute);margin:-8px 0 6px}
 .lec.seen .lt{color:var(--mute)}
-.tag{font-size:11.5px;font-weight:600;color:var(--red);border:1px solid currentColor;padding:0 4px;margin-left:4px;white-space:nowrap}
-.more{display:inline-block;margin:6px 0 0 30px;font-size:14px;color:var(--mute);padding:8px 0}
-.whole{padding:18px 0 0}.whole h4{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--mute)}
+.tag{font-size:12px;font-weight:600;font-stretch:75%;color:var(--form);border:1px solid currentColor;padding:0 5px;white-space:nowrap}
+.more{display:inline-block;margin:6px 0 0 34px;font-size:14px;color:var(--mute);padding:8px 0}
+.whole{padding:22px 0 0}
 .empty{padding:28px 0;color:var(--mute)}
-footer{margin-top:48px;border-top:2px solid var(--ink);padding:16px 0 56px;font-size:14px;color:var(--mute);display:grid;gap:10px}
-footer p{margin:0}footer b{color:var(--ink);font-weight:600}
-:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-mark{background:var(--hi);color:inherit;box-shadow:0 2px 0 var(--red)}
+
+/* sign-in: the candidate-details block of the sheet */
+.auth{max-width:440px;margin:8px 0 10px;border:1.5px solid var(--form)}
+.auth header{background:var(--form);color:var(--paper);padding:10px 16px}
+.auth header h2{font-size:22px;color:inherit}
+.auth .inner{padding:16px 16px 18px}
+.auth p{margin:0 0 16px;color:var(--mute);font-size:15px}
+.auth form{display:grid;gap:14px}
+.auth label{display:grid;gap:4px}
+.auth input{font:17px Archivo,sans-serif;color:var(--pen);background:var(--tint);border:1.5px solid var(--line);border-radius:0;padding:10px 12px;min-height:46px;outline:0}
+.auth input:focus{border-color:var(--form)}
+.auth .hint{font-weight:400;color:var(--mute)}
+.auth .err{color:var(--form);font-size:15px;font-weight:600;min-height:1.4em;margin:0}
+.btn{font:700 16px Archivo,sans-serif;color:var(--pen-ink);background:var(--pen);border:0;border-radius:0;padding:12px 22px;min-height:48px;cursor:pointer;justify-self:start}
+.btn[disabled]{opacity:.6;cursor:progress}
+.auth .alt{border-top:1px solid var(--line);margin-top:16px;padding-top:4px}
+
+footer{margin-top:56px;border-top:1.5px solid var(--form);padding:16px 0 56px;font-size:14px;color:var(--mute);display:grid;gap:10px}
+footer p{margin:0;max-width:70ch}footer b{color:var(--ink);font-weight:650}
+:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+mark{background:var(--tint);color:inherit;box-shadow:0 2px 0 var(--form)}
+[hidden]{display:none!important}
 @media(max-width:600px){
- .facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-left:0;padding-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--rule)}
- summary{grid-template-columns:minmax(0,1fr) auto}.code{display:none}
- .meta{grid-column:1;grid-row:2}.meta::after{position:absolute;right:0;top:16px;transform:none}
- summary{position:relative;padding-right:28px}
+ .crow{grid-template-columns:2em minmax(0,1fr) auto}.crow .dots{grid-column:2/4;grid-row:2}
+ summary{grid-template-columns:minmax(0,1fr);position:relative;padding-right:30px}.code{display:none}
+ .meta::after{position:absolute;right:0;top:27px}
  .body{padding-left:0}
 }
-.acct{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;font-size:14px;color:var(--mute);margin:0 0 4px}
-.acct b{color:var(--ink);font-weight:600}
-.link{border:0;background:none;text-align:left;padding:10px 0;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
-.auth{max-width:420px;padding:36px 0 24px}
-.auth h2{font-size:30px;margin-bottom:6px}
-.auth p{margin:0 0 18px;color:var(--mute);font-size:15px}
-.auth form{display:grid;gap:16px}
-.auth label{display:grid;gap:2px;font-size:14px;font-weight:600}
-.auth input{font:16px "Public Sans",sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;padding:10px 2px;min-height:44px;outline:0}
-.auth input:focus{border-bottom-color:var(--red)}
-.auth .hint{font-weight:400;color:var(--mute);font-size:13px}
-.auth .err{color:var(--red);font-size:15px;min-height:1.4em;margin:0}
-.btn{font:600 16px "Public Sans",sans-serif;color:var(--paper);background:var(--ink);border:0;border-radius:0;padding:12px 18px;min-height:48px;cursor:pointer;justify-self:start}
-.btn[disabled]{opacity:.6;cursor:progress}
-.alt{display:flex;flex-direction:column;align-items:flex-start;margin-top:14px;border-top:1px solid var(--rule);padding-top:6px}
-[hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.box svg,.ring svg{transition:none}}
+@media(prefers-reduced-motion:reduce){.bub span::after{transition:none}}
 </style></head><body>
 <div class="page">
-<header class="mast">
-<div class="acct"><span class="kicker">CLAT UG · syllabus &amp; lectures</span><span id="acct" hidden><span id="who"></span> <button class="link" id="logout" type="button">Log out</button></span></div>
-<h1>Everything you need to study for CLAT, topic by topic</h1>
-<div class="facts">
-<div><b>120</b>questions</div><div><b>2 hours</b>one sitting</div><div><b>+1 / −0.25</b>right / wrong</div><div><b>5 parts</b>all passage-based</div>
-</div>
-</header>
+<div class="top"><span class="brand">CLAT study board</span><span id="acct" hidden><span class="who" id="who"></span> <button class="link" id="logout" type="button">Log out</button></span></div>
+<h1>The whole CLAT syllabus, with a lecture for every topic</h1>
+<div class="instr"><h3>About the paper</h3><p>120 passage-based questions in 2 hours, across five parts. Each right answer gets 1 mark and each wrong one loses a quarter, so leave a bubble blank when you’re guessing blind.</p></div>
+
 <section class="auth" id="auth" hidden aria-labelledby="authh">
-<h2 id="authh">Sign in</h2>
-<p id="authsub">Sign in to save your ticks to your account, so they follow you to any device.</p>
+<header><h2 id="authh">Sign in</h2></header>
+<div class="inner">
+<p id="authsub">Your progress is saved to your account, so it shows up on every device you sign in on.</p>
 <form id="authf" novalidate>
-<label>Username <input id="un" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" required></label>
-<label>Password <span class="hint" id="pwhint" hidden>At least 8 characters</span><input id="pw" name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
-<label id="pw2l" hidden>Repeat password <input id="pw2" type="password" autocomplete="new-password" maxlength="128"></label>
+<label><span class="field">Username</span><input id="un" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" required></label>
+<label><span class="field">Password <span class="hint" id="pwhint" hidden>(at least 8 characters)</span></span><input id="pw" name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+<label id="pw2l" hidden><span class="field">Repeat password</span><input id="pw2" type="password" autocomplete="new-password" maxlength="128"></label>
 <p class="err" id="aerr" role="alert"></p>
 <button class="btn" id="asub" type="submit">Sign in</button>
 </form>
-<div class="alt"><button class="link" id="aswap" type="button">New here? Create an account</button><button class="link" id="guest" type="button">Continue without an account (ticks stay on this device)</button></div>
+<div class="alt"><button class="link" id="aswap" type="button">New here? Create an account</button></div>
+</div>
 </section>
+
 <div id="board" hidden>
 <p class="tot" id="tot"></p>
-<nav class="contents" aria-label="Contents"><h2>Contents</h2><div id="toc"></div></nav>
-<div class="tools"><input type="search" id="q" placeholder="Find a topic or lecture — e.g. negligence" aria-label="Find a topic or lecture"><label><input type="checkbox" id="hide"> Hide finished</label></div>
+<nav class="contents" aria-label="Contents" id="toc"></nav>
+<div class="tools"><input type="search" id="q" placeholder="Find a topic or lecture, e.g. negligence" aria-label="Find a topic or lecture"><label><input type="checkbox" id="hide"> Hide finished topics</label></div>
 <main id="app"></main>
 </div>
 <footer>
 <p><b>Lectures</b> are from <a href="https://www.youtube.com/@OriginCLAT">Origin CLAT</a> (Abhyuday Pandey). Where he has no lesson on a topic, the best CLAT lesson from another channel is listed with its channel name under it.</p>
-<p><b>Start here:</b> <a href="https://www.youtube.com/watch?v=iwV0r4Gn3r4">CLAT preparation after Class 10</a> and <a href="https://www.youtube.com/watch?v=s21dCD3qRqU">all five parts — past papers marathon</a>. Past papers are free at <a href="https://consortiumofnlus.ac.in">consortiumofnlus.ac.in</a>.</p>
+<p><b>Start here:</b> <a href="https://www.youtube.com/watch?v=iwV0r4Gn3r4">CLAT preparation after Class 10</a> and <a href="https://www.youtube.com/watch?v=s21dCD3qRqU">all five parts in one past-papers marathon</a>. Past papers are free at <a href="https://consortiumofnlus.ac.in">consortiumofnlus.ac.in</a>.</p>
 <p><b>Pattern watch:</b> in July 2026 an expert committee recommended dropping GK and merging Legal and Logical reasoning in future CLATs. Nothing is confirmed for CLAT 2028 yet.</p>
-<p id="sync">Ticks are saved on this device.</p>
+<p id="sync"></p>
 </footer>
 </div>
 <script src="app.js" defer></script>
