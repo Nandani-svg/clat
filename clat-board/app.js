@@ -139,6 +139,7 @@ async function startUser(user){
   }catch(e){if(e.status===401)return signedOut('Your session ended. Sign in again.');setSync('err')}
   shownRank=null;topRank=-1;drawStanding(false);
   try{localStorage.setItem('clat-last-user',user)}catch(e){}
+  $('delacct').hidden=false;
   chat.poll(true);
 }
 // ---- sign-in: Google only; new students choose a public username ----
@@ -148,29 +149,29 @@ function signedOut(msg){
   $('board').hidden=true;$('acct').hidden=true;$('auth').hidden=false;$('facts').hidden=false;document.body.classList.remove('in');setCase(null);
   $('standing').hidden=true;shownRank=null;topRank=-1;
   showTab('syl');chat.msgs=[];chat.seen=null;chat.drawnMax=0;clearTimeout(chat.timer);$('msgs').textContent='';$('newc').hidden=true;
-  $('gstep').hidden=false;$('pick').hidden=true;$('aerr').textContent=msg||'';
+  $('gstep').hidden=false;$('pick').hidden=true;$('aerr').textContent=msg||'';$('delacct').hidden=true;
 }
-let linking=false;
 function showPick(){
   remote=null;$('board').hidden=true;$('acct').hidden=true;$('auth').hidden=false;$('facts').hidden=true;
-  $('gstep').hidden=true;$('pick').hidden=false;linking=false;setPickMode();$('un').focus();
+  $('gstep').hidden=true;$('pick').hidden=false;$('perr').textContent='';$('un').focus();
 }
-function setPickMode(){
-  $('pwl').hidden=!linking;$('perr').textContent='';
-  $('picksub').textContent=linking?'Enter the username and password of your older account here. Its progress moves to your Google account, and you won’t need the password again.':'This is the name other students see in the study room and on the merit list. Your Google name and email stay private.';
-  $('psub').textContent=linking?'Bring my progress':'Save and continue';
-  $('plink').textContent=linking?'Back to choosing a new username':'Already had an account here before Google sign-in? Bring your progress';
-}
-$('plink').addEventListener('click',()=>{linking=!linking;setPickMode();$('un').focus()});
 $('pick').addEventListener('submit',async e=>{
   e.preventDefault();
   const username=$('un').value.trim(),err=$('perr');err.textContent='';
   if(!/^[A-Za-z0-9_.-]{3,32}$/.test(username)){err.textContent='Usernames are 3–32 characters: letters, numbers, dot, dash or underscore.';return}
-  if(linking&&!$('pw').value){err.textContent='Enter that account’s password.';return}
   const b=$('psub');b.disabled=true;
-  try{const r=await api('google-finish','POST',linking?{action:'link',username,password:$('pw').value}:{action:'new',username});$('pw').value='';await startUser(r.user)}
+  try{const r=await api('google-finish','POST',{action:'new',username});await startUser(r.user)}
   catch(x){if(x.status===401&&/timed out/.test(x.message)){signedOut(x.message);return}err.textContent=x.message}
   finally{b.disabled=false}
+});
+$('delacct').addEventListener('click',async()=>{
+  const me=$('who').querySelector('b')?.textContent||'';
+  const typed=prompt(`This deletes your account, all your progress, your rank and your study room messages for good.\n\nType your username (${me}) to confirm:`);
+  if(typed===null)return;
+  try{await api('account','POST',{action:'delete',confirm:typed});
+    try{localStorage.removeItem(LK);localStorage.removeItem('clat-last-user')}catch(e){}
+    LK=GUEST;S={done:{}};signedOut('Your account has been deleted.')}
+  catch(x){alert(x.message)}
 });
 $('logout').addEventListener('click',async()=>{
   await flush();

@@ -302,10 +302,8 @@ footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 <h2>Choose a username</h2>
 <p id="picksub">This is the name other students see in the study room and on the merit list. Your Google name and email stay private.</p>
 <label>Username <input id="un" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32"></label>
-<label id="pwl" hidden>Password for that account <input id="pw" type="password" autocomplete="current-password" maxlength="128"></label>
 <p class="err" id="perr" role="alert"></p>
 <button class="btn" id="psub" type="submit">Save and continue</button>
-<div class="alt"><button class="link" id="plink" type="button">Already had an account here before Google sign-in? Bring your progress</button></div>
 </form>
 </section>
 <p class="paperfacts" id="facts">The paper: 120 passage-based questions in 2 hours. +1 for a right answer, −0.25 for a wrong one. Every topic comes with a free lecture.</p>
@@ -355,6 +353,7 @@ footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 <footer>
 <p><b>Pattern watch:</b> in July 2026 an expert committee recommended dropping GK and merging Legal and Logical reasoning in future CLATs. Nothing is confirmed for CLAT 2028 yet.</p>
 <p id="sync"></p>
+<p class="privacy"><b>Privacy:</b> the board keeps your username, a private ID from Google, your progress, and your study room messages (deleted after 24 hours). Your Google name and email are never stored or shown to anyone. <button class="link" type="button" id="delacct" hidden>Delete my account</button></p>
 </footer>
 </div>
 <script src="app.js" defer></script>

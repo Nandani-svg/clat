@@ -3,12 +3,6 @@ const crypto = require('crypto');
 
 const COOKIE = '__Host-clat_sid';
 const SESSION_TTL = 60 * 60 * 24 * 30; // 30 days
-// Passwords attackers try first; rejected at sign-up.
-const COMMON = new Set(['password', 'password1', 'password123', '12345678', '123456789', '1234567890', 'qwertyuiop',
-  'qwerty123', 'iloveyou', '11111111', '00000000', 'abcd1234', 'abc12345', 'letmein1', 'welcome1', 'sunshine',
-  'princess', 'football', 'baseball', 'superman', 'trustno1', 'passw0rd', 'p@ssw0rd', 'india123', 'clat2027', 'clat2028']);
-const SCRYPT = { N: 16384, r: 8, p: 1, len: 32 };
-
 class HttpError extends Error {
   constructor(status, message) { super(message); this.status = status; }
 }
@@ -35,43 +29,21 @@ async function redis(...cmd) {
 
 const sha256 = s => crypto.createHash('sha256').update(s).digest('hex');
 
-function scrypt(password, salt, o = SCRYPT) {
-  return new Promise((res, rej) =>
-    crypto.scrypt(password.normalize('NFKC'), salt, o.len, { N: o.N, r: o.r, p: o.p, maxmem: 64 * 1024 * 1024 },
-      (e, k) => (e ? rej(e) : res(k))));
-}
-
-async function hashPassword(password) {
-  const salt = crypto.randomBytes(16);
-  const key = await scrypt(password, salt);
-  return ['scrypt', SCRYPT.N, SCRYPT.r, SCRYPT.p, salt.toString('base64'), key.toString('base64')].join('$');
-}
-
-async function verifyPassword(password, stored) {
-  const [alg, N, r, p, salt, key] = String(stored).split('$');
-  if (alg !== 'scrypt') return false;
-  const want = Buffer.from(key, 'base64');
-  const got = await scrypt(password, Buffer.from(salt, 'base64'), { N: +N, r: +r, p: +p, len: want.length });
-  return got.length === want.length && crypto.timingSafeEqual(got, want);
-}
-
-// A fixed hash to check against when the username does not exist, so a miss takes as long as a wrong password.
-const dummy = hashPassword(crypto.randomBytes(16).toString('hex'));
-const dummyHash = () => dummy;
-
+// Names that could pass for staff or the site itself, and a few abusive words, can't be taken.
+const RESERVED = /^(admin|administrator|mod|moderator|staff|support|help|official|system|root|owner|team|clat|clatboard|clathoga|nyaya|null|undefined|anonymous|you|me)$/;
+const BLOCKED = /(admin|moderator|official|fuck|shit|bitch|chutiya|madarchod|behenchod|bhosdi|randi|gandu)/;
 function cleanUsername(u) {
   if (typeof u !== 'string') return null;
   u = u.trim().toLowerCase();
   return /^[a-z0-9_.-]{3,32}$/.test(u) ? u : null;
 }
-
-function checkPassword(p, username) {
-  if (typeof p !== 'string' || p.length < 8) return 'Use a password of at least 8 characters.';
-  if (p.length > 128) return 'Use a password of at most 128 characters.';
-  if (username && p.toLowerCase().includes(username)) return 'Your password can’t contain your username.';
-  if (COMMON.has(p.toLowerCase()) || /^(.)\1+$/.test(p)) return 'That password is too easy to guess. Pick another.';
+function usernameProblem(u) {
+  if (!u) return 'Usernames are 3–32 characters: letters, numbers, dot, dash or underscore.';
+  if (RESERVED.test(u) || BLOCKED.test(u.replace(/[_.-]/g, ''))) return 'That username isn’t allowed. Try another.';
+  if (!/[a-z]/.test(u)) return 'Usernames need at least one letter.';
   return null;
 }
+
 
 function parseCookies(req) {
   const out = {};
@@ -128,8 +100,9 @@ async function endSession(req, res) {
   addCookie(res, sessionCookie('', 0));
 }
 
+// Vercel sets these from the real connection; anything the browser sends in them is overwritten.
 function clientIp(req) {
-  return String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim();
+  return String(req.headers['x-vercel-forwarded-for'] || req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim();
 }
 
 // Fixed-window counter. Returns true once `limit` is passed within `windowSec`.
@@ -209,10 +182,19 @@ async function pointsOf(users) {
   return out;
 }
 
-const isAdmin = user => String(process.env.ADMIN_USERS || '').toLowerCase().split(',').map(s => s.trim()).includes(user);
+// Admins are Google accounts whose email is listed in ADMIN_EMAILS. Only a hash of an admin's email is kept,
+// saved at Google sign-in; removing an email from ADMIN_EMAILS takes the rights away at once.
+const adminHashes = () => String(process.env.ADMIN_EMAILS || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean).map(e => sha256('admin:' + e));
+async function isAdmin(user) {
+  const list = adminHashes();
+  if (!list.length) return false;
+  const rec = await getUser(user);
+  const h = rec && rec.g ? await redis('GET', 'gadmin:' + rec.g) : null;
+  return !!h && list.includes(h);
+}
 
 module.exports = {
   weekKey, isAdmin, casePoints, pointsOf,
-  HttpError, storage, redis, hashPassword, verifyPassword, dummyHash, cleanUsername, checkPassword,
+  HttpError, storage, redis, cleanUsername, usernameProblem, adminHashes,
   createSession, currentUser, endSession, endOtherSessions, getUser, putUser, addCookie, parseCookies, redirect, origin, sha256, clientIp, overLimit, body, route,
 };

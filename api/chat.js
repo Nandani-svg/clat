@@ -20,8 +20,9 @@ const clean = t => typeof t === 'string'
 module.exports = L.route(['GET', 'POST'], async req => {
   const user = await L.currentUser(req);
   if (!user) throw new L.HttpError(401, 'Not signed in.');
-  const admin = L.isAdmin(user);
+  const admin = await L.isAdmin(user);
 
+  if (req.method === 'GET' && await L.overLimit('chatget:' + user, 40, 60)) throw new L.HttpError(429, 'Too many requests. Wait a moment.');
   await expire();
   if (req.method === 'GET') {
     const raw = (await L.redis('LRANGE', KEY, 0, SHOW - 1)) || [];

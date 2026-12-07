@@ -2,6 +2,7 @@ const L = require('./_lib');
 
 module.exports = L.route(['GET'], async req => {
   L.storage();
+  if (await L.overLimit('me:' + L.clientIp(req), 120, 60)) throw new L.HttpError(429, 'Too many requests. Wait a moment.');
   const user = await L.currentUser(req);
   if (!user) {
     // Signed in with Google but no username chosen yet: the page shows the "choose a username" step.

@@ -32,6 +32,9 @@ module.exports = async (req, res) => {
     if (claims.email_verified !== true) return fail('unverified');
 
     const sub = String(claims.sub);
+    const ah = L.sha256('admin:' + String(claims.email || '').toLowerCase());
+    if (L.adminHashes().includes(ah)) await L.redis('SET', 'gadmin:' + sub, ah);
+    else await L.redis('DEL', 'gadmin:' + sub);
     const known = await L.redis('GET', 'gsub:' + sub);
     if (known && await L.getUser(known)) {
       await L.endSession(req, res);

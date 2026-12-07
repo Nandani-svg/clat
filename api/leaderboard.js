@@ -4,6 +4,7 @@ const L = require('./_lib');
 module.exports = L.route(['GET'], async req => {
   const user = await L.currentUser(req);
   if (!user) throw new L.HttpError(401, 'Not signed in.');
+  if (await L.overLimit('lbget:' + user, 30, 60)) throw new L.HttpError(429, 'Too many requests. Wait a moment.');
   const wk = L.weekKey();
   const flat = (await L.redis('ZREVRANGE', wk, 0, 9, 'WITHSCORES')) || [];
   const top = [];
