@@ -1,0 +1,1528 @@
+{
+ "SEC": {
+  "E": [
+   "English Language",
+   "22–26 Qs · ~20%"
+  ],
+  "G": [
+   "General Knowledge (static)",
+   "Static GK only. Current affairs removed from this board."
+  ],
+  "L": [
+   "Legal Reasoning",
+   "28–32 Qs · ~25%"
+  ],
+  "R": [
+   "Logical Reasoning",
+   "22–26 Qs · ~20%"
+  ],
+  "Q": [
+   "Quantitative Techniques",
+   "10–14 Qs · ~10%"
+  ]
+ },
+ "TOP": [
+  {
+   "id": "E1",
+   "s": "E",
+   "t": "Reading comprehension: main idea & purpose",
+   "sub": [
+    "Central theme of the passage",
+    "Author's main argument",
+    "Purpose of a paragraph",
+    "Passage structure (claim → example → conclusion)",
+    "Remembering what you read"
+   ],
+   "v": [
+    [
+     "Ultimate CLAT English: master reading comprehension",
+     "BuC113MAoJY",
+     655
+    ],
+    [
+     "English for CLAT: how to start (Foundation)",
+     "BIKzOhbM_Ds",
+     939
+    ],
+    [
+     "Basics of CLAT prep: CR & RC",
+     "z7JjkkitTng",
+     2155
+    ],
+    [
+     "How to read a passage without marking",
+     "N8BVN1XXkiU",
+     80
+    ]
+   ],
+   "q": "CLAT English main idea reading comprehension"
+  },
+  {
+   "id": "E2",
+   "s": "E",
+   "t": "Inference & assumption questions",
+   "sub": [
+    "What can be inferred",
+    "What the author assumes",
+    "Must be true vs could be true",
+    "Avoiding outside knowledge"
+   ],
+   "v": [
+    [
+     "CR Week Day 2: inference & assumptions",
+     "Z0A8gXPBoFE",
+     3929
+    ],
+    [
+     "Assumption vs inference",
+     "pOhQ9tEd-xA",
+     62
+    ]
+   ],
+   "q": "CLAT English inference questions passage"
+  },
+  {
+   "id": "E3",
+   "s": "E",
+   "t": "Tone & attitude of the author",
+   "sub": [
+    "Tone words (critical, sceptical, laudatory, ironic, objective…)",
+    "Attitude towards a subject",
+    "Shift in tone"
+   ],
+   "v": [
+    [
+     "CR Week Day 4: tones of passage",
+     "1kjacLedIV4",
+     1775
+    ]
+   ],
+   "q": "CLAT English tone of the passage"
+  },
+  {
+   "id": "E4",
+   "s": "E",
+   "t": "Summary & title questions",
+   "sub": [
+    "Best title",
+    "Best summary",
+    "Conclusion of the passage",
+    "Which statement the author would agree with"
+   ],
+   "v": [
+    [
+     "CLAT 2027 RC & CR Marathon",
+     "VraL_D8mWlY",
+     24537
+    ],
+    [
+     "Score full marks in RC & CR",
+     "HH3f5svqF5A",
+     837
+    ]
+   ],
+   "q": "CLAT English summary title questions"
+  },
+  {
+   "id": "E5",
+   "s": "E",
+   "t": "Vocabulary in context",
+   "sub": [
+    "Meaning of a word in the passage",
+    "Synonyms & antonyms",
+    "Idioms & phrases",
+    "Phrasal verbs",
+    "Commonly confused words"
+   ],
+   "v": [
+    [
+     "Improve your vocabulary for CLAT",
+     "e__a_f3V4a0",
+     2862
+    ],
+    [
+     "How to solve vocabulary questions",
+     "qcA9YdiHG4I",
+     62
+    ]
+   ],
+   "q": "CLAT vocabulary in context"
+  },
+  {
+   "id": "E6",
+   "s": "E",
+   "t": "Grammar",
+   "sub": [
+    "Subject–verb agreement",
+    "Tenses",
+    "Articles",
+    "Prepositions",
+    "Pronouns",
+    "Modifiers",
+    "Parallelism",
+    "Sentence correction & error spotting"
+   ],
+   "v": [
+    [
+     "CLAT 2027 English Marathon (grammar, RC & vocab)",
+     "4cOg_vE-0bI",
+     21020,
+     "Law Prep Tutorial"
+    ],
+    [
+     "Grammar & vocabulary marathon",
+     "CQh6LD0hL-0",
+     11464,
+     "PW CLAT"
+    ]
+   ],
+   "q": "CLAT English grammar one shot"
+  },
+  {
+   "id": "E7",
+   "s": "E",
+   "t": "Figures of speech & literary devices",
+   "sub": [
+    "Metaphor & simile",
+    "Irony & sarcasm",
+    "Hyperbole",
+    "Personification",
+    "Allusion",
+    "Rhetorical questions"
+   ],
+   "v": [
+    [
+     "Figures of speech one shot (CLAT 2027)",
+     "EFJKsBvSy_0",
+     14967,
+     "PW CLAT"
+    ],
+    [
+     "Figures of speech made easy: all types in one class",
+     "gqEcZjsaNsU",
+     2972,
+     "12 Minutes to CLAT"
+    ],
+    [
+     "CLAT 2027 RC & CR Marathon",
+     "VraL_D8mWlY",
+     24537
+    ]
+   ],
+   "q": "CLAT figures of speech English"
+  },
+  {
+   "id": "E8",
+   "s": "E",
+   "t": "Passage practice & speed",
+   "sub": [
+    "Editorial passages",
+    "Fiction & literary passages",
+    "Science & tech passages",
+    "450-word passage in about 4–6 minutes"
+   ],
+   "v": [
+    [
+     "How to solve difficult passages",
+     "UNX1CxrunNQ",
+     376
+    ],
+    [
+     "Start reading 2X faster",
+     "jbIUbddR1QI",
+     4839
+    ],
+    [
+     "How to increase reading speed for CLAT",
+     "q848GOurxMk",
+     873
+    ]
+   ],
+   "q": "CLAT English passages practice"
+  },
+  {
+   "id": "GS1",
+   "s": "G",
+   "t": "Ancient & medieval Indian history",
+   "sub": [
+    "Indus Valley civilisation",
+    "Vedic age",
+    "Mauryas & Guptas",
+    "Buddhism & Jainism",
+    "Delhi Sultanate",
+    "Mughals",
+    "Vijayanagara & Marathas",
+    "Bhakti & Sufi movements"
+   ],
+   "v": [
+    [
+     "CLAT 2027 ancient & medieval history",
+     "kjZtYlB6Twk",
+     6357,
+     "Law Prep Tutorial"
+    ],
+    [
+     "Static GK history maha marathon",
+     "blz1VpkRW_0",
+     8603,
+     "Law Prep Tutorial"
+    ],
+    [
+     "Origin CLAT: static GK marathon (complete revision)",
+     "kkAJ4xrktz0",
+     11554
+    ]
+   ],
+   "q": "CLAT static gk ancient medieval history"
+  },
+  {
+   "id": "GS2",
+   "s": "G",
+   "t": "Modern Indian history & freedom struggle",
+   "sub": [
+    "Arrival of Europeans",
+    "Revolt of 1857",
+    "Indian National Congress",
+    "Partition of Bengal & Swadeshi",
+    "Gandhian movements (Non-cooperation, Civil Disobedience, Quit India)",
+    "Constitution-making & Independence",
+    "Social reformers"
+   ],
+   "v": [
+    [
+     "Master Indian freedom movements in 1 video",
+     "ABSpZgsm3cA",
+     7706,
+     "PW CLAT"
+    ],
+    [
+     "CLAT 2027 modern history",
+     "CkCM-KEFufw",
+     6883,
+     "Law Prep Tutorial"
+    ],
+    [
+     "Origin CLAT: static GK marathon (complete revision)",
+     "kkAJ4xrktz0",
+     11554
+    ]
+   ],
+   "q": "CLAT static gk modern history"
+  },
+  {
+   "id": "GS3",
+   "s": "G",
+   "t": "World history",
+   "sub": [
+    "French & American revolutions",
+    "Industrial revolution",
+    "World War I & II",
+    "Russian revolution",
+    "Cold War",
+    "Formation of the UN",
+    "Decolonisation"
+   ],
+   "v": [
+    [
+     "Complete world history (animated revision)",
+     "qVC1Xd2p5rs",
+     6226,
+     "PW OnlyIAS"
+    ],
+    [
+     "Origin CLAT: static GK marathon (complete revision)",
+     "kkAJ4xrktz0",
+     11554
+    ]
+   ],
+   "q": "CLAT world history"
+  },
+  {
+   "id": "GS4",
+   "s": "G",
+   "t": "Indian geography",
+   "sub": [
+    "Physical features & mountains",
+    "Rivers & dams",
+    "States, capitals & borders",
+    "Climate & soils",
+    "National parks & wildlife sanctuaries",
+    "Minerals & industries",
+    "Neighbouring countries"
+   ],
+   "v": [
+    [
+     "Indian geography in one shot",
+     "hiIHcrepNe4",
+     4342,
+     "Adda247"
+    ],
+    [
+     "India’s neighbouring countries: complete revision",
+     "wwvFletC4iM",
+     6365,
+     "Law Prep Tutorial"
+    ],
+    [
+     "Static GK marathon: geography, polity & economy (10 hrs)",
+     "G5zFm-878PA",
+     32446,
+     "LegalEdge"
+    ],
+    [
+     "Origin CLAT: static GK marathon (complete revision)",
+     "kkAJ4xrktz0",
+     11554
+    ]
+   ],
+   "q": "CLAT indian geography"
+  },
+  {
+   "id": "GS5",
+   "s": "G",
+   "t": "World geography",
+   "sub": [
+    "Continents & oceans",
+    "Countries, capitals & currencies",
+    "Straits, canals & trade routes",
+    "Deserts, rivers & mountain ranges",
+    "World’s biggest, longest, highest"
+   ],
+   "v": [
+    [
+     "CLAT 2027 world geography",
+     "1zXdF7FYOjU",
+     7520,
+     "Law Prep Tutorial"
+    ],
+    [
+     "Important straits & trade routes",
+     "6IF1KSyxrWk",
+     1846,
+     "Law Prep Tutorial"
+    ],
+    [
+     "Origin CLAT: static GK marathon (complete revision)",
+     "kkAJ4xrktz0",
+     11554
+    ]
+   ],
+   "q": "CLAT world geography"
+  },
+  {
+   "id": "GS6",
+   "s": "G",
+   "t": "Indian polity (static facts)",
+   "sub": [
+    "Making of the Constitution",
+    "Schedules & important articles",
+    "President, PM & Council of Ministers",
+    "Parliament",
+    "Supreme Court & High Courts",
+    "Election Commission & constitutional bodies",
+    "Local government"
+   ],
+   "v": [
+    [
+     "Complete Indian polity (animated)",
+     "iSc23xf52U4",
+     7639,
+     "UPSC Wallah"
+    ],
+    [
+     "Static GK marathon: geography, polity & economy (10 hrs)",
+     "G5zFm-878PA",
+     32446,
+     "LegalEdge"
+    ],
+    [
+     "Origin CLAT: static GK marathon (complete revision)",
+     "kkAJ4xrktz0",
+     11554
+    ]
+   ],
+   "q": "CLAT polity static gk"
+  },
+  {
+   "id": "GS7",
+   "s": "G",
+   "t": "Economy basics",
+   "sub": [
+    "GDP, inflation & fiscal deficit",
+    "RBI & monetary policy tools",
+    "Banking basics",
+    "Taxes & GST",
+    "Five-year plans & NITI Aayog",
+    "Stock market basics"
+   ],
+   "v": [
+    [
+     "CLAT 2027 economy part 1",
+     "QXsua2Z7mu8",
+     5442,
+     "Law Prep Tutorial"
+    ],
+    [
+     "Static GK marathon: geography, polity & economy (10 hrs)",
+     "G5zFm-878PA",
+     32446,
+     "LegalEdge"
+    ],
+    [
+     "Origin CLAT: static GK marathon (complete revision)",
+     "kkAJ4xrktz0",
+     11554
+    ]
+   ],
+   "q": "CLAT economy static gk"
+  },
+  {
+   "id": "GS8",
+   "s": "G",
+   "t": "General science",
+   "sub": [
+    "Physics basics & units",
+    "Chemistry in daily life",
+    "Human body & diseases",
+    "Inventions & inventors",
+    "Space basics"
+   ],
+   "v": [
+    [
+     "CLAT 2027 GK marathon (8 hrs static GK + quiz)",
+     "xM3RCRORMnc",
+     30783,
+     "Law Prep Tutorial"
+    ],
+    [
+     "Origin CLAT: static GK marathon (complete revision)",
+     "kkAJ4xrktz0",
+     11554
+    ]
+   ],
+   "q": "CLAT general science"
+  },
+  {
+   "id": "GS9",
+   "s": "G",
+   "t": "Art & culture",
+   "sub": [
+    "Classical & folk dances",
+    "Music & instruments",
+    "Paintings & architecture",
+    "Festivals",
+    "UNESCO World Heritage Sites in India"
+   ],
+   "v": [
+    [
+     "Art & culture for CLAT",
+     "RzbMlZWwsak",
+     4270,
+     "LegalEdge"
+    ],
+    [
+     "UNESCO World Heritage Sites in India (state-wise)",
+     "VIyWfpfyWUE",
+     4396,
+     "Parcham Classes"
+    ],
+    [
+     "Origin CLAT: static GK marathon (complete revision)",
+     "kkAJ4xrktz0",
+     11554
+    ]
+   ],
+   "q": "CLAT art culture"
+  },
+  {
+   "id": "GS10",
+   "s": "G",
+   "t": "International organisations",
+   "sub": [
+    "UN & its agencies",
+    "WTO, IMF, World Bank",
+    "G20, BRICS, SCO, ASEAN, SAARC",
+    "Headquarters & founding years"
+   ],
+   "v": [
+    [
+     "International organisations: 100 must-do topics",
+     "i02Z9l-ic1k",
+     6830,
+     "LegalEdge"
+    ],
+    [
+     "Important international organisations",
+     "yo3E0AlMj7c",
+     2438,
+     "PW CLAT"
+    ],
+    [
+     "Origin CLAT: static GK marathon (complete revision)",
+     "kkAJ4xrktz0",
+     11554
+    ]
+   ],
+   "q": "CLAT international organisations"
+  },
+  {
+   "id": "GS11",
+   "s": "G",
+   "t": "Miscellaneous static facts",
+   "sub": [
+    "Firsts in India & the world",
+    "Important days",
+    "Books & authors (classics)",
+    "Sports basics: trophies & terms",
+    "National symbols"
+   ],
+   "v": [
+    [
+     "50 most important “firsts in India”",
+     "0Il0Tvtgd68",
+     2469,
+     "Law Prep Tutorial"
+    ],
+    [
+     "Static GK: most important topics (one-shot revision)",
+     "6gr2xrZBBJk",
+     2450,
+     "Law Prep Tutorial"
+    ],
+    [
+     "Important static GK for CLAT",
+     "VSMTAS5Pdg0",
+     4315
+    ],
+    [
+     "Lucent for CLAT: static GK",
+     "Qdlbhp_rbPg",
+     721
+    ]
+   ],
+   "q": "CLAT static gk"
+  },
+  {
+   "id": "L1",
+   "s": "L",
+   "t": "Basics of legal reasoning",
+   "sub": [
+    "How a legal passage works: principle + facts",
+    "Apply only the given principle",
+    "Common legal terms"
+   ],
+   "v": [
+    [
+     "Basics of CLAT prep: Legal Reasoning",
+     "8JkYjUN9Z-c",
+     982
+    ],
+    [
+     "How to solve legal reasoning questions",
+     "eJPRS8YLI7I",
+     1658
+    ],
+    [
+     "CLAT Legal Reasoning one shot",
+     "w8EpSJHvLw4",
+     31140
+    ]
+   ],
+   "q": "CLAT legal reasoning basics"
+  },
+  {
+   "id": "L2",
+   "s": "L",
+   "t": "Law of Torts",
+   "sub": [
+    "What a tort is",
+    "Negligence",
+    "Nuisance",
+    "Trespass",
+    "Defamation",
+    "Vicarious liability",
+    "Strict & absolute liability",
+    "Defences (volenti non fit injuria, act of God, inevitable accident…)",
+    "Remoteness of damage"
+   ],
+   "v": [
+    [
+     "Law of Torts L-1",
+     "VMp4SM44Ol4",
+     4126
+    ],
+    [
+     "Law of Torts L-2",
+     "puhwKZ-6OjM",
+     4421
+    ],
+    [
+     "Law of Torts L-3",
+     "bdk2d6Rf8L0",
+     5309
+    ]
+   ],
+   "q": "CLAT law of torts"
+  },
+  {
+   "id": "L3",
+   "s": "L",
+   "t": "Law of Contracts",
+   "sub": [
+    "Offer & acceptance",
+    "Consideration",
+    "Capacity (minors, unsound mind)",
+    "Free consent: coercion, undue influence, fraud, misrepresentation, mistake",
+    "Void & voidable contracts",
+    "Quasi-contracts",
+    "Breach & damages",
+    "Indemnity & guarantee",
+    "Bailment & agency"
+   ],
+   "v": [
+    [
+     "Law of Contracts L-1",
+     "umBSlTzd_E8",
+     2125
+    ],
+    [
+     "Law of Contracts L-2",
+     "ajuH2C-QdNQ",
+     2152
+    ],
+    [
+     "Law of Contract L-3: passage & question practice",
+     "eDo_mprWIkU",
+     3586
+    ]
+   ],
+   "q": "CLAT law of contracts"
+  },
+  {
+   "id": "L4",
+   "s": "L",
+   "t": "Constitutional Law",
+   "sub": [
+    "Preamble",
+    "Fundamental Rights (Art. 12–35)",
+    "Directive Principles",
+    "Fundamental Duties",
+    "Writs",
+    "Parliament & President",
+    "Judiciary",
+    "Federalism",
+    "Emergency",
+    "Amendments & basic structure"
+   ],
+   "v": [
+    [
+     "Constitution one shot (CLAT 2027)",
+     "A6SKlYy9l14",
+     14836,
+     "PW CLAT"
+    ],
+    [
+     "CLAT Legal Reasoning one shot",
+     "w8EpSJHvLw4",
+     31140
+    ],
+    [
+     "Important landmark judgements",
+     "b9SqIr-JNQM",
+     1923
+    ],
+    [
+     "131st Constitutional Amendment Bill & delimitation",
+     "PKpCKefk5TI",
+     3221
+    ]
+   ],
+   "q": "CLAT constitutional law"
+  },
+  {
+   "id": "L5",
+   "s": "L",
+   "t": "Criminal Law (BNS 2023, replaced IPC)",
+   "sub": [
+    "General exceptions",
+    "Right of private defence",
+    "Murder vs culpable homicide",
+    "Hurt & grievous hurt",
+    "Theft, extortion, robbery, dacoity",
+    "Cheating & criminal breach of trust",
+    "Abetment & conspiracy",
+    "Basics of BNSS & BSA"
+   ],
+   "v": [
+    [
+     "Criminal Law for CLAT: part 1",
+     "TMX3Y9vKWX4",
+     2520
+    ],
+    [
+     "Criminal Law for CLAT: part 2",
+     "VzoqPMolwpA",
+     5989
+    ],
+    [
+     "Criminal Law for CLAT: part 3",
+     "0qCZJ66lPY4",
+     5037
+    ],
+    [
+     "Criminal Law: practice questions",
+     "hqVBwcD5bMQ",
+     4620
+    ]
+   ],
+   "q": "CLAT criminal law BNS"
+  },
+  {
+   "id": "L6",
+   "s": "L",
+   "t": "Family Law",
+   "sub": [
+    "Hindu marriage & divorce",
+    "Succession & inheritance",
+    "Adoption",
+    "Muslim law basics",
+    "Special Marriage Act",
+    "Uniform Civil Code debate"
+   ],
+   "v": [
+    [
+     "Family law one shot (CLAT 2027)",
+     "8ShvzgwZEmo",
+     10646,
+     "PW CLAT"
+    ],
+    [
+     "CLAT Legal Reasoning one shot",
+     "w8EpSJHvLw4",
+     31140
+    ]
+   ],
+   "q": "CLAT family law legal reasoning"
+  },
+  {
+   "id": "L7",
+   "s": "L",
+   "t": "Property Law",
+   "sub": [
+    "Transfer of property",
+    "Sale, mortgage, lease, gift",
+    "Easements"
+   ],
+   "v": [
+    [
+     "Transfer of Property Act marathon",
+     "3EbUEavzsoY",
+     3436,
+     "Adda247"
+    ],
+    [
+     "CLAT Legal Reasoning one shot",
+     "w8EpSJHvLw4",
+     31140
+    ]
+   ],
+   "q": "CLAT property law legal reasoning"
+  },
+  {
+   "id": "L8",
+   "s": "L",
+   "t": "International Law",
+   "sub": [
+    "Sources of international law",
+    "UN Charter",
+    "Treaties",
+    "ICJ",
+    "Human rights",
+    "Law of the sea"
+   ],
+   "v": [
+    [
+     "International law (CLAT 2027)",
+     "io4N6Vdi4Sk",
+     4910,
+     "LegalEdge"
+    ],
+    [
+     "International law one shot",
+     "4kO5PD2lbmk",
+     1840,
+     "Adda247"
+    ],
+    [
+     "CLAT Legal Reasoning one shot",
+     "w8EpSJHvLw4",
+     31140
+    ]
+   ],
+   "q": "CLAT international law legal reasoning"
+  },
+  {
+   "id": "L9",
+   "s": "L",
+   "t": "Intellectual Property",
+   "sub": [
+    "Copyright",
+    "Patents",
+    "Trademarks",
+    "Designs",
+    "Geographical indications"
+   ],
+   "v": [
+    [
+     "Intellectual property law: key concepts & cases",
+     "BVZVjQfvVqU",
+     2029,
+     "LegalEdge"
+    ],
+    [
+     "IPR one shot: copyright, patent, trademark",
+     "pimGSeMQyTc",
+     4244,
+     "Adda247"
+    ],
+    [
+     "CLAT Legal Reasoning one shot",
+     "w8EpSJHvLw4",
+     31140
+    ]
+   ],
+   "q": "CLAT intellectual property rights"
+  },
+  {
+   "id": "L10",
+   "s": "L",
+   "t": "Legal maxims & terms",
+   "sub": [
+    "Volenti non fit injuria",
+    "Res ipsa loquitur",
+    "Actus reus & mens rea",
+    "Ubi jus ibi remedium",
+    "Audi alteram partem",
+    "~40 common maxims"
+   ],
+   "v": [
+    [
+     "Important legal maxims for CLAT",
+     "F4eWakHHUeQ",
+     1610
+    ]
+   ],
+   "q": "CLAT legal maxims"
+  },
+  {
+   "id": "L11",
+   "s": "L",
+   "t": "Legal current affairs",
+   "sub": [
+    "Recent landmark judgments",
+    "New laws & bills",
+    "Passages built on current legal issues"
+   ],
+   "v": [
+    [
+     "Current legal affairs one-shot marathon (2027)",
+     "YnKISEy-Xbo",
+     27907
+    ],
+    [
+     "Legal current affairs one shot (2026)",
+     "3uscno5zC70",
+     10951
+    ],
+    [
+     "Important landmark judgements",
+     "b9SqIr-JNQM",
+     1923
+    ]
+   ],
+   "q": "CLAT legal current affairs"
+  },
+  {
+   "id": "R1",
+   "s": "R",
+   "t": "Arguments: premise & conclusion",
+   "sub": [
+    "Finding the conclusion",
+    "Premises & evidence",
+    "Argument structure"
+   ],
+   "v": [
+    [
+     "Fundamentals of critical reasoning (free class)",
+     "_opyfvfgQqI",
+     3909
+    ],
+    [
+     "Arguments & understanding the passage",
+     "1nOXTZk5bBM",
+     3793
+    ],
+    [
+     "CR Week Day 1",
+     "TFVZf8ovqOU",
+     3275
+    ],
+    [
+     "How to solve logical reasoning passages",
+     "NecJqQL02ZU",
+     2084
+    ]
+   ],
+   "q": "CLAT logical reasoning premise conclusion"
+  },
+  {
+   "id": "R2",
+   "s": "R",
+   "t": "Assumptions",
+   "sub": [
+    "Unstated assumptions",
+    "Negation test"
+   ],
+   "v": [
+    [
+     "CR Week Day 2: inference & assumptions",
+     "Z0A8gXPBoFE",
+     3929
+    ],
+    [
+     "How to solve assumption questions",
+     "ZU8AYTUPYTY",
+     73
+    ],
+    [
+     "Assumption vs inference",
+     "pOhQ9tEd-xA",
+     62
+    ]
+   ],
+   "q": "CLAT critical reasoning assumptions"
+  },
+  {
+   "id": "R3",
+   "s": "R",
+   "t": "Strengthen & weaken",
+   "sub": [
+    "Strengthening an argument",
+    "Weakening an argument",
+    "Strong vs weak arguments"
+   ],
+   "v": [
+    [
+     "Strengthen & weaken for CLAT",
+     "K1_0NkQtEvc",
+     1783
+    ]
+   ],
+   "q": "CLAT strengthen weaken argument"
+  },
+  {
+   "id": "R4",
+   "s": "R",
+   "t": "Inferences & conclusions",
+   "sub": [
+    "Must be true",
+    "Cannot be true",
+    "Main point"
+   ],
+   "v": [
+    [
+     "CR Week Day 2: inference & assumptions",
+     "Z0A8gXPBoFE",
+     3929
+    ],
+    [
+     "Assumption vs inference",
+     "pOhQ9tEd-xA",
+     62
+    ]
+   ],
+   "q": "CLAT critical reasoning inference"
+  },
+  {
+   "id": "R5",
+   "s": "R",
+   "t": "Flaws, paradox & parallel reasoning",
+   "sub": [
+    "Logical flaws (over-generalising, false cause, circular)",
+    "Resolving a paradox",
+    "Parallel reasoning"
+   ],
+   "v": [
+    [
+     "Paradox, flaw & parallel reasoning questions",
+     "gIgN0RoJH4c",
+     4178
+    ],
+    [
+     "CR Week Day 3: flaws & fallacies",
+     "Tgyx0Jabrd4",
+     2678
+    ]
+   ],
+   "q": "CLAT critical reasoning flaw paradox"
+  },
+  {
+   "id": "R6",
+   "s": "R",
+   "t": "Cause–effect & course of action",
+   "sub": [
+    "Cause & effect",
+    "Course of action",
+    "Principle & application"
+   ],
+   "v": [
+    [
+     "Complete critical reasoning preparation guide",
+     "pRfmkTv5pF8",
+     1546
+    ],
+    [
+     "Critical reasoning practice session",
+     "90vs1mT-WjA",
+     3838
+    ]
+   ],
+   "q": "CLAT logical reasoning course of action"
+  },
+  {
+   "id": "R7",
+   "s": "R",
+   "t": "Analogies & relationships",
+   "sub": [
+    "Analogies",
+    "Classification / odd one out",
+    "Relationships between ideas"
+   ],
+   "v": [
+    [
+     "Analogy (parallel reasoning)",
+     "IPBms4ZE6Zs",
+     3125,
+     "Law Prep Tutorial"
+    ],
+    [
+     "Critical reasoning practice session",
+     "90vs1mT-WjA",
+     3838
+    ],
+    [
+     "Complete critical reasoning preparation guide",
+     "pRfmkTv5pF8",
+     1546
+    ]
+   ],
+   "q": "CLAT logical reasoning analogies"
+  },
+  {
+   "id": "R8",
+   "s": "R",
+   "t": "Analytical reasoning (less common now)",
+   "sub": [
+    "Seating & arrangements",
+    "Blood relations",
+    "Directions",
+    "Syllogisms",
+    "Coding–decoding",
+    "Series"
+   ],
+   "v": [
+    [
+     "CLAT 2027 Analytical Reasoning one shot",
+     "V5VOVHP9I-Y",
+     22587
+    ],
+    [
+     "CLAT 2026 Analytical Reasoning one shot",
+     "qPjQkLYw8u4",
+     11512
+    ],
+    [
+     "Analytical reasoning: syllabus & strategy",
+     "2c-d88aJglQ",
+     1220
+    ]
+   ],
+   "q": "CLAT analytical reasoning puzzles"
+  },
+  {
+   "id": "Q1",
+   "s": "Q",
+   "t": "Number basics & calculation speed",
+   "sub": [
+    "Number system",
+    "Fractions & decimals",
+    "Simplification",
+    "Tables, squares, fraction ↔ percent"
+   ],
+   "v": [
+    [
+     "Basics of CLAT prep: Quantitative Aptitude",
+     "wjMN63MoEp8",
+     1140
+    ],
+    [
+     "Maths for CLAT: how to start L-1",
+     "dVralzZKpxo",
+     3310
+    ],
+    [
+     "Maths for CLAT: how to start L-2",
+     "OTWex33r95U",
+     3310
+    ],
+    [
+     "How to prepare maths for CLAT",
+     "ACMr6xVtNn8",
+     675
+    ]
+   ],
+   "q": "CLAT quantitative techniques basics"
+  },
+  {
+   "id": "Q2",
+   "s": "Q",
+   "t": "Percentages",
+   "sub": [
+    "Percentage change",
+    "Successive percentages",
+    "Percentage caselets"
+   ],
+   "v": [
+    [
+     "Percentage: Maths for CLAT",
+     "c1qWHlRsxJ4",
+     2760
+    ]
+   ],
+   "q": "CLAT percentages quant"
+  },
+  {
+   "id": "Q3",
+   "s": "Q",
+   "t": "Ratio, proportion & mixtures",
+   "sub": [
+    "Ratio & proportion",
+    "Partnership",
+    "Mixtures & alligation"
+   ],
+   "v": [
+    [
+     "Ratio & Proportions: Maths for CLAT",
+     "lB8n8YNPvRM",
+     2453
+    ]
+   ],
+   "q": "CLAT ratio proportion quant"
+  },
+  {
+   "id": "Q4",
+   "s": "Q",
+   "t": "Averages",
+   "sub": [
+    "Simple & weighted averages"
+   ],
+   "v": [
+    [
+     "Average L-1: Maths for CLAT",
+     "d8UMuRfnlT8",
+     3014
+    ]
+   ],
+   "q": "CLAT averages quant"
+  },
+  {
+   "id": "Q5",
+   "s": "Q",
+   "t": "Profit, loss & discount",
+   "sub": [
+    "Cost & selling price",
+    "Marked price",
+    "Successive discounts"
+   ],
+   "v": [
+    [
+     "Profit & loss one shot (CLAT 2027)",
+     "ryvIa4wbHbk",
+     3680,
+     "Law Prep Tutorial"
+    ],
+    [
+     "Profit & loss one shot: basic to advanced",
+     "ktYc2OweS0w",
+     6533,
+     "Adda247"
+    ],
+    [
+     "CLAT 2027 Quantitative Techniques one shot",
+     "zQX0QQA2qXQ",
+     20687
+    ],
+    [
+     "CLAT Quantitative Techniques one shot (2025)",
+     "EvFhWd0oUXY",
+     17866
+    ]
+   ],
+   "q": "CLAT profit loss discount"
+  },
+  {
+   "id": "Q6",
+   "s": "Q",
+   "t": "Simple & compound interest",
+   "sub": [
+    "SI formula",
+    "CI formula",
+    "Difference between SI & CI"
+   ],
+   "v": [
+    [
+     "SI & CI complete one shot + questions",
+     "z8KZ8RCasKY",
+     4106,
+     "Law Prep Tutorial"
+    ],
+    [
+     "CLAT 2027 Quantitative Techniques one shot",
+     "zQX0QQA2qXQ",
+     20687
+    ],
+    [
+     "CLAT Quantitative Techniques one shot (2025)",
+     "EvFhWd0oUXY",
+     17866
+    ]
+   ],
+   "q": "CLAT simple compound interest"
+  },
+  {
+   "id": "Q7",
+   "s": "Q",
+   "t": "Time, speed, distance & work",
+   "sub": [
+    "Relative speed",
+    "Trains & boats",
+    "Time & work",
+    "Pipes & cisterns"
+   ],
+   "v": [
+    [
+     "Speed, time & distance marathon",
+     "Lhx0xhC4C_c",
+     12304,
+     "Law Prep Tutorial"
+    ],
+    [
+     "Time & work one shot",
+     "xG-5Wn6KA3s",
+     3064,
+     "Law Prep Tutorial"
+    ],
+    [
+     "CLAT 2027 Quantitative Techniques one shot",
+     "zQX0QQA2qXQ",
+     20687
+    ],
+    [
+     "CLAT Quantitative Techniques one shot (2025)",
+     "EvFhWd0oUXY",
+     17866
+    ]
+   ],
+   "q": "CLAT time speed distance"
+  },
+  {
+   "id": "Q8",
+   "s": "Q",
+   "t": "Mensuration",
+   "sub": [
+    "Area & perimeter",
+    "Surface area & volume"
+   ],
+   "v": [
+    [
+     "Mensuration one shot: concepts + questions",
+     "znuo6EO4qTw",
+     3304,
+     "Law Prep Tutorial"
+    ],
+    [
+     "CLAT 2027 Quantitative Techniques one shot",
+     "zQX0QQA2qXQ",
+     20687
+    ],
+    [
+     "CLAT Quantitative Techniques one shot (2025)",
+     "EvFhWd0oUXY",
+     17866
+    ]
+   ],
+   "q": "CLAT mensuration"
+  },
+  {
+   "id": "Q9",
+   "s": "Q",
+   "t": "Basic algebra & probability",
+   "sub": [
+    "Linear equations",
+    "Basic probability"
+   ],
+   "v": [
+    [
+     "DI sets on probability",
+     "Tfzq_AAs8-I",
+     4649,
+     "LegalEdge"
+    ],
+    [
+     "CLAT 2027 Quantitative Techniques one shot",
+     "zQX0QQA2qXQ",
+     20687
+    ],
+    [
+     "CLAT Quantitative Techniques one shot (2025)",
+     "EvFhWd0oUXY",
+     17866
+    ]
+   ],
+   "q": "CLAT algebra probability quant"
+  },
+  {
+   "id": "Q10",
+   "s": "Q",
+   "t": "Data interpretation",
+   "sub": [
+    "Tables",
+    "Bar graphs",
+    "Line graphs",
+    "Pie charts"
+   ],
+   "v": [
+    [
+     "Data interpretation one shot (CLAT 2027)",
+     "-O9RUGm_uNY",
+     15644,
+     "LegalEdge"
+    ],
+    [
+     "DI marathon: percentages, SI-CI, profit & loss",
+     "xf7NKidnG8w",
+     14119,
+     "12 Minutes to CLAT"
+    ],
+    [
+     "CLAT 2027 Quantitative Techniques one shot",
+     "zQX0QQA2qXQ",
+     20687
+    ],
+    [
+     "CLAT Quantitative Techniques one shot (2025)",
+     "EvFhWd0oUXY",
+     17866
+    ]
+   ],
+   "q": "CLAT data interpretation"
+  },
+  {
+   "id": "Q11",
+   "s": "Q",
+   "t": "Caselets (how CLAT asks Quant)",
+   "sub": [
+    "Paragraph-based data sets",
+    "4–6 questions per caselet"
+   ],
+   "v": [
+    [
+     "Caselets practice marathon",
+     "lfYN7omv5A8",
+     13445,
+     "Law Prep Tutorial"
+    ],
+    [
+     "Caselet & DI lecture 1",
+     "d05uJMwVR9o",
+     2971,
+     "PW CLAT"
+    ],
+    [
+     "CLAT 2027 Quantitative Techniques one shot",
+     "zQX0QQA2qXQ",
+     20687
+    ],
+    [
+     "CLAT Quantitative Techniques one shot (2025)",
+     "EvFhWd0oUXY",
+     17866
+    ]
+   ],
+   "q": "CLAT quant caselet"
+  }
+ ],
+ "SECV": {
+  "E": [
+   [
+    "CLAT 2027 RC & CR Marathon",
+    "VraL_D8mWlY",
+    24537
+   ]
+  ],
+  "G": [
+   [
+    "Static GK marathon: complete revision",
+    "kkAJ4xrktz0",
+    11554
+   ],
+   [
+    "Static GK complete one shot (7.5 hrs)",
+    "EQigsVMPPRM",
+    27352,
+    "12 Minutes to CLAT"
+   ],
+   [
+    "Lucent for CLAT: static GK",
+    "Qdlbhp_rbPg",
+    721
+   ]
+  ],
+  "L": [
+   [
+    "Legal Reasoning past papers analysis (5 years)",
+    "1G8WDD0Z3SY",
+    2028
+   ],
+   [
+    "CLAT Legal Reasoning one shot",
+    "w8EpSJHvLw4",
+    31140
+   ]
+  ],
+  "R": [
+   [
+    "Logical Reasoning past papers analysis (5 years)",
+    "fP0zHJNI2oo",
+    2201
+   ],
+   [
+    "CLAT 2027 RC & CR Marathon",
+    "VraL_D8mWlY",
+    24537
+   ]
+  ],
+  "Q": [
+   [
+    "Maths past papers analysis (5 years)",
+    "vf5ZHrEma_0",
+    2813
+   ],
+   [
+    "CLAT 2027 Quantitative Techniques one shot",
+    "zQX0QQA2qXQ",
+    20687
+   ]
+  ]
+ }
+}

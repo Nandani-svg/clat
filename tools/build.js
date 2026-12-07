@@ -1,0 +1,31 @@
+// Builds clat-board/index.html from data.json + template.html, applying the audit fixes.
+const fs = require('fs');
+const D = JSON.parse(fs.readFileSync(__dirname + '/data.json', 'utf8'));
+const T = id => D.TOP.find(t => t.id === id);
+
+// Criminal law: real upload order is 0qCZ → TMX3 → Vzoq, then practice questions.
+T('L5').v = [
+  ['Criminal Law for CLAT: part 1', '0qCZJ66lPY4', 5037],
+  ['Criminal Law for CLAT: part 2', 'TMX3Y9vKWX4', 2520],
+  ['Criminal Law for CLAT: part 3', 'VzoqPMolwpA', 5989],
+  ['Criminal Law: practice questions', 'hqVBwcD5bMQ', 4620],
+];
+// Official QT syllabus includes basic statistics.
+T('Q4').t = 'Averages & basic statistics';
+T('Q4').sub = ['Simple & weighted averages', 'Mean, median & mode', 'Reading averages from tables'];
+// Past-paper videos were mislabelled; these are the verified titles.
+D.SECV = {
+  E: [['RC & CR marathon (CLAT 2027)', 'VraL_D8mWlY', 24537]],
+  G: [['Static GK marathon: complete revision', 'kkAJ4xrktz0', 11554], ['Static GK complete one shot', 'EQigsVMPPRM', 27352, '12 Minutes to CLAT'], ['Lucent for CLAT: static GK', 'Qdlbhp_rbPg', 721]],
+  L: [['Legal Reasoning: 5 years of past papers analysed', '3PAiJ9YSM_w', 2811], ['CLAT Legal Reasoning one shot', 'w8EpSJHvLw4', 31140]],
+  R: [['Logical Reasoning: 5 years of past papers analysed', '1G8WDD0Z3SY', 2028], ['Critical reasoning past-paper practice (2020–2025)', 'vf5ZHrEma_0', 2813]],
+  Q: [['Maths: 5 years of past papers analysed', 'FVTRugMuT5c', 1258], ['CLAT 2027 Quantitative Techniques one shot', 'zQX0QQA2qXQ', 20687]],
+};
+D.SEC.G = ['General Knowledge (static)', '28–32 Qs in the paper · this board covers static GK only'];
+
+for (const t of D.TOP) for (const v of t.v) if (!/^[\w-]{11}$/.test(v[1]) || !(v[2] > 0)) throw new Error('bad video ' + t.id + ' ' + v);
+const json = JSON.stringify({ SEC: D.SEC, TOP: D.TOP, SECV: D.SECV }).replace(/</g, '\\u003c');
+const tpl = fs.readFileSync(__dirname + '/template.html', 'utf8');
+if (!tpl.includes('/*DATA*/')) throw new Error('template missing /*DATA*/');
+fs.writeFileSync(__dirname + '/../clat-board/index.html', tpl.replace('/*DATA*/', 'const DATA=' + json + ';'));
+console.log('built', D.TOP.length, 'topics');

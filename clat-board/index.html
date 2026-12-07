@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLAT Study Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a printed syllabus booklet you mark up with a red pen.
+   IDEA: the contents page of an exam guide — roman-numeral parts, dotted leaders, ruled lines.
+   PICTURE: the contents index with each part's count, then the topic list as a ruled register.
+   COLOUR and TYPE: paper white, black ink, one red-pen accent used only for ticks. Newsreader + Public Sans.
+   LAYOUT: one 760px column; nothing boxed, nothing rounded; rules and whitespace do the grouping. */
+:root{color-scheme:light dark;--paper:light-dark(#fff,#161616);--ink:light-dark(#161616,#ecebe7);--mute:light-dark(#6b6b6b,#9b9a96);--rule:light-dark(#dcdcdc,#333);--red:light-dark(#c4161c,#ff6a5f);--hi:light-dark(#f4f4f2,#1f1f1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+a{color:inherit}
+.page{max-width:760px;margin:auto;padding:0 max(5vw,18px)}
+h1,h2,.serif{font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(34px,7vw,50px);line-height:1.04;margin:10px 0 22px;text-wrap:balance}
+h2{font-size:28px;line-height:1.1;margin:0}
+.mast{padding:34px 0 8px;border-bottom:2px solid var(--ink)}
+.kicker{font-size:14px;color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);margin:0}
+.facts div{padding:10px 12px 12px 0;font-size:14px;color:var(--mute)}
+.facts b{display:block;font:600 22px/1.2 Newsreader,Georgia,serif;color:var(--ink)}
+.facts div+div{padding-left:12px;border-left:1px solid var(--rule)}
+.tot{margin:14px 0 18px;font-size:15px}
+.contents{padding:22px 0 6px}
+.contents h2{font-size:15px;font-family:inherit;font-weight:600;color:var(--mute);letter-spacing:0;margin-bottom:6px}
+.crow{display:flex;align-items:baseline;gap:10px;text-decoration:none;padding:9px 0;font-size:18px;min-height:44px}
+.crow .rn{font-family:Newsreader,Georgia,serif;width:1.6em;color:var(--mute)}
+.crow .nm{font-family:Newsreader,Georgia,serif;font-weight:500}
+.lead{flex:1;border-bottom:1px dotted var(--mute);transform:translateY(-5px);min-width:16px}
+.crow .ct{font-size:15px;white-space:nowrap}
+.crow:hover .nm{text-decoration:underline;text-underline-offset:3px}
+.tools{position:sticky;top:0;z-index:3;background:var(--paper);display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--rule);margin-top:10px}
+.tools input[type=search]{flex:1 1 220px;font:16px "Public Sans",sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;padding:10px 2px;min-height:44px;outline:0}
+.tools input[type=search]:focus{border-bottom-color:var(--red)}
+.tools label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px;cursor:pointer;white-space:nowrap}
+.tools input[type=checkbox]{width:18px;height:18px;accent-color:var(--red)}
+section.part{padding:40px 0 8px;scroll-margin-top:66px}
+.phead{display:flex;gap:14px;align-items:baseline;border-bottom:1.5px solid var(--ink);padding-bottom:10px}
+.phead .rn{font:500 28px Newsreader,Georgia,serif;color:var(--red)}
+.phead .ct{margin-left:auto;font-size:14px;color:var(--mute);white-space:nowrap}
+.pmeta{font-size:14px;color:var(--mute);font-style:italic;margin:8px 0 4px}
+.topic{display:grid;grid-template-columns:40px minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.box,.ring{border:0;background:none;padding:0;cursor:pointer;color:var(--red);display:grid;place-items:center}
+.box{width:40px;height:52px;justify-items:start}
+.box span{width:20px;height:20px;border:1.5px solid var(--ink);display:grid;place-items:center;position:relative}
+.box svg,.ring svg{position:absolute;width:26px;height:26px;left:-2px;top:-9px;opacity:0;transition:opacity .15s}
+.box[aria-pressed=true] svg,.ring[aria-pressed=true] svg{opacity:1}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;padding:14px 0;min-height:52px}
+summary::-webkit-details-marker{display:none}
+summary:hover .name{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--mute)}
+.code{font-size:13px;color:var(--mute)}
+.name{font-weight:500;font-size:17px}
+.meta{font-size:13.5px;color:var(--mute);white-space:nowrap}
+.meta::after{content:"+";display:inline-block;width:1em;margin-left:8px;text-align:center;font:400 20px/0 Newsreader,serif;color:var(--ink);transform:translateY(2px)}
+details[open] .meta::after{content:"–"}
+.topic.done .name{color:var(--mute)}
+.body{display:grid;gap:18px;padding:0 0 22px 3.6em}
+@media(min-width:720px){.body{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px}}
+.body h4{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--mute)}
+.covers ul{margin:0;padding:0;list-style:none;font-size:15px}
+.covers li{padding:3px 0 3px 14px;position:relative}
+.covers li::before{content:"–";position:absolute;left:0;color:var(--mute)}
+.lects ol,ol.lects{margin:0;padding:0;list-style:none}
+.lec{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:start}
+.ring{width:30px;height:40px;justify-items:start}
+.ring span{width:15px;height:15px;border:1.5px solid var(--mute);border-radius:50%;position:relative}
+.ring svg{width:22px;height:22px;left:-2px;top:-8px}
+.lec a{display:flex;align-items:baseline;gap:6px;text-decoration:none;padding:9px 0;font-size:15px;min-height:40px}
+.lec a .lt{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.lec a:hover .lt{text-decoration-color:var(--ink)}
+.lec .dur{white-space:nowrap;font-size:14px}
+.lec .by{grid-column:2;font-size:12.5px;color:var(--mute);margin:-8px 0 6px}
+.lec.seen .lt{color:var(--mute)}
+.tag{font-size:11.5px;font-weight:600;color:var(--red);border:1px solid currentColor;padding:0 4px;margin-left:4px;white-space:nowrap}
+.more{display:inline-block;margin:6px 0 0 30px;font-size:14px;color:var(--mute);padding:8px 0}
+.whole{padding:18px 0 0}.whole h4{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--mute)}
+.empty{padding:28px 0;color:var(--mute)}
+footer{margin-top:48px;border-top:2px solid var(--ink);padding:16px 0 56px;font-size:14px;color:var(--mute);display:grid;gap:10px}
+footer p{margin:0}footer b{color:var(--ink);font-weight:600}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+mark{background:var(--hi);color:inherit;box-shadow:0 2px 0 var(--red)}
+@media(max-width:600px){
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-left:0;padding-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--rule)}
+ summary{grid-template-columns:minmax(0,1fr) auto}.code{display:none}
+ .meta{grid-column:1;grid-row:2}.meta::after{position:absolute;right:0;top:16px;transform:none}
+ summary{position:relative;padding-right:28px}
+ .body{padding-left:0}
+}
+@media(prefers-reduced-motion:reduce){.box svg,.ring svg{transition:none}}
+</style></head><body>
+<div class="page">
+<header class="mast">
+<div class="kicker">CLAT UG · syllabus &amp; lectures</div>
+<h1>Everything you need to study for CLAT, topic by topic</h1>
+<div class="facts">
+<div><b>120</b>questions</div><div><b>2 hours</b>one sitting</div><div><b>+1 / −0.25</b>right / wrong</div><div><b>5 parts</b>all passage-based</div>
+</div>
+</header>
+<p class="tot" id="tot"></p>
+<nav class="contents" aria-label="Contents"><h2>Contents</h2><div id="toc"></div></nav>
+<div class="tools"><input type="search" id="q" placeholder="Find a topic or lecture — e.g. negligence" aria-label="Find a topic or lecture"><label><input type="checkbox" id="hide"> Hide finished</label></div>
+<main id="app"></main>
+<footer>
+<p><b>Lectures</b> are from <a href="https://www.youtube.com/@OriginCLAT">Origin CLAT</a> (Abhyuday Pandey). Where he has no lesson on a topic, the best CLAT lesson from another channel is listed with its channel name under it.</p>
+<p><b>Start here:</b> <a href="https://www.youtube.com/watch?v=iwV0r4Gn3r4">CLAT preparation after Class 10</a> and <a href="https://www.youtube.com/watch?v=s21dCD3qRqU">all five parts — past papers marathon</a>. Past papers are free at <a href="https://consortiumofnlus.ac.in">consortiumofnlus.ac.in</a>.</p>
+<p><b>Pattern watch:</b> in July 2026 an expert committee recommended dropping GK and merging Legal and Logical reasoning in future CLATs. Nothing is confirmed for CLAT 2028 yet.</p>
+<p id="sync">Ticks are saved on this device.</p>
+</footer>
+</div>
+<script>
+{
+const DATA={"SEC":{"E":["English Language","22–26 Qs · ~20%"],"G":["General Knowledge (static)","28–32 Qs in the paper · this board covers static GK only"],"L":["Legal Reasoning","28–32 Qs · ~25%"],"R":["Logical Reasoning","22–26 Qs · ~20%"],"Q":["Quantitative Techniques","10–14 Qs · ~10%"]},"TOP":[{"id":"E1","s":"E","t":"Reading comprehension: main idea & purpose","sub":["Central theme of the passage","Author's main argument","Purpose of a paragraph","Passage structure (claim → example → conclusion)","Remembering what you read"],"v":[["Ultimate CLAT English: master reading comprehension","BuC113MAoJY",655],["English for CLAT: how to start (Foundation)","BIKzOhbM_Ds",939],["Basics of CLAT prep: CR & RC","z7JjkkitTng",2155],["How to read a passage without marking","N8BVN1XXkiU",80]],"q":"CLAT English main idea reading comprehension"},{"id":"E2","s":"E","t":"Inference & assumption questions","sub":["What can be inferred","What the author assumes","Must be true vs could be true","Avoiding outside knowledge"],"v":[["CR Week Day 2: inference & assumptions","Z0A8gXPBoFE",3929],["Assumption vs inference","pOhQ9tEd-xA",62]],"q":"CLAT English inference questions passage"},{"id":"E3","s":"E","t":"Tone & attitude of the author","sub":["Tone words (critical, sceptical, laudatory, ironic, objective…)","Attitude towards a subject","Shift in tone"],"v":[["CR Week Day 4: tones of passage","1kjacLedIV4",1775]],"q":"CLAT English tone of the passage"},{"id":"E4","s":"E","t":"Summary & title questions","sub":["Best title","Best summary","Conclusion of the passage","Which statement the author would agree with"],"v":[["CLAT 2027 RC & CR Marathon","VraL_D8mWlY",24537],["Score full marks in RC & CR","HH3f5svqF5A",837]],"q":"CLAT English summary title questions"},{"id":"E5","s":"E","t":"Vocabulary in context","sub":["Meaning of a word in the passage","Synonyms & antonyms","Idioms & phrases","Phrasal verbs","Commonly confused words"],"v":[["Improve your vocabulary for CLAT","e__a_f3V4a0",2862],["How to solve vocabulary questions","qcA9YdiHG4I",62]],"q":"CLAT vocabulary in context"},{"id":"E6","s":"E","t":"Grammar","sub":["Subject–verb agreement","Tenses","Articles","Prepositions","Pronouns","Modifiers","Parallelism","Sentence correction & error spotting"],"v":[["CLAT 2027 English Marathon (grammar, RC & vocab)","4cOg_vE-0bI",21020,"Law Prep Tutorial"],["Grammar & vocabulary marathon","CQh6LD0hL-0",11464,"PW CLAT"]],"q":"CLAT English grammar one shot"},{"id":"E7","s":"E","t":"Figures of speech & literary devices","sub":["Metaphor & simile","Irony & sarcasm","Hyperbole","Personification","Allusion","Rhetorical questions"],"v":[["Figures of speech one shot (CLAT 2027)","EFJKsBvSy_0",14967,"PW CLAT"],["Figures of speech made easy: all types in one class","gqEcZjsaNsU",2972,"12 Minutes to CLAT"],["CLAT 2027 RC & CR Marathon","VraL_D8mWlY",24537]],"q":"CLAT figures of speech English"},{"id":"E8","s":"E","t":"Passage practice & speed","sub":["Editorial passages","Fiction & literary passages","Science & tech passages","450-word passage in about 4–6 minutes"],"v":[["How to solve difficult passages","UNX1CxrunNQ",376],["Start reading 2X faster","jbIUbddR1QI",4839],["How to increase reading speed for CLAT","q848GOurxMk",873]],"q":"CLAT English passages practice"},{"id":"GS1","s":"G","t":"Ancient & medieval Indian history","sub":["Indus Valley civilisation","Vedic age","Mauryas & Guptas","Buddhism & Jainism","Delhi Sultanate","Mughals","Vijayanagara & Marathas","Bhakti & Sufi movements"],"v":[["CLAT 2027 ancient & medieval history","kjZtYlB6Twk",6357,"Law Prep Tutorial"],["Static GK history maha marathon","blz1VpkRW_0",8603,"Law Prep Tutorial"],["Origin CLAT: static GK marathon (complete revision)","kkAJ4xrktz0",11554]],"q":"CLAT static gk ancient medieval history"},{"id":"GS2","s":"G","t":"Modern Indian history & freedom struggle","sub":["Arrival of Europeans","Revolt of 1857","Indian National Congress","Partition of Bengal & Swadeshi","Gandhian movements (Non-cooperation, Civil Disobedience, Quit India)","Constitution-making & Independence","Social reformers"],"v":[["Master Indian freedom movements in 1 video","ABSpZgsm3cA",7706,"PW CLAT"],["CLAT 2027 modern history","CkCM-KEFufw",6883,"Law Prep Tutorial"],["Origin CLAT: static GK marathon (complete revision)","kkAJ4xrktz0",11554]],"q":"CLAT static gk modern history"},{"id":"GS3","s":"G","t":"World history","sub":["French & American revolutions","Industrial revolution","World War I & II","Russian revolution","Cold War","Formation of the UN","Decolonisation"],"v":[["Complete world history (animated revision)","qVC1Xd2p5rs",6226,"PW OnlyIAS"],["Origin CLAT: static GK marathon (complete revision)","kkAJ4xrktz0",11554]],"q":"CLAT world history"},{"id":"GS4","s":"G","t":"Indian geography","sub":["Physical features & mountains","Rivers & dams","States, capitals & borders","Climate & soils","National parks & wildlife sanctuaries","Minerals & industries","Neighbouring countries"],"v":[["Indian geography in one shot","hiIHcrepNe4",4342,"Adda247"],["India’s neighbouring countries: complete revision","wwvFletC4iM",6365,"Law Prep Tutorial"],["Static GK marathon: geography, polity & economy (10 hrs)","G5zFm-878PA",32446,"LegalEdge"],["Origin CLAT: static GK marathon (complete revision)","kkAJ4xrktz0",11554]],"q":"CLAT indian geography"},{"id":"GS5","s":"G","t":"World geography","sub":["Continents & oceans","Countries, capitals & currencies","Straits, canals & trade routes","Deserts, rivers & mountain ranges","World’s biggest, longest, highest"],"v":[["CLAT 2027 world geography","1zXdF7FYOjU",7520,"Law Prep Tutorial"],["Important straits & trade routes","6IF1KSyxrWk",1846,"Law Prep Tutorial"],["Origin CLAT: static GK marathon (complete revision)","kkAJ4xrktz0",11554]],"q":"CLAT world geography"},{"id":"GS6","s":"G","t":"Indian polity (static facts)","sub":["Making of the Constitution","Schedules & important articles","President, PM & Council of Ministers","Parliament","Supreme Court & High Courts","Election Commission & constitutional bodies","Local government"],"v":[["Complete Indian polity (animated)","iSc23xf52U4",7639,"UPSC Wallah"],["Static GK marathon: geography, polity & economy (10 hrs)","G5zFm-878PA",32446,"LegalEdge"],["Origin CLAT: static GK marathon (complete revision)","kkAJ4xrktz0",11554]],"q":"CLAT polity static gk"},{"id":"GS7","s":"G","t":"Economy basics","sub":["GDP, inflation & fiscal deficit","RBI & monetary policy tools","Banking basics","Taxes & GST","Five-year plans & NITI Aayog","Stock market basics"],"v":[["CLAT 2027 economy part 1","QXsua2Z7mu8",5442,"Law Prep Tutorial"],["Static GK marathon: geography, polity & economy (10 hrs)","G5zFm-878PA",32446,"LegalEdge"],["Origin CLAT: static GK marathon (complete revision)","kkAJ4xrktz0",11554]],"q":"CLAT economy static gk"},{"id":"GS8","s":"G","t":"General science","sub":["Physics basics & units","Chemistry in daily life","Human body & diseases","Inventions & inventors","Space basics"],"v":[["CLAT 2027 GK marathon (8 hrs static GK + quiz)","xM3RCRORMnc",30783,"Law Prep Tutorial"],["Origin CLAT: static GK marathon (complete revision)","kkAJ4xrktz0",11554]],"q":"CLAT general science"},{"id":"GS9","s":"G","t":"Art & culture","sub":["Classical & folk dances","Music & instruments","Paintings & architecture","Festivals","UNESCO World Heritage Sites in India"],"v":[["Art & culture for CLAT","RzbMlZWwsak",4270,"LegalEdge"],["UNESCO World Heritage Sites in India (state-wise)","VIyWfpfyWUE",4396,"Parcham Classes"],["Origin CLAT: static GK marathon (complete revision)","kkAJ4xrktz0",11554]],"q":"CLAT art culture"},{"id":"GS10","s":"G","t":"International organisations","sub":["UN & its agencies","WTO, IMF, World Bank","G20, BRICS, SCO, ASEAN, SAARC","Headquarters & founding years"],"v":[["International organisations: 100 must-do topics","i02Z9l-ic1k",6830,"LegalEdge"],["Important international organisations","yo3E0AlMj7c",2438,"PW CLAT"],["Origin CLAT: static GK marathon (complete revision)","kkAJ4xrktz0",11554]],"q":"CLAT international organisations"},{"id":"GS11","s":"G","t":"Miscellaneous static facts","sub":["Firsts in India & the world","Important days","Books & authors (classics)","Sports basics: trophies & terms","National symbols"],"v":[["50 most important “firsts in India”","0Il0Tvtgd68",2469,"Law Prep Tutorial"],["Static GK: most important topics (one-shot revision)","6gr2xrZBBJk",2450,"Law Prep Tutorial"],["Important static GK for CLAT","VSMTAS5Pdg0",4315],["Lucent for CLAT: static GK","Qdlbhp_rbPg",721]],"q":"CLAT static gk"},{"id":"L1","s":"L","t":"Basics of legal reasoning","sub":["How a legal passage works: principle + facts","Apply only the given principle","Common legal terms"],"v":[["Basics of CLAT prep: Legal Reasoning","8JkYjUN9Z-c",982],["How to solve legal reasoning questions","eJPRS8YLI7I",1658],["CLAT Legal Reasoning one shot","w8EpSJHvLw4",31140]],"q":"CLAT legal reasoning basics"},{"id":"L2","s":"L","t":"Law of Torts","sub":["What a tort is","Negligence","Nuisance","Trespass","Defamation","Vicarious liability","Strict & absolute liability","Defences (volenti non fit injuria, act of God, inevitable accident…)","Remoteness of damage"],"v":[["Law of Torts L-1","VMp4SM44Ol4",4126],["Law of Torts L-2","puhwKZ-6OjM",4421],["Law of Torts L-3","bdk2d6Rf8L0",5309]],"q":"CLAT law of torts"},{"id":"L3","s":"L","t":"Law of Contracts","sub":["Offer & acceptance","Consideration","Capacity (minors, unsound mind)","Free consent: coercion, undue influence, fraud, misrepresentation, mistake","Void & voidable contracts","Quasi-contracts","Breach & damages","Indemnity & guarantee","Bailment & agency"],"v":[["Law of Contracts L-1","umBSlTzd_E8",2125],["Law of Contracts L-2","ajuH2C-QdNQ",2152],["Law of Contract L-3: passage & question practice","eDo_mprWIkU",3586]],"q":"CLAT law of contracts"},{"id":"L4","s":"L","t":"Constitutional Law","sub":["Preamble","Fundamental Rights (Art. 12–35)","Directive Principles","Fundamental Duties","Writs","Parliament & President","Judiciary","Federalism","Emergency","Amendments & basic structure"],"v":[["Constitution one shot (CLAT 2027)","A6SKlYy9l14",14836,"PW CLAT"],["CLAT Legal Reasoning one shot","w8EpSJHvLw4",31140],["Important landmark judgements","b9SqIr-JNQM",1923],["131st Constitutional Amendment Bill & delimitation","PKpCKefk5TI",3221]],"q":"CLAT constitutional law"},{"id":"L5","s":"L","t":"Criminal Law (BNS 2023, replaced IPC)","sub":["General exceptions","Right of private defence","Murder vs culpable homicide","Hurt & grievous hurt","Theft, extortion, robbery, dacoity","Cheating & criminal breach of trust","Abetment & conspiracy","Basics of BNSS & BSA"],"v":[["Criminal Law for CLAT: part 1","0qCZJ66lPY4",5037],["Criminal Law for CLAT: part 2","TMX3Y9vKWX4",2520],["Criminal Law for CLAT: part 3","VzoqPMolwpA",5989],["Criminal Law: practice questions","hqVBwcD5bMQ",4620]],"q":"CLAT criminal law BNS"},{"id":"L6","s":"L","t":"Family Law","sub":["Hindu marriage & divorce","Succession & inheritance","Adoption","Muslim law basics","Special Marriage Act","Uniform Civil Code debate"],"v":[["Family law one shot (CLAT 2027)","8ShvzgwZEmo",10646,"PW CLAT"],["CLAT Legal Reasoning one shot","w8EpSJHvLw4",31140]],"q":"CLAT family law legal reasoning"},{"id":"L7","s":"L","t":"Property Law","sub":["Transfer of property","Sale, mortgage, lease, gift","Easements"],"v":[["Transfer of Property Act marathon","3EbUEavzsoY",3436,"Adda247"],["CLAT Legal Reasoning one shot","w8EpSJHvLw4",31140]],"q":"CLAT property law legal reasoning"},{"id":"L8","s":"L","t":"International Law","sub":["Sources of international law","UN Charter","Treaties","ICJ","Human rights","Law of the sea"],"v":[["International law (CLAT 2027)","io4N6Vdi4Sk",4910,"LegalEdge"],["International law one shot","4kO5PD2lbmk",1840,"Adda247"],["CLAT Legal Reasoning one shot","w8EpSJHvLw4",31140]],"q":"CLAT international law legal reasoning"},{"id":"L9","s":"L","t":"Intellectual Property","sub":["Copyright","Patents","Trademarks","Designs","Geographical indications"],"v":[["Intellectual property law: key concepts & cases","BVZVjQfvVqU",2029,"LegalEdge"],["IPR one shot: copyright, patent, trademark","pimGSeMQyTc",4244,"Adda247"],["CLAT Legal Reasoning one shot","w8EpSJHvLw4",31140]],"q":"CLAT intellectual property rights"},{"id":"L10","s":"L","t":"Legal maxims & terms","sub":["Volenti non fit injuria","Res ipsa loquitur","Actus reus & mens rea","Ubi jus ibi remedium","Audi alteram partem","~40 common maxims"],"v":[["Important legal maxims for CLAT","F4eWakHHUeQ",1610]],"q":"CLAT legal maxims"},{"id":"L11","s":"L","t":"Legal current affairs","sub":["Recent landmark judgments","New laws & bills","Passages built on current legal issues"],"v":[["Current legal affairs one-shot marathon (2027)","YnKISEy-Xbo",27907],["Legal current affairs one shot (2026)","3uscno5zC70",10951],["Important landmark judgements","b9SqIr-JNQM",1923]],"q":"CLAT legal current affairs"},{"id":"R1","s":"R","t":"Arguments: premise & conclusion","sub":["Finding the conclusion","Premises & evidence","Argument structure"],"v":[["Fundamentals of critical reasoning (free class)","_opyfvfgQqI",3909],["Arguments & understanding the passage","1nOXTZk5bBM",3793],["CR Week Day 1","TFVZf8ovqOU",3275],["How to solve logical reasoning passages","NecJqQL02ZU",2084]],"q":"CLAT logical reasoning premise conclusion"},{"id":"R2","s":"R","t":"Assumptions","sub":["Unstated assumptions","Negation test"],"v":[["CR Week Day 2: inference & assumptions","Z0A8gXPBoFE",3929],["How to solve assumption questions","ZU8AYTUPYTY",73],["Assumption vs inference","pOhQ9tEd-xA",62]],"q":"CLAT critical reasoning assumptions"},{"id":"R3","s":"R","t":"Strengthen & weaken","sub":["Strengthening an argument","Weakening an argument","Strong vs weak arguments"],"v":[["Strengthen & weaken for CLAT","K1_0NkQtEvc",1783]],"q":"CLAT strengthen weaken argument"},{"id":"R4","s":"R","t":"Inferences & conclusions","sub":["Must be true","Cannot be true","Main point"],"v":[["CR Week Day 2: inference & assumptions","Z0A8gXPBoFE",3929],["Assumption vs inference","pOhQ9tEd-xA",62]],"q":"CLAT critical reasoning inference"},{"id":"R5","s":"R","t":"Flaws, paradox & parallel reasoning","sub":["Logical flaws (over-generalising, false cause, circular)","Resolving a paradox","Parallel reasoning"],"v":[["Paradox, flaw & parallel reasoning questions","gIgN0RoJH4c",4178],["CR Week Day 3: flaws & fallacies","Tgyx0Jabrd4",2678]],"q":"CLAT critical reasoning flaw paradox"},{"id":"R6","s":"R","t":"Cause–effect & course of action","sub":["Cause & effect","Course of action","Principle & application"],"v":[["Complete critical reasoning preparation guide","pRfmkTv5pF8",1546],["Critical reasoning practice session","90vs1mT-WjA",3838]],"q":"CLAT logical reasoning course of action"},{"id":"R7","s":"R","t":"Analogies & relationships","sub":["Analogies","Classification / odd one out","Relationships between ideas"],"v":[["Analogy (parallel reasoning)","IPBms4ZE6Zs",3125,"Law Prep Tutorial"],["Critical reasoning practice session","90vs1mT-WjA",3838],["Complete critical reasoning preparation guide","pRfmkTv5pF8",1546]],"q":"CLAT logical reasoning analogies"},{"id":"R8","s":"R","t":"Analytical reasoning (less common now)","sub":["Seating & arrangements","Blood relations","Directions","Syllogisms","Coding–decoding","Series"],"v":[["CLAT 2027 Analytical Reasoning one shot","V5VOVHP9I-Y",22587],["CLAT 2026 Analytical Reasoning one shot","qPjQkLYw8u4",11512],["Analytical reasoning: syllabus & strategy","2c-d88aJglQ",1220]],"q":"CLAT analytical reasoning puzzles"},{"id":"Q1","s":"Q","t":"Number basics & calculation speed","sub":["Number system","Fractions & decimals","Simplification","Tables, squares, fraction ↔ percent"],"v":[["Basics of CLAT prep: Quantitative Aptitude","wjMN63MoEp8",1140],["Maths for CLAT: how to start L-1","dVralzZKpxo",3310],["Maths for CLAT: how to start L-2","OTWex33r95U",3310],["How to prepare maths for CLAT","ACMr6xVtNn8",675]],"q":"CLAT quantitative techniques basics"},{"id":"Q2","s":"Q","t":"Percentages","sub":["Percentage change","Successive percentages","Percentage caselets"],"v":[["Percentage: Maths for CLAT","c1qWHlRsxJ4",2760]],"q":"CLAT percentages quant"},{"id":"Q3","s":"Q","t":"Ratio, proportion & mixtures","sub":["Ratio & proportion","Partnership","Mixtures & alligation"],"v":[["Ratio & Proportions: Maths for CLAT","lB8n8YNPvRM",2453]],"q":"CLAT ratio proportion quant"},{"id":"Q4","s":"Q","t":"Averages & basic statistics","sub":["Simple & weighted averages","Mean, median & mode","Reading averages from tables"],"v":[["Average L-1: Maths for CLAT","d8UMuRfnlT8",3014]],"q":"CLAT averages quant"},{"id":"Q5","s":"Q","t":"Profit, loss & discount","sub":["Cost & selling price","Marked price","Successive discounts"],"v":[["Profit & loss one shot (CLAT 2027)","ryvIa4wbHbk",3680,"Law Prep Tutorial"],["Profit & loss one shot: basic to advanced","ktYc2OweS0w",6533,"Adda247"],["CLAT 2027 Quantitative Techniques one shot","zQX0QQA2qXQ",20687],["CLAT Quantitative Techniques one shot (2025)","EvFhWd0oUXY",17866]],"q":"CLAT profit loss discount"},{"id":"Q6","s":"Q","t":"Simple & compound interest","sub":["SI formula","CI formula","Difference between SI & CI"],"v":[["SI & CI complete one shot + questions","z8KZ8RCasKY",4106,"Law Prep Tutorial"],["CLAT 2027 Quantitative Techniques one shot","zQX0QQA2qXQ",20687],["CLAT Quantitative Techniques one shot (2025)","EvFhWd0oUXY",17866]],"q":"CLAT simple compound interest"},{"id":"Q7","s":"Q","t":"Time, speed, distance & work","sub":["Relative speed","Trains & boats","Time & work","Pipes & cisterns"],"v":[["Speed, time & distance marathon","Lhx0xhC4C_c",12304,"Law Prep Tutorial"],["Time & work one shot","xG-5Wn6KA3s",3064,"Law Prep Tutorial"],["CLAT 2027 Quantitative Techniques one shot","zQX0QQA2qXQ",20687],["CLAT Quantitative Techniques one shot (2025)","EvFhWd0oUXY",17866]],"q":"CLAT time speed distance"},{"id":"Q8","s":"Q","t":"Mensuration","sub":["Area & perimeter","Surface area & volume"],"v":[["Mensuration one shot: concepts + questions","znuo6EO4qTw",3304,"Law Prep Tutorial"],["CLAT 2027 Quantitative Techniques one shot","zQX0QQA2qXQ",20687],["CLAT Quantitative Techniques one shot (2025)","EvFhWd0oUXY",17866]],"q":"CLAT mensuration"},{"id":"Q9","s":"Q","t":"Basic algebra & probability","sub":["Linear equations","Basic probability"],"v":[["DI sets on probability","Tfzq_AAs8-I",4649,"LegalEdge"],["CLAT 2027 Quantitative Techniques one shot","zQX0QQA2qXQ",20687],["CLAT Quantitative Techniques one shot (2025)","EvFhWd0oUXY",17866]],"q":"CLAT algebra probability quant"},{"id":"Q10","s":"Q","t":"Data interpretation","sub":["Tables","Bar graphs","Line graphs","Pie charts"],"v":[["Data interpretation one shot (CLAT 2027)","-O9RUGm_uNY",15644,"LegalEdge"],["DI marathon: percentages, SI-CI, profit & loss","xf7NKidnG8w",14119,"12 Minutes to CLAT"],["CLAT 2027 Quantitative Techniques one shot","zQX0QQA2qXQ",20687],["CLAT Quantitative Techniques one shot (2025)","EvFhWd0oUXY",17866]],"q":"CLAT data interpretation"},{"id":"Q11","s":"Q","t":"Caselets (how CLAT asks Quant)","sub":["Paragraph-based data sets","4–6 questions per caselet"],"v":[["Caselets practice marathon","lfYN7omv5A8",13445,"Law Prep Tutorial"],["Caselet & DI lecture 1","d05uJMwVR9o",2971,"PW CLAT"],["CLAT 2027 Quantitative Techniques one shot","zQX0QQA2qXQ",20687],["CLAT Quantitative Techniques one shot (2025)","EvFhWd0oUXY",17866]],"q":"CLAT quant caselet"}],"SECV":{"E":[["RC & CR marathon (CLAT 2027)","VraL_D8mWlY",24537]],"G":[["Static GK marathon: complete revision","kkAJ4xrktz0",11554],["Static GK complete one shot","EQigsVMPPRM",27352,"12 Minutes to CLAT"],["Lucent for CLAT: static GK","Qdlbhp_rbPg",721]],"L":[["Legal Reasoning: 5 years of past papers analysed","3PAiJ9YSM_w",2811],["CLAT Legal Reasoning one shot","w8EpSJHvLw4",31140]],"R":[["Logical Reasoning: 5 years of past papers analysed","1G8WDD0Z3SY",2028],["Critical reasoning past-paper practice (2020–2025)","vf5ZHrEma_0",2813]],"Q":[["Maths: 5 years of past papers analysed","FVTRugMuT5c",1258],["CLAT 2027 Quantitative Techniques one shot","zQX0QQA2qXQ",20687]]}};
+const {SEC,TOP,SECV}=DATA;
+const RN={E:'I',G:'II',L:'III',R:'IV',Q:'V'};
+const TICK='<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 14.5c2.2 1.3 3.9 3.3 5.2 6.2C12 13.4 16.4 7.6 23 3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const LK='clat-board-v2';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const url=id=>'https://www.youtube.com/watch?v='+id;
+const ys=q=>'https://www.youtube.com/@OriginCLAT/search?query='+encodeURIComponent(q);
+const dur=s=>s<120?'':s>=3600?Math.floor(s/3600)+'h '+String(Math.round(s%3600/60)).padStart(2,'0')+'m':Math.max(1,Math.round(s/60))+' min';
+const code=id=>id.replace(/^GS/,'G').replace(/^(\D)(\d+)$/,'$1.$2');
+const ALLV=[...new Set(TOP.flatMap(t=>t.v.map(v=>v[1])).concat(Object.values(SECV).flat().map(v=>v[1])))];
+let S={done:{}};try{const o=JSON.parse(localStorage.getItem(LK));if(o&&o.done&&typeof o.done==='object')S={done:{...o.done}}}catch(e){}
+let hide=false,open=new Set();
+const seen=id=>!!S.done['v:'+id];
+const fin=t=>!!S.done[t.id];
+const inSec=s=>TOP.filter(t=>t.s===s);
+const app=document.getElementById('app'),qEl=document.getElementById('q');
+const hl=(txt,q)=>{const e=esc(txt);if(!q)return e;const i=txt.toLowerCase().indexOf(q);return i<0?e:esc(txt.slice(0,i))+'<mark>'+esc(txt.slice(i,i+q.length))+'</mark>'+esc(txt.slice(i+q.length))};
+const lec=([n,id,sec,ch],q)=>`<li class="lec ${seen(id)?'seen':''}"><button class="ring" data-v="${id}" aria-pressed="${seen(id)}" aria-label="Watched: ${esc(n)}"><span>${TICK}</span></button><a href="${url(id)}" target="_blank" rel="noopener"><span class="lt">${hl(n,q)}</span>${sec<120?'<span class="tag">1-min short</span>':''}<span class="lead"></span><span class="dur">${dur(sec)}</span></a>${ch?`<div class="by">${esc(ch)}</div>`:''}</li>`;
+const metaOf=t=>{const w=t.v.filter(v=>seen(v[1])).length,tot=t.v.reduce((a,v)=>a+v[2],0);return `${w}/${t.v.length} watched · ${dur(tot)}`};
+const match=(t,q)=>!q||(t.t+' '+t.sub.join(' ')+' '+t.v.map(v=>v[0]).join(' ')).toLowerCase().includes(q);
+function render(){
+  for(const d of app.querySelectorAll('details[open]'))open.add(d.dataset.id);
+  const nt=TOP.filter(fin).length;
+  document.getElementById('tot').innerHTML=`<b>${nt}</b> of ${TOP.length} topics finished · <b>${ALLV.filter(seen).length}</b> of ${ALLV.length} lectures watched`;
+  document.getElementById('toc').innerHTML=Object.keys(SEC).map(s=>`<a class="crow" href="#sec-${s}"><span class="rn">${RN[s]}</span><span class="nm">${esc(SEC[s][0])}</span><span class="lead"></span><span class="ct">${inSec(s).filter(fin).length} / ${inSec(s).length}</span></a>`).join('');
+  const q=qEl.value.trim().toLowerCase();
+  app.innerHTML=Object.keys(SEC).map(s=>{
+    const l=inSec(s).filter(t=>(!hide||!fin(t))&&match(t,q));
+    if(!l.length)return'';
+    return`<section class="part" id="sec-${s}"><div class="phead"><span class="rn">${RN[s]}</span><h2>${esc(SEC[s][0])}</h2><span class="ct">${inSec(s).filter(fin).length} / ${inSec(s).length} done</span></div><p class="pmeta">${esc(SEC[s][1])}</p>
+    ${l.map(t=>`<div class="topic ${fin(t)?'done':''}"><button class="box" data-t="${t.id}" aria-pressed="${fin(t)}" aria-label="Finished: ${esc(t.t)}"><span>${TICK}</span></button>
+    <details data-id="${t.id}" ${open.has(t.id)||q?'open':''}><summary><span class="code">${code(t.id)}</span><span class="name">${hl(t.t,q)}</span><span class="meta">${metaOf(t)}</span></summary>
+    <div class="body"><div class="covers"><h4>Covers</h4><ul>${t.sub.map(x=>`<li>${hl(x,q)}</li>`).join('')}</ul></div>
+    <div class="lects"><h4>Lectures</h4><ol>${t.v.map(v=>lec(v,q)).join('')}</ol><a class="more" href="${ys(t.q.replace(/^CLAT /,''))}" target="_blank" rel="noopener">Search Origin CLAT for “${esc(t.q.replace(/^CLAT /,''))}”&nbsp;↗</a></div></div></details></div>`).join('')}
+    ${q||hide?'':`<div class="whole"><h4>Whole-part lectures</h4><ol class="lects">${SECV[s].map(v=>lec(v,'')).join('')}</ol></div>`}</section>`}).join('')||`<p class="empty">Nothing matches “${esc(qEl.value)}”.</p>`;
+}
+let ref=null,saving=false,dirty=false,tm;
+const syncEl=document.getElementById('sync');
+const setSync=k=>syncEl.textContent={ok:'Ticks are saved to your Claude account, so your phone and laptop show the same marks.',local:'Ticks are saved on this device only. Open this page signed in to Claude to keep them on every device.',err:'Couldn’t reach your account just now — ticks are saved on this device and will sync next time.',slow:'Connecting to your account…'}[k];
+function persist(){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}dirty=true;clearTimeout(tm);tm=setTimeout(flush,600)}
+async function flush(){if(!ref||saving||!dirty)return;saving=true;dirty=false;try{await ref.set({done:{...S.done}});setSync('ok')}catch(e){setSync('err')}saving=false;if(dirty)flush()}
+app.addEventListener('click',e=>{const b=e.target.closest('.box,.ring');if(!b)return;const k=b.dataset.t||'v:'+b.dataset.v,d={...S.done};d[k]?delete d[k]:d[k]=true;S={done:d};persist();render();
+  const again=app.querySelector(b.dataset.t?`.box[data-t="${b.dataset.t}"]`:`.ring[data-v="${b.dataset.v}"]`);if(again)again.focus()});
+app.addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS'&&!e.target.open)open.delete(e.target.dataset.id)},true);
+qEl.addEventListener('input',render);
+document.getElementById('hide').addEventListener('change',e=>{hide=e.target.checked;render()});
+render();
+(async()=>{try{
+  if(!window.claude||!claude.use){setSync('local');return}
+  const db=await claude.use('db'),u=await claude.use('user'),uid=u&&await u.id();
+  if(!db||!uid){setSync('local');return}
+  ref=db.doc('data/users/'+uid+'/syllabus');
+  const timer=setTimeout(()=>setSync('slow'),10000);
+  const g=await ref.get();
+  if(!g.exists&&Object.keys(S.done).length)await ref.set({done:{...S.done}});
+  ref.onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(timer);setSync('ok')}
+    if(s.metadata.hasPendingWrites||dirty||saving||!s.exists)return;
+    const d=s.data().done;S={done:d&&typeof d==='object'?{...d}:{}};try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}
+    if(document.activeElement!==qEl)render()},()=>{clearTimeout(timer);setSync('err')});
+}catch(e){setSync('err')}})();
+}
+</script></body></html>
