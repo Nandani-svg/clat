@@ -2,6 +2,15 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CLAT Study Board</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#eef3ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="CLAT">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -247,6 +256,12 @@ footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mxdone{text-align:center;max-width:420px}
 .mxdone h3{font-size:28px;margin:0 0 6px}.mxdone p{color:var(--mute);margin:0 0 16px}
+/* install as an app */
+.inst{display:inline-flex;align-items:center;gap:6px;margin-left:12px;vertical-align:2px;font:600 13px "Hanken Grotesk",sans-serif;color:var(--violet);background:var(--vtint);border:0;border-radius:16px;padding:5px 12px 5px 9px;min-height:32px;cursor:pointer}
+.inst svg{width:15px;height:15px}
+.inst:hover{filter:brightness(.97)}
+.ioshint{font-size:14px;background:var(--vtint);border-radius:10px;padding:10px 14px;margin:0 0 14px}
+.ioshint svg{width:16px;height:16px;vertical-align:-3px}
 /* Google sign-in */
 .gbtn{display:inline-flex;align-items:center;gap:12px;font:600 16px "Hanken Grotesk",sans-serif;color:#1f1f1f;background:#fff;border:1px solid #747775;border-radius:24px;padding:0 22px 0 14px;min-height:48px;text-decoration:none;margin:4px 0 6px}
 .gbtn svg{width:20px;height:20px}
@@ -283,7 +298,7 @@ footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.8"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
 <div class="page">
-<div class="top"><span class="brand">CLAT case file</span><span id="acct" hidden><span class="who" id="who"></span> <button class="link" id="logout" type="button">Log out</button></span></div>
+<div class="top"><span class="brand">CLAT case file <button class="inst" id="install" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Install app</button></span><span id="acct" hidden><span class="who" id="who"></span> <button class="link" id="logout" type="button">Log out</button></span></div>
 <header class="case">
 <p class="im">In the matter of</p>
 <h1 id="case">You <span class="v">v.</span> CLAT 2028</h1>
@@ -306,6 +321,7 @@ footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 <button class="btn" id="psub" type="submit">Save and continue</button>
 </form>
 </section>
+<p class="ioshint" id="ioshint" hidden>To install on iPhone: tap <b>Share</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4M7 11H5v10h14V11h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> at the bottom of Safari, then <b>Add to Home Screen</b>. <button class="link" type="button" id="iosclose">Got it</button></p>
 <p class="paperfacts" id="facts">The paper: 120 passage-based questions in 2 hours. +1 for a right answer, −0.25 for a wrong one. Every topic comes with a free lecture.</p>
 
 <div id="board" hidden>

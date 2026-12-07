@@ -95,6 +95,18 @@ addEventListener('online',async()=>{
 });
 addEventListener('offline',()=>{if(remote)setSync('offline')});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('/sw.js').catch(()=>{});
+// ---- install as an app ----
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let installEvt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(!standalone())$('install').hidden=false});
+addEventListener('appinstalled',()=>{installEvt=null;$('install').hidden=true});
+if(isIOS&&!standalone())$('install').hidden=false;
+$('install').addEventListener('click',async()=>{
+  if(installEvt){installEvt.prompt();const r=await installEvt.userChoice;if(r.outcome==='accepted')$('install').hidden=true;installEvt=null;return}
+  $('ioshint').hidden=!$('ioshint').hidden;
+});
+$('iosclose').addEventListener('click',()=>{$('ioshint').hidden=true});
 async function flush(){if(!remote||saving||!dirty)return;if(!navigator.onLine){setSync('offline');return}saving=true;dirty=false;try{await remote({...S.done});setSync(remote.kind)}catch(e){if(e.status===401){signedOut('You were signed out. Sign in again to keep saving your progress.');return}setSync('err');dirty=true}saving=false;if(dirty)tm=setTimeout(flush,3000)}
 app.addEventListener('click',e=>{const b=e.target.closest('.chk');if(!b)return;const k=b.dataset.t||'v:'+b.dataset.v,d={...S.done};if(d[k])delete d[k];else{d[k]=b.dataset.t?today():true;if(b.dataset.t)justStamped=k}S={done:d};persist();render();
   const again=app.querySelector(b.dataset.t?`.box[data-t="${b.dataset.t}"]`:`.ring[data-v="${b.dataset.v}"]`);if(again)again.focus()});
