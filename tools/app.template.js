@@ -1,6 +1,6 @@
 {
 /*DATA*/
-const {SEC,TOP,SECV}=DATA;
+const {SEC,TOP,SECV,MX}=DATA;
 const RN={E:'I',G:'II',L:'III',R:'IV',Q:'V'};
 const GUEST='clat-board-v2';let LK=GUEST;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -43,6 +43,7 @@ function render(){
     <div class="lects"><div class="field">Lectures</div><ol>${t.v.map(v=>lec(v,q)).join('')}</ol><a class="more" href="${ys(t.q.replace(/^CLAT /,''))}" target="_blank" rel="noopener">Search Origin CLAT for “${esc(t.q.replace(/^CLAT /,''))}”</a></div></div></details></div>`).join('')}
     ${q||hide?'':`<div class="whole"><div class="field">Lectures covering the whole part</div><ol class="lects">${SECV[s].map(v=>lec(v,'')).join('')}</ol></div>`}</section>`}).join('')||`<p class="empty">Nothing matches “${esc(qEl.value)}”. Try a shorter word.</p>`;
   justStamped=null;
+  if(window.__mxRefresh)__mxRefresh();
 }
 let remote=null,saving=false,dirty=false,tm;
 const $=id=>document.getElementById(id);
@@ -163,9 +164,121 @@ function showTab(t){
   for(const b of document.querySelectorAll('#tabs [role=tab]')){const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('p-'+b.dataset.tab).hidden=!on}
   if(t==='chat'){$('newc').hidden=true;chat.poll(true)}
   if(t==='lb')loadBoard();
+  if(t==='mx')mx.open();
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)showTab(b.dataset.tab)});
 $('tabs').addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;const bs=[...document.querySelectorAll('#tabs [role=tab]')];const i=(bs.findIndex(b=>b.dataset.tab===tab)+k+bs.length)%bs.length;showTab(bs[i].dataset.tab);bs[i].focus()});
+
+// ---- legal maxims: a 3D flashcard deck ----
+const mx={cat:'all',queue:[],review:false,busy:false,last:null,built:false,
+  card:id=>MX.cards.find(c=>c[0]===id),
+  known:id=>!!S.done['m:'+id],
+  pool(){return MX.cards.filter(c=>this.cat==='all'||c[1]===this.cat)},
+  build(){
+    const ids=this.pool().filter(c=>this.review||!this.known(c[0])).map(c=>c[0]);
+    for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+    this.queue=ids;this.last=null;
+  },
+  open(){if(!this.built){this.build();this.built=true}this.draw(false)},
+  progress(){
+    const k=MX.cards.filter(c=>this.known(c[0])).length;
+    $('mxknown').textContent=k;$('mxtotal').textContent=MX.cards.length;$('mxbar').style.width=(k/MX.cards.length*100)+'%';
+    const counts={};for(const c of MX.cards)counts[c[1]]=(counts[c[1]]||0)+1;
+    $('mxchips').innerHTML=[['all','All',MX.cards.length],...Object.entries(MX.cats).map(([k,v])=>[k,v,counts[k]||0])].map(([k,v,n])=>`<button type="button" data-cat="${k}" aria-pressed="${this.cat===k}">${esc(v)}<span>${n}</span></button>`).join('');
+  },
+  face(c,side){
+    const cat=esc(MX.cats[c[1]]);
+    return side==='front'
+      ?`<div class="face front"><span class="ctag">${cat}</span><h3>${esc(c[2])}</h3><p class="lit">“${esc(c[3])}”</p><p class="hint">Tap to see the meaning</p></div>`
+      :`<div class="face back"><span class="ctag">${esc(c[2])}</span><p class="mean">${esc(c[4])}</p><p class="lbl">Example</p><p class="ex">${esc(c[5])}</p>${c[6]?`<p class="lbl">Where it shows up</p><p class="src">${esc(c[6])}</p>`:''}<p class="hint2">Tap to flip back</p></div>`;
+  },
+  draw(enter){
+    this.progress();
+    const st=$('stage'),q=this.queue;
+    const off=!q.length;
+    for(const id of ['mxrev','mxflip','mxknow'])$(id).disabled=off;
+    if(off){
+      const all=this.pool(),left=all.filter(c=>!this.known(c[0])).length,name=this.cat==='all'?'every card':'every '+MX.cats[this.cat]+' card';
+      st.innerHTML=`<div class="mxdone"><h3>${left?'Round complete':'You know '+esc(name)+'!'}</h3><p>${left?`${left} card${left===1?'':'s'} still marked to revise.`:'Run through them again to keep them fresh before the exam.'}</p><button class="btn" type="button" id="mxagain">${left?'Start the next round':'Review them again'}</button></div>`;
+      $('mxagain').onclick=()=>{this.review=!left;this.build();this.draw(true)};
+      return;
+    }
+    const jit=[0,2.2,-1.8,1.4];
+    const behind=q.slice(1,4).map((_,i)=>`<div class="fcw behind" aria-hidden="true"><div class="fc" style="transform:translate3d(${(i+1)*7}px,${(i+1)*7}px,${-(i+1)*34}px) rotateZ(${jit[i+1]*1.6}deg)"><div class="face blank"></div></div></div>`).reverse().join('');
+    const c=this.card(q[0]);
+    st.innerHTML=behind+`<div class="fcw ${enter?'enter':''}" id="fcw"><div class="fc" id="fc" tabindex="0" role="button" aria-label="${esc(c[2])}. Press space to flip, 1 to revise again, 2 if you know it.">${this.face(c,'front')}${this.face(c,'back')}</div><span class="mstamp" id="mstamp">KNOWN</span></div>`;
+    this.wire();
+  },
+  flip(){const fc=$('fc');if(!fc||this.busy)return;fc.classList.toggle('flipped');const c=this.card(this.queue[0]);$('mxread').textContent=fc.classList.contains('flipped')?c[2]+': '+c[4]+' Example: '+c[5]:c[2]},
+  decide(action){
+    if(this.busy||!this.queue.length)return;
+    this.busy=true;
+    const id=this.queue[0],c=this.card(id),w=$('fcw'),stamp=$('mstamp'),was=this.known(id);
+    if(action==='know'){if(!was){const d={...S.done};d['m:'+id]=true;S={done:d};persist()}}
+    stamp.textContent=action==='know'?'KNOWN':'AGAIN';stamp.classList.toggle('rev',action!=='know');
+    w.classList.add('stamped');
+    const dir=action==='know'?1:-1,cur=w.style.transform||'';
+    setTimeout(()=>{
+      w.style.transition='transform .45s cubic-bezier(.4,0,.6,1), opacity .45s';
+      w.style.transform=`translate3d(${dir*130}%, -30px, 80px) rotateZ(${dir*16}deg) rotateY(${dir*28}deg)`;w.style.opacity='0';
+      setTimeout(()=>{
+        this.queue.shift();
+        let at=-1;
+        if(action!=='know'){at=Math.min(4,this.queue.length);this.queue.splice(at,0,id)}
+        this.last={id,action,was,at};
+        const k=MX.cards.filter(x=>this.known(x[0])).length;
+        $('mxsay').textContent=action==='know'?`${c[2]} marked as known. ${k} of ${MX.cards.length} known.`:`${c[2]} will come back in a few cards.`;
+        $('mxundo').hidden=false;
+        this.busy=false;this.draw(true);
+        $('fc')?.focus({preventScroll:true});
+      },reduced()?0:430);
+    },reduced()?0:240);
+  },
+  undo(){
+    const l=this.last;if(!l||this.busy)return;
+    if(l.at>=0)this.queue.splice(l.at,1);
+    this.queue.unshift(l.id);
+    if(l.action==='know'&&!l.was){const d={...S.done};delete d['m:'+l.id];S={done:d};persist()}
+    this.last=null;$('mxundo').hidden=true;$('mxsay').textContent='Undone.';this.draw(true);$('fc')?.focus({preventScroll:true});
+  },
+  wire(){
+    const w=$('fcw'),fc=$('fc'),stamp=$('mstamp'),st=$('stage');
+    let x0=0,y0=0,dx=0,drag=false,down=false;
+    const tilt=e=>{ // a gentle 3D tilt that follows the pointer while it hovers the card
+      if(down||this.busy||e.pointerType!=='mouse')return;
+      const r=st.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+      w.style.transition='transform .15s';w.style.transform=`rotateY(${-9+px*16}deg) rotateX(${5-py*10}deg)`;
+    };
+    st.onpointermove=tilt;st.onpointerleave=()=>{if(!down&&!this.busy){w.style.transition='transform .4s';w.style.transform=''}};
+    fc.onpointerdown=e=>{if(this.busy)return;down=true;drag=false;x0=e.clientX;y0=e.clientY;dx=0;fc.setPointerCapture(e.pointerId);w.style.transition='none'};
+    fc.onpointermove=e=>{
+      if(!down)return;dx=e.clientX-x0;const dy=e.clientY-y0;
+      if(!drag&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy))drag=true;
+      if(!drag)return;
+      w.style.transform=`translate3d(${dx}px,${Math.abs(dx)*-.08}px,${Math.min(60,Math.abs(dx)*.3)}px) rotateX(5deg) rotateZ(${dx/18}deg) rotateY(${-9+dx/9}deg)`;
+      const a=Math.min(1,Math.abs(dx)/120);stamp.textContent=dx>0?'KNOWN':'AGAIN';stamp.classList.toggle('rev',dx<0);stamp.style.opacity=a*.9;
+    };
+    const up=()=>{
+      if(!down)return;down=false;stamp.style.opacity='';
+      if(!drag){this.flip();return}
+      if(Math.abs(dx)>110){this.decide(dx>0?'know':'rev');return}
+      w.style.transition='transform .4s cubic-bezier(.3,1.4,.5,1)';w.style.transform='';
+    };
+    fc.onpointerup=up;fc.onpointercancel=up;
+    fc.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();this.flip()}};
+  },
+};
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('mxchips').addEventListener('click',e=>{const b=e.target.closest('button[data-cat]');if(!b||mx.busy)return;mx.cat=b.dataset.cat;mx.review=false;mx.build();mx.draw(true)});
+$('mxrev').onclick=()=>mx.decide('rev');$('mxknow').onclick=()=>mx.decide('know');$('mxflip').onclick=()=>mx.flip();$('mxundo').onclick=()=>mx.undo();
+document.addEventListener('keydown',e=>{
+  if(tab!=='mx'||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,#tabs,.chips'))return;
+  if(e.key==='1'||e.key==='ArrowLeft'){e.preventDefault();mx.decide('rev')}
+  else if(e.key==='2'||e.key==='ArrowRight'){e.preventDefault();mx.decide('know')}
+  else if((e.key===' '||e.key==='Enter')&&!e.target.closest('button,a,#fc')){e.preventDefault();mx.flip()}
+});
+// progress changes from another device keep the deck honest
+window.__mxRefresh=()=>{if(tab!=='mx'||!mx.built||mx.busy)return;const top=mx.queue[0];if(!mx.review)mx.queue=mx.queue.filter(id=>!mx.known(id));if(mx.queue[0]!==top)mx.draw(false);else mx.progress()};
 
 // ---- study room ----
 const fmtTime=ts=>new Date(ts).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});

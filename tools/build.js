@@ -24,10 +24,13 @@ D.SECV = {
 D.SEC.G = ['General Knowledge (static)', '28–32 Qs in the paper · this board covers static GK only'];
 
 for (const t of D.TOP) for (const v of t.v) if (!/^[\w-]{11}$/.test(v[1]) || !(v[2] > 0)) throw new Error('bad video ' + t.id + ' ' + v);
-const json = JSON.stringify({ SEC: D.SEC, TOP: D.TOP, SECV: D.SECV }).replace(/</g, '\\u003c');
+const MX = JSON.parse(fs.readFileSync(__dirname + '/maxims.json', 'utf8'));
+const seen = new Set();
+for (const c of MX.cards) if (c.length !== 7 || !MX.cats[c[1]] || seen.has(c[0]) || !/^[a-z0-9-]{1,40}$/.test(c[0]) || seen.add(c[0]) === 0) throw new Error('bad maxim ' + c[0]);
+const json = JSON.stringify({ SEC: D.SEC, TOP: D.TOP, SECV: D.SECV, MX }).replace(/</g, '\\u003c');
 const out = __dirname + '/../clat-board/';
 const js = fs.readFileSync(__dirname + '/app.template.js', 'utf8');
 if (!js.includes('/*DATA*/')) throw new Error('app.template.js missing /*DATA*/');
 fs.writeFileSync(out + 'app.js', js.replace('/*DATA*/', () => 'const DATA=' + json + ';'));
 fs.copyFileSync(__dirname + '/template.html', out + 'index.html');
-console.log('built', D.TOP.length, 'topics');
+console.log('built', D.TOP.length, 'topics,', MX.cards.length, 'maxims');

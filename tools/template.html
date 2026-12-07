@@ -187,6 +187,57 @@ footer{padding:8px 0 56px;font-size:14px;color:var(--mute);display:grid;gap:10px
 footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 :focus-visible{outline:2.5px solid var(--violet);outline-offset:2px}
 [hidden]{display:none!important}
+/* maxims: a real 3D deck */
+.mxhead{display:flex;gap:14px 24px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.mxhead h2{font-size:30px}.mxhead p{margin:2px 0 0;color:var(--mute)}
+.mxhead>div:first-child{flex:1 1 360px}.mxprog{text-align:right;margin-left:auto}.mxprog p{margin:0 0 6px;color:var(--mute);font-weight:500}.mxprog b{font:700 30px/1 "Zilla Slab",serif;color:var(--violet);margin-right:4px}
+.mxbar{width:200px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.mxbar i{display:block;height:100%;width:0;background:var(--violet);border-radius:4px;transition:width .5s}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chips button{font:600 14px "Hanken Grotesk",sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:20px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--violet);color:var(--on-v)}
+.chips button span{opacity:.65;margin-left:4px;font-weight:500}
+.stage{position:relative;height:500px;perspective:1400px;perspective-origin:50% 35%;display:grid;place-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.fcw{position:absolute;width:min(340px,80vw);height:440px;transform-style:preserve-3d;transform:rotateX(5deg) rotateY(-9deg);transition:transform .4s}
+.fcw.behind{pointer-events:none}
+.fcw.behind .fc{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.fc{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.75,.25,1.15);cursor:grab;outline:none}
+.fc:active{cursor:grabbing}
+.fc:focus-visible .face{outline:3px solid var(--violet);outline-offset:3px}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;background:var(--sheet);border:1.5px solid var(--line);box-shadow:0 18px 34px -14px rgba(22,24,29,.35),0 2px 0 var(--line);padding:26px 28px 24px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.face.back{transform:rotateY(180deg);background:color-mix(in srgb,var(--sheet) 92%,var(--violet) 8%)}
+.fc.flipped{transform:rotateY(180deg)}
+.face .ctag{align-self:flex-start;font:700 12px "Hanken Grotesk",sans-serif;color:#fff;background:var(--tape);padding:3px 8px;border-radius:4px}
+.face.back .ctag{background:var(--violet)}
+.face h3{font-size:clamp(32px,8vw,44px);line-height:1.02;margin-top:auto;overflow-wrap:anywhere}
+.face .lit{color:var(--mute);font-size:15px;margin:0}
+.face .hint,.face .hint2{margin-top:auto;font:600 13.5px "Hanken Grotesk",sans-serif;color:var(--violet)}
+.face .mean{font:700 20px/1.25 "Zilla Slab",serif;margin:4px 0 2px}
+.face .lbl{font:700 12.5px "Hanken Grotesk",sans-serif;color:var(--tape);margin:4px 0 -6px}
+.face .ex,.face .src{margin:0;font-size:14.5px;line-height:1.45}
+.face.blank{background:var(--sheet)}
+.face.blank::after{content:"";position:absolute;inset:14px;border:1.5px dashed var(--line);border-radius:10px}
+.fcw .mstamp{position:absolute;left:50%;top:44%;translate:-50% -50%;padding:4px 16px 6px;border:3.5px solid var(--violet);border-radius:8px;color:var(--violet);font:700 30px/1 "Zilla Slab",serif;letter-spacing:.14em;transform:rotate(-10deg) translateZ(2px);opacity:0;pointer-events:none;filter:url(#ink);background:color-mix(in srgb,var(--sheet) 70%,transparent)}
+.fcw .mstamp.rev{color:var(--tape);border-color:var(--tape);font-size:22px;letter-spacing:.08em}
+.fcw.stamped .mstamp{animation:mthump .32s cubic-bezier(.2,.9,.3,1.2) forwards}
+@keyframes mthump{0%{transform:scale(2.2) rotate(-18deg);opacity:0}60%{transform:scale(.94) rotate(-9deg);opacity:1}100%{transform:scale(1) rotate(-10deg);opacity:.9}}
+.fcw.enter{animation:rise .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{transform:translate3d(0,10px,-30px) rotateZ(-1.5deg);opacity:.6}}
+.mxacts{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.mxbtn{display:grid;justify-items:center;gap:1px;min-width:150px;padding:11px 22px;border:0;border-radius:10px;background:var(--paper);color:var(--ink);cursor:pointer;transition:transform .1s}
+.mxbtn b{font:700 18px "Zilla Slab",serif}.mxbtn span{font-size:12.5px;color:var(--mute)}
+.mxbtn.pri{background:var(--violet);color:var(--on-v)}.mxbtn.pri span{color:color-mix(in srgb,var(--on-v) 75%,transparent)}
+.mxbtn:active{transform:scale(.97)}
+.mxbtn[disabled]{opacity:.45;cursor:default}
+.mxfoot{text-align:center;color:var(--mute);min-height:44px;margin:10px 0 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mxdone{text-align:center;max-width:420px}
+.mxdone h3{font-size:28px;margin:0 0 6px}.mxdone p{color:var(--mute);margin:0 0 16px}
+@media(max-width:640px){
+ .mxprog{text-align:left;margin-left:0}
+ .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px 6px;padding:0 18px 4px;scrollbar-width:none}.chips button{flex:none}
+ .tabs{overflow-x:auto;scrollbar-width:none}.tabs button{white-space:nowrap;flex:none}
+ .stage{height:450px}.fcw{height:400px}.face{padding:22px 22px 20px}.mxbtn{min-width:0;flex:1;padding:10px 8px}.mxbtn span{display:none}
+}
 @media(max-width:640px){
  summary{grid-template-columns:minmax(0,1fr);position:relative;padding-right:24px}.code{display:none}
  .meta::after{position:absolute;right:4px;top:26px}
@@ -228,6 +279,7 @@ footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 <div id="board" hidden>
 <nav class="tabs" role="tablist" aria-label="Board sections" id="tabs">
 <button role="tab" id="t-syl" aria-controls="p-syl" aria-selected="true" data-tab="syl">Syllabus</button>
+<button role="tab" id="t-mx" aria-controls="p-mx" aria-selected="false" data-tab="mx" tabindex="-1">Maxims</button>
 <button role="tab" id="t-chat" aria-controls="p-chat" aria-selected="false" data-tab="chat" tabindex="-1">Study room <span class="new" id="newc" hidden></span></button>
 <button role="tab" id="t-lb" aria-controls="p-lb" aria-selected="false" data-tab="lb" tabindex="-1">Merit list</button>
 </nav>
@@ -237,6 +289,20 @@ footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 <p class="tot" id="tot"></p>
 <div class="tools"><input type="search" id="q" placeholder="Find a topic or lecture, e.g. negligence" aria-label="Find a topic or lecture"><label><input type="checkbox" id="hide"> Hide finished topics</label></div>
 <main id="app"></main>
+</div>
+<div role="tabpanel" id="p-mx" aria-labelledby="t-mx" hidden>
+<section class="mx" aria-labelledby="mxh">
+<div class="mxhead"><div><h2 id="mxh">Legal maxims</h2><p>Tap a card to see what it means. Drag it right if you know it, left to see it again.</p></div>
+<div class="mxprog"><p><b id="mxknown">0</b> of <span id="mxtotal">0</span> known</p><div class="mxbar"><i id="mxbar"></i></div></div></div>
+<div class="chips" id="mxchips" role="group" aria-label="Show cards from"></div>
+<div class="stage" id="stage"></div>
+<div class="mxacts" id="mxacts">
+<button class="mxbtn" type="button" id="mxrev"><b>Revise again</b><span>drag left or press 1</span></button>
+<button class="mxbtn" type="button" id="mxflip"><b>Flip</b><span>tap the card or press space</span></button>
+<button class="mxbtn pri" type="button" id="mxknow"><b>Know it</b><span>drag right or press 2</span></button>
+</div>
+<p class="mxfoot"><span id="mxsay" role="status" aria-live="polite"></span><span class="sr" id="mxread" aria-live="polite"></span> <button class="link" type="button" id="mxundo" hidden>Undo</button></p>
+</section>
 </div>
 <div role="tabpanel" id="p-chat" aria-labelledby="t-chat" hidden>
 <section class="room" aria-labelledby="roomh">
