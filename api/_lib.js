@@ -3,6 +3,10 @@ const crypto = require('crypto');
 
 const COOKIE = '__Host-clat_sid';
 const SESSION_TTL = 60 * 60 * 24 * 30; // 30 days
+// Passwords attackers try first; rejected at sign-up.
+const COMMON = new Set(['password', 'password1', 'password123', '12345678', '123456789', '1234567890', 'qwertyuiop',
+  'qwerty123', 'iloveyou', '11111111', '00000000', 'abcd1234', 'abc12345', 'letmein1', 'welcome1', 'sunshine',
+  'princess', 'football', 'baseball', 'superman', 'trustno1', 'passw0rd', 'p@ssw0rd', 'india123', 'clat2027', 'clat2028']);
 const SCRYPT = { N: 16384, r: 8, p: 1, len: 32 };
 
 class HttpError extends Error {
@@ -52,8 +56,8 @@ async function verifyPassword(password, stored) {
 }
 
 // A fixed hash to check against when the username does not exist, so a miss takes as long as a wrong password.
-let dummy;
-const dummyHash = async () => (dummy ||= await hashPassword(crypto.randomBytes(16).toString('hex')));
+const dummy = hashPassword(crypto.randomBytes(16).toString('hex'));
+const dummyHash = () => dummy;
 
 function cleanUsername(u) {
   if (typeof u !== 'string') return null;
@@ -65,6 +69,7 @@ function checkPassword(p, username) {
   if (typeof p !== 'string' || p.length < 8) return 'Use a password of at least 8 characters.';
   if (p.length > 128) return 'Use a password of at most 128 characters.';
   if (username && p.toLowerCase().includes(username)) return 'Your password can’t contain your username.';
+  if (COMMON.has(p.toLowerCase()) || /^(.)\1+$/.test(p)) return 'That password is too easy to guess. Pick another.';
   return null;
 }
 
@@ -104,10 +109,11 @@ function clientIp(req) {
 }
 
 // Fixed-window counter. Returns true once `limit` is passed within `windowSec`.
+// The key is created with its expiry in one command (SET NX EX) and INCR keeps that expiry, so a counter
+// can never be left without one; INCR is atomic, so parallel requests can't slip past the limit.
 async function overLimit(key, limit, windowSec) {
-  const n = await redis('INCR', 'rl:' + key);
-  if (n === 1) await redis('EXPIRE', 'rl:' + key, windowSec);
-  return n > limit;
+  await redis('SET', 'rl:' + key, 0, 'EX', windowSec, 'NX');
+  return (await redis('INCR', 'rl:' + key)) > limit;
 }
 
 // Rejects anything that is not a same-origin JSON request, which blocks cross-site request forgery.
