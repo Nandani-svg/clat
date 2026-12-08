@@ -32,7 +32,7 @@ const out = __dirname + '/../clat-board/';
 const js = fs.readFileSync(__dirname + '/app.template.js', 'utf8');
 if (!js.includes('/*DATA*/')) throw new Error('app.template.js missing /*DATA*/');
 fs.writeFileSync(out + 'app.js', js.replace('/*DATA*/', () => 'const DATA=' + json + ';'));
-fs.copyFileSync(__dirname + '/template.html', out + 'index.html');
+fs.writeFileSync(out + 'index.html', fs.readFileSync(__dirname + '/template.html', 'utf8').replace('/*MXTOTAL*/', MX.cards.length));
 // The server accepts only these ids, so nobody can earn points or merit-list places for made-up topics.
 const ids = { topics: D.TOP.map(t => t.id), videos: [...new Set(D.TOP.flatMap(t => t.v.map(v => v[1])).concat(Object.values(D.SECV).flat().map(v => v[1])))], maxims: MX.cards.map(c => c[0]) };
 fs.writeFileSync(__dirname + '/../api/_ids.json', JSON.stringify(ids) + '\n');

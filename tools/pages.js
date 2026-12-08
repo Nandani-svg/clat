@@ -3,6 +3,8 @@
 const fs = require('fs');
 
 const SITE = 'https://www.clathoga.xyz';
+const CONTACT = { label: 'Instagram', handle: '@divy.kishorr', url: 'https://www.instagram.com/divy.kishorr/' };
+const REPORT = 'https://consortiumofnlus.ac.in/documents/expert_committee_report_2026.pdf';
 const PART = { E: 'Part I', G: 'Part II', L: 'Part III', R: 'Part IV', Q: 'Part V' };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const slug = s => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -29,9 +31,9 @@ function page({ title, desc, path, body, data = [] }) {
 <link rel="stylesheet" href="/site.css">
 ${data.map(jsonld).join('\n')}
 </head><body><div class="page">
-<header class="top"><a class="brand" href="/">CLAT case file</a><nav><a href="/syllabus">Syllabus</a><a href="/maxims">Legal maxims</a><a class="go" href="/">Open the board</a></nav></header>
+<header class="top"><a class="brand" href="/">CLAT case file</a><nav aria-label="Site"><a href="/syllabus">Syllabus</a><a href="/maxims">Legal maxims</a><a href="/about">About</a><a class="go" href="/">Open the board</a></nav></header>
 ${body}
-<footer><p><b>CLAT case file</b> is a free study board for CLAT UG: the whole syllabus with a free lecture for every topic, legal maxims flashcards, a study room and a weekly merit list. <a href="/">Sign in with Google to track your progress.</a></p></footer>
+<footer><p><b>CLAT case file</b> is a free, independent study board for CLAT UG: the whole syllabus with a free YouTube lecture for every topic, legal maxims flashcards, a study room and a weekly merit list. It isn’t affiliated with the Consortium of NLUs or Origin CLAT. <a href="/about">About and contact</a> · <a href="/">Sign in with Google to track your progress</a></p></footer>
 </div></body></html>
 `;
 }
@@ -71,15 +73,15 @@ ${cta('your whole syllabus')}
     const body = `<main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/syllabus">Syllabus</a> <span>›</span> <a href="/syllabus#${t.s}">${esc(D.SEC[t.s][0])}</a></nav>
 <h1>${esc(t.t)} for CLAT</h1>
-<p class="lead">${PART[t.s]} of the CLAT paper: ${esc(D.SEC[t.s][0])} (${esc(D.SEC[t.s][1].replace(/ · /g, ', '))}). Below is what this topic covers and ${t.v.length} free lecture${t.v.length === 1 ? '' : 's'} (${dur(total)} in all) to learn it.</p>
+<p class="lead">${PART[t.s]} of the CLAT paper: ${esc(D.SEC[t.s][0])} (${esc(D.SEC[t.s][1].replace(/ · /g, ', '))}). Below is what this topic covers and ${t.v.length} free YouTube video lecture${t.v.length === 1 ? '' : 's'} (${dur(total)} in all) to learn it.</p>
 <div class="two"><section><h2>What to study</h2><ul class="cov">${t.sub.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>
-<section><h2>Free lectures</h2><ol class="lec">${t.v.map(([n, id, sec, ch]) => `<li><a href="https://www.youtube.com/watch?v=${id}" rel="noopener" target="_blank">${esc(n)}</a><span>${dur(sec)}${ch ? ' · ' + esc(ch) : ''}</span></li>`).join('')}</ol>
+<section><h2>Free video lectures</h2><p class="meta">YouTube videos. The channel is shown next to each one.</p><ol class="lec">${t.v.map(([n, id, sec, ch]) => `<li><a href="https://www.youtube.com/watch?v=${id}" rel="noopener" target="_blank">${esc(n)}</a><span>${dur(sec)} · ${esc(ch || 'Origin CLAT')}</span></li>`).join('')}</ol>
 <p class="more"><a href="https://www.youtube.com/@OriginCLAT/search?query=${encodeURIComponent(t.q.replace(/^CLAT /, ''))}" rel="noopener" target="_blank">More on this topic from Origin CLAT</a></p></section></div>
 ${cta('this topic')}
-<nav class="pn">${prev ? `<a href="/topics/${prev.slug}">← ${esc(prev.t)}</a>` : '<span></span>'}${next ? `<a href="/topics/${next.slug}">${esc(next.t)} →</a>` : ''}</nav>
+<nav class="pn" aria-label="Previous and next topic">${prev ? `<a href="/topics/${prev.slug}">← ${esc(prev.t)}</a>` : '<span></span>'}${next ? `<a href="/topics/${next.slug}">${esc(next.t)} →</a>` : ''}</nav>
 </main>`;
     fs.writeFileSync(out + 'topics/' + t.slug + '.html', page({
-      title: `${t.t} for CLAT 2028: what to study + free lectures | CLAT case file`,
+      title: ((n) => [`${n} for CLAT: what to study and free lectures`, `${n} for CLAT: free lectures`, `${n} for CLAT`].find(x => x.length <= 70) || n)(t.t.replace(/ & /g, ' and ')),
       desc: `${t.t} for CLAT (${D.SEC[t.s][0]}): ${t.sub.slice(0, 4).join(', ')} and more, with ${t.v.length} free lecture${t.v.length === 1 ? '' : 's'}.`.slice(0, 300),
       path: '/topics/' + t.slug, body,
       data: [crumbs([['Syllabus', '/syllabus'], [D.SEC[t.s][0], '/syllabus#' + t.s], [t.t, '/topics/' + t.slug]]),
@@ -95,17 +97,42 @@ ${cta('this topic')}
 <p class="kicker">Legal Reasoning</p>
 <h1>Legal maxims for CLAT: ${MX.cards.length} maxims and terms explained</h1>
 <p class="lead">The Latin maxims and legal terms that come up in CLAT legal reasoning passages, each with its literal meaning, a plain-English explanation, an everyday example and where it appears in Indian law. Practise them as flip cards on the board.</p>
-<nav class="toc">${cats.map(([k, v]) => `<a href="#${k}">${esc(v)}</a>`).join('')}</nav>
+<nav class="toc" aria-label="Maxim categories">${cats.map(([k, v]) => `<a href="#${k}">${esc(v)}</a>`).join('')}</nav>
 ${cats.map(([k, v]) => `<section class="part" id="${k}"><h2>${esc(v)}</h2><dl class="mx">${MX.cards.filter(c => c[1] === k).map(c => `<div id="${c[0]}"><dt>${esc(c[2])} <i>“${esc(c[3])}”</i></dt><dd><p>${esc(c[4])}</p><p class="ex"><b>Example:</b> ${esc(c[5])}</p>${c[6] ? `<p class="src"><b>Where it shows up:</b> ${esc(c[6])}</p>` : ''}</dd></div>`).join('')}</dl></section>`).join('\n')}
 ${cta('the maxims you know with 3D flashcards')}
 </main>`;
   fs.writeFileSync(out + 'maxims.html', page({
-    title: `Legal maxims for CLAT 2028: ${MX.cards.length} maxims with meanings and examples | CLAT case file`,
+    title: `Legal maxims for CLAT: ${MX.cards.length} maxims with meanings and examples`,
     desc: 'Res judicata, audi alteram partem, volenti non fit injuria and more: legal maxims and terms for CLAT with meanings, simple examples and the section or case they come from.',
     path: '/maxims', body: mx,
     data: [crumbs([['Home', '/'], ['Legal maxims', '/maxims']]), { '@context': 'https://schema.org', '@type': 'DefinedTermSet', name: 'Legal maxims for CLAT', url: SITE + '/maxims',
       hasDefinedTerm: MX.cards.map(c => ({ '@type': 'DefinedTerm', name: c[2], description: c[4], url: SITE + '/maxims#' + c[0] })) }],
   }));
+
+  // ---- /about ----
+  const about = `<main>
+<h1>About CLAT case file</h1>
+<p class="lead">A free study board for students preparing for CLAT UG, built by a small team of CLAT aspirants. It puts the whole syllabus, a free lecture for every topic, legal maxims and a study room in one place, and keeps track of your progress.</p>
+<section class="part"><h2>Where the lectures come from</h2>
+<p>Every lecture is a free <b>YouTube video</b>; the board only links to it. Most are by <b>Abhyuday Pandey</b> of <a href="https://www.youtube.com/@OriginCLAT" rel="noopener">Origin CLAT</a>. Where he has no lesson on a topic, the best CLAT lesson we found on another channel is listed, with that channel’s name next to it. We aren’t paid by, or affiliated with, any channel.</p></section>
+<section class="part"><h2>Where the syllabus comes from</h2>
+<p>The five parts and question counts follow the CLAT UG pattern set by the <a href="https://consortiumofnlus.ac.in" rel="noopener">Consortium of National Law Universities</a>, which runs the exam. Past papers are free on its website. The topic breakdown within each part is ours, based on past papers.</p>
+<p><b>Pattern watch:</b> the Consortium published a <a href="${REPORT}" rel="noopener">2026 expert committee report</a> that recommends dropping General Knowledge and merging Legal and Logical Reasoning. When, or whether, this applies isn’t confirmed, so the board still covers all five parts. Always check the Consortium’s official notices.</p></section>
+<section class="part"><h2>Independent and free</h2>
+<p>CLAT case file isn’t affiliated with the Consortium of NLUs, any law university, or Origin CLAT. It’s free, has no ads, and doesn’t sell anything.</p></section>
+<section class="part"><h2>Your data</h2>
+<p>When you sign in with Google, the board keeps your chosen username, a private ID from Google, your progress, and your study room messages, which are deleted after 24 hours. Your Google name and email aren’t stored or shown to anyone. You can delete your account and all its data at any time from the bottom of the board.</p></section>
+<section class="part"><h2>Contact</h2>
+<p>Found a mistake, a broken lecture link or a better lecture for a topic? Message us on ${CONTACT.label}: <a href="${CONTACT.url}" rel="noopener">${CONTACT.handle}</a>.</p></section>
+${cta('your CLAT preparation')}
+</main>`;
+  fs.writeFileSync(out + 'about.html', page({
+    title: 'About CLAT case file: who we are, lecture sources, contact',
+    desc: 'CLAT case file is a free, independent CLAT UG study board. Where its YouTube lectures and syllabus come from, how your data is handled, and how to contact us.',
+    path: '/about', body: about,
+    data: [crumbs([['Home', '/'], ['About', '/about']]), { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About CLAT case file', url: SITE + '/about' }],
+  }));
+  urls.push('/about');
 
   // ---- sitemap and robots ----
   const today = new Date().toISOString().slice(0, 10);

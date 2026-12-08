@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CLAT case file: free CLAT 2028 syllabus tracker with lectures for every topic</title>
+<title>CLAT case file: free CLAT 2028 syllabus and video lectures</title>
 <meta name="description" content="Free CLAT UG study board: the whole CLAT 2028 syllabus with a free lecture for every topic, legal maxims flashcards, a study room and a weekly merit list. Track your progress with Google sign-in.">
 <link rel="canonical" href="https://www.clathoga.xyz/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="CLAT case file">
@@ -219,6 +219,7 @@ footer{padding:8px 0 56px;font-size:14px;color:var(--mute);display:grid;gap:10px
 footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 :focus-visible{outline:2.5px solid var(--violet);outline-offset:2px}
 [hidden]{display:none!important}
+.defs{position:absolute}
 /* maxims: a real 3D deck */
 .mxhead{display:flex;gap:14px 24px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
 .mxhead h2{font-size:30px}.mxhead p{margin:2px 0 0;color:var(--mute)}
@@ -264,7 +265,7 @@ footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mxdone{text-align:center;max-width:420px}
 .mxdone h3{font-size:28px;margin:0 0 6px}.mxdone p{color:var(--mute);margin:0 0 16px}
-.explore{max-width:520px;margin:0 0 12px;font-size:15.5px}.explore a{color:var(--violet);font-weight:600}
+.explore{max-width:640px;margin:4px 0 16px;font-size:15.5px}.explore h2{font-size:24px;margin:0 0 6px}.explore ul{margin:0 0 8px;padding-left:20px}.explore li{margin:6px 0}.explore a{color:var(--violet);font-weight:600}.explore .small2{color:var(--mute);font-size:14.5px;margin:0}
 /* install as an app */
 .inst{display:inline-flex;align-items:center;gap:6px;margin-left:12px;vertical-align:2px;font:600 13px "Hanken Grotesk",sans-serif;color:var(--violet);background:var(--vtint);border:0;border-radius:16px;padding:5px 12px 5px 9px;min-height:32px;cursor:pointer}
 .inst svg{width:15px;height:15px}
@@ -305,7 +306,7 @@ footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.8"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
+<svg class="defs" width="0" height="0" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.8"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
 <div class="page">
 <div class="top"><span class="brand">CLAT case file <button class="inst" id="install" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Install app</button></span><span id="acct" hidden><span class="who" id="who"></span> <button class="link" id="logout" type="button">Log out</button></span></div>
 <header class="case">
@@ -325,21 +326,30 @@ footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 <form id="pick" novalidate hidden>
 <h2>Choose a username</h2>
 <p id="picksub">This is the name other students see in the study room and on the merit list. Your Google name and email stay private.</p>
-<label>Username <input id="un" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32"></label>
+<label>Username <input id="un" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32"></label>
 <p class="err" id="perr" role="alert"></p>
 <button class="btn" id="psub" type="submit">Save and continue</button>
 </form>
 </section>
 <p class="ioshint" id="ioshint" hidden>To install on iPhone: tap <b>Share</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4M7 11H5v10h14V11h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> at the bottom of Safari, then <b>Add to Home Screen</b>. <button class="link" type="button" id="iosclose">Got it</button></p>
-<p class="explore" id="explore">Look around first: <a href="/syllabus">the full CLAT syllabus</a> with a free lecture for every topic, and <a href="/maxims">63 legal maxims explained</a>.</p>
+<section class="explore" id="explore" aria-labelledby="exh">
+<h2 id="exh">What’s on the board</h2>
+<ul>
+<li><b>Free video lectures for all 49 CLAT topics.</b> These are YouTube videos, mostly by Abhyuday Pandey of <a href="https://www.youtube.com/@OriginCLAT" rel="noopener">Origin CLAT</a>. Where he has no lesson on a topic, the best one from another channel is listed with that channel’s name. Example: <a href="/topics/law-of-torts">Law of Torts</a> has 3 lectures, 3h 51m in all.</li>
+<li><b>The full syllabus, topic by topic,</b> with what to study in each. <a href="/syllabus">See the syllabus</a> without signing in.</li>
+<li><b>63 legal maxims</b> with meanings and examples, as flashcards. <a href="/maxims">Read them all</a>.</li>
+<li><b>A study room and a weekly merit list</b> for signed-in students.</li>
+</ul>
+<p class="small2">Free and independent: not affiliated with the Consortium of NLUs or Origin CLAT. <a href="/about">About this site and contact</a>.</p>
+</section>
 <p class="paperfacts" id="facts">The paper: 120 passage-based questions in 2 hours. +1 for a right answer, −0.25 for a wrong one. Every topic comes with a free lecture.</p>
 
 <div id="board" hidden>
 <nav class="tabs" role="tablist" aria-label="Board sections" id="tabs">
-<button role="tab" id="t-syl" aria-controls="p-syl" aria-selected="true" data-tab="syl">Syllabus</button>
-<button role="tab" id="t-mx" aria-controls="p-mx" aria-selected="false" data-tab="mx" tabindex="-1">Maxims</button>
-<button role="tab" id="t-chat" aria-controls="p-chat" aria-selected="false" data-tab="chat" tabindex="-1">Study room <span class="new" id="newc" hidden></span></button>
-<button role="tab" id="t-lb" aria-controls="p-lb" aria-selected="false" data-tab="lb" tabindex="-1">Merit list</button>
+<button type="button" role="tab" id="t-syl" aria-controls="p-syl" aria-selected="true" data-tab="syl">Syllabus</button>
+<button type="button" role="tab" id="t-mx" aria-controls="p-mx" aria-selected="false" data-tab="mx" tabindex="-1">Maxims</button>
+<button type="button" role="tab" id="t-chat" aria-controls="p-chat" aria-selected="false" data-tab="chat" tabindex="-1">Study room <span class="new" id="newc" hidden></span></button>
+<button type="button" role="tab" id="t-lb" aria-controls="p-lb" aria-selected="false" data-tab="lb" tabindex="-1">Merit list</button>
 </nav>
 <div class="sheet">
 <div role="tabpanel" id="p-syl" aria-labelledby="t-syl">
@@ -351,13 +361,13 @@ footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 <div role="tabpanel" id="p-mx" aria-labelledby="t-mx" hidden>
 <section class="mx" aria-labelledby="mxh">
 <div class="mxhead"><div><h2 id="mxh">Legal maxims</h2><p>Tap a card to see what it means. Drag it right if you know it, left to see it again.</p></div>
-<div class="mxprog"><p><b id="mxknown">0</b> of <span id="mxtotal">0</span> known</p><div class="mxbar"><i id="mxbar"></i></div></div></div>
+<div class="mxprog"><p><b id="mxknown">0</b> of <span id="mxtotal">/*MXTOTAL*/</span> known</p><div class="mxbar"><i id="mxbar"></i></div></div></div>
 <div class="chips" id="mxchips" role="group" aria-label="Show cards from"></div>
 <div class="stage" id="stage"></div>
 <div class="mxacts" id="mxacts">
-<button class="mxbtn" type="button" id="mxrev"><b>Revise again</b><span>drag left or press 1</span></button>
-<button class="mxbtn" type="button" id="mxflip"><b>Flip</b><span>tap the card or press space</span></button>
-<button class="mxbtn pri" type="button" id="mxknow"><b>Know it</b><span>drag right or press 2</span></button>
+<button class="mxbtn" type="button" id="mxrev"><b>Revise again</b> <span>drag left or press 1</span></button>
+<button class="mxbtn" type="button" id="mxflip"><b>Flip</b> <span>tap the card or press space</span></button>
+<button class="mxbtn pri" type="button" id="mxknow"><b>Know it</b> <span>drag right or press 2</span></button>
 </div>
 <p class="mxfoot"><span id="mxsay" role="status" aria-live="polite"></span><span class="sr" id="mxread" aria-live="polite"></span> <button class="link" type="button" id="mxundo" hidden>Undo</button></p>
 </section>
@@ -377,7 +387,8 @@ footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 </div>
 </div>
 <footer>
-<p><b>Pattern watch:</b> in July 2026 an expert committee recommended dropping GK and merging Legal and Logical reasoning in future CLATs. Nothing is confirmed for CLAT 2028 yet.</p>
+<p><b>Pattern watch:</b> a <a href="https://consortiumofnlus.ac.in/documents/expert_committee_report_2026.pdf" rel="noopener">2026 expert committee report published by the Consortium of NLUs</a> recommends dropping GK and merging Legal and Logical Reasoning in future CLATs. When this applies isn’t confirmed yet, so keep preparing for all five parts.</p>
+<p><a href="/about">About this site and contact</a> · <a href="/syllabus">Syllabus</a> · <a href="/maxims">Legal maxims</a></p>
 <p id="sync"></p>
 <p class="privacy"><b>Privacy:</b> the board keeps your username, a private ID from Google, your progress, and your study room messages (deleted after 24 hours). Your Google name and email are never stored or shown to anyone. <button class="link" type="button" id="delacct" hidden>Delete my account</button></p>
 </footer>
