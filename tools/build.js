@@ -27,11 +27,16 @@ for (const t of D.TOP) for (const v of t.v) if (!/^[\w-]{11}$/.test(v[1]) || !(v
 const MX = JSON.parse(fs.readFileSync(__dirname + '/maxims.json', 'utf8'));
 const seen = new Set();
 for (const c of MX.cards) if (c.length !== 7 || !MX.cats[c[1]] || seen.has(c[0]) || !/^[a-z0-9-]{1,40}$/.test(c[0]) || seen.add(c[0]) === 0) throw new Error('bad maxim ' + c[0]);
-const json = JSON.stringify({ SEC: D.SEC, TOP: D.TOP, SECV: D.SECV, MX }).replace(/</g, '\\u003c');
+const GAMES = JSON.parse(fs.readFileSync(__dirname + '/games.json', 'utf8'));
+for (const c of GAMES.cases) if (c.length !== 7 || !(c[3][c[4]]) || !(c[6] >= 1 && c[6] <= 3)) throw new Error('bad case ' + c[1]);
+for (const w of GAMES.words) if (w.length !== 6 || !w[1].toLowerCase().includes(w[0])) throw new Error('bad word ' + w[0]);
+delete GAMES.note;
+const ICONS = JSON.parse(fs.readFileSync(__dirname + '/game-icons.json', 'utf8'));
+const json = JSON.stringify({ SEC: D.SEC, TOP: D.TOP, SECV: D.SECV, MX, GAMES, ICONS }).replace(/</g, '\\u003c');
 const out = __dirname + '/../clat-board/';
 const js = fs.readFileSync(__dirname + '/app.template.js', 'utf8');
 if (!js.includes('/*DATA*/')) throw new Error('app.template.js missing /*DATA*/');
-fs.writeFileSync(out + 'app.js', js.replace('/*DATA*/', () => 'const DATA=' + json + ';'));
+fs.writeFileSync(out + 'app.js', js.replace('/*DATA*/', () => 'const DATA=' + json + ';').replace('/*GAMES*/', () => fs.readFileSync(__dirname + '/games.client.js', 'utf8')));
 fs.writeFileSync(out + 'index.html', fs.readFileSync(__dirname + '/template.html', 'utf8').replace('/*MXTOTAL*/', MX.cards.length));
 // The server accepts only these ids, so nobody can earn points or merit-list places for made-up topics.
 const ids = { topics: D.TOP.map(t => t.id), videos: [...new Set(D.TOP.flatMap(t => t.v.map(v => v[1])).concat(Object.values(D.SECV).flat().map(v => v[1])))], maxims: MX.cards.map(c => c[0]) };

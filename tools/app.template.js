@@ -137,7 +137,7 @@ function drawDue(){
 function showBoard(who){
   $('auth').hidden=true;$('board').hidden=false;$('facts').hidden=true;$('explore').hidden=true;document.body.classList.add('in');setCase(who);drawDue();
   $('tabs').hidden=!who;if(!who)showTab('syl');
-  $('acct').hidden=!who;if(who){$('who').textContent='Signed in as ';const b=document.createElement('b');b.textContent=who;$('who').append(b)}
+  $('acct').hidden=!who;if(who){game.me=who;$('who').textContent='Signed in as ';const b=document.createElement('b');b.textContent=who;$('who').append(b)}
   render();
 }
 async function startUser(user){
@@ -224,9 +224,12 @@ function showTab(t){
   if(t==='chat'){$('newc').hidden=true;chat.poll(true)}
   if(t==='lb')loadBoard();
   if(t==='mx')mx.open();
+  if(t==='gm')game.open();else game.leave();
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)showTab(b.dataset.tab)});
 $('tabs').addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;const bs=[...document.querySelectorAll('#tabs [role=tab]')];const i=(bs.findIndex(b=>b.dataset.tab===tab)+k+bs.length)%bs.length;showTab(bs[i].dataset.tab);bs[i].focus()});
+
+/*GAMES*/
 
 // ---- legal maxims: a 3D flashcard deck ----
 const mx={cat:'all',queue:[],review:false,busy:false,last:null,built:false,
