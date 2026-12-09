@@ -29,6 +29,8 @@ function page({ title, desc, path, body, data = [] }) {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
+<!-- Vercel Web Analytics: page views only, loaded from this domain, so the strict script policy still applies. -->
+<script src="/_vercel/insights/script.js" defer></script>
 ${data.map(jsonld).join('\n')}
 </head><body><div class="page">
 <header class="top"><a class="brand" href="/">CLAT case file</a><nav aria-label="Site"><a href="/syllabus">Syllabus</a><a href="/maxims">Legal maxims</a><a href="/about">About</a><a class="go" href="/">Open the board</a></nav></header>
@@ -121,7 +123,7 @@ ${cta('the maxims you know with 3D flashcards')}
 <section class="clause"><h2>Independence</h2><div>
 <p>This site isn’t affiliated with the Consortium of NLUs, any law university or Origin CLAT. It’s free and has no ads.</p></div></section>
 <section class="clause"><h2>Privacy</h2><div>
-<p>The board stores your username, your progress and your study room messages, which are deleted after 24 hours. It doesn’t store your name or email. You can delete your account at any time from the bottom of the board.</p></div></section>
+<p>The board stores your username, your progress and your study room messages, which are deleted after 24 hours. It doesn’t store your name or email. You can delete your account at any time from the bottom of the board. Visits are counted with Vercel Web Analytics, which uses no cookies and doesn’t identify you.</p></div></section>
 <section class="clause"><h2>Contact</h2><div>
 <p>For mistakes, broken links or suggestions, message ${IG} on ${CONTACT.label}.</p></div></section>
 </main>`;
