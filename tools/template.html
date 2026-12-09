@@ -484,7 +484,8 @@ body:not(.in) .hero h1{font-size:clamp(42px,5.2vw,62px);white-space:nowrap}body:
  .ex{font-size:16.5px}
  .ledger li{font-size:14px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Phones with "reduce motion" or "remove animations" on still get feedback, just shorter, with nothing looping. */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.22s!important;animation-iteration-count:1!important;transition-duration:.2s!important;scroll-behavior:auto!important}}
 </style></head><body>
 <svg class="defs" width="0" height="0" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.8"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
 <div class="page">

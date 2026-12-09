@@ -219,7 +219,7 @@ const game={mode:null,timers:[],me:'You',
     this.el().querySelector('.gact').focus();
   },
   count(el,from,to,ms=450){
-    if(calm()||from===to){el.textContent=to;return}
+    if(from===to){el.textContent=to;return}
     const t0=performance.now(),step=now=>{const p=Math.min(1,(now-t0)/ms);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1&&el.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step);
   },
 };
