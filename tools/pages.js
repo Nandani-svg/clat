@@ -112,31 +112,22 @@ ${cta('the maxims you know with 3D flashcards')}
   // ---- /about ----
   const IG = `<a href="${CONTACT.url}" rel="noopener">${CONTACT.handle}</a>`;
   const about = `<main class="about">
-<h1>About CLAT case file</h1>
-<p class="lead">A free study board for CLAT UG, made by a CLAT aspirant. It brings the syllabus, a lecture for every topic, legal maxims and a study room together, and remembers what you have finished.</p>
-<h2 class="ptitle" id="particulars">Particulars</h2>
-<dl class="particulars" aria-labelledby="particulars">
-<div><dt>Made by</dt><dd>A CLAT aspirant, who runs it as ${IG} on ${CONTACT.label}.</dd></div>
-<div><dt>Cost</dt><dd>Free. No ads, and nothing for sale.</dd></div>
-<div><dt>Affiliation</dt><dd>Independent. Not connected to the Consortium of NLUs, any law university or Origin CLAT.</dd></div>
-<div><dt>Lectures</dt><dd>Free YouTube videos, mostly by Abhyuday Pandey of <a href="https://www.youtube.com/@OriginCLAT" rel="noopener">Origin CLAT</a>.</dd></div>
-<div><dt>Syllabus</dt><dd>The CLAT UG pattern published by the <a href="https://consortiumofnlus.ac.in" rel="noopener">Consortium of NLUs</a>.</dd></div>
-<div><dt>Your data</dt><dd>Username, progress and study room messages. Messages are deleted after 24 hours.</dd></div>
-</dl>
+<h1>About</h1>
+<p class="lead">I’m a CLAT aspirant. I made this board for students preparing for CLAT UG: the syllabus, a lecture for every topic and a place to track what you’ve finished.</p>
 <section class="clause"><h2>Lectures</h2><div>
-<p>Every lecture is a free YouTube video; the board only links to it. Most are by Abhyuday Pandey of Origin CLAT. Where he has no lesson on a topic, the best CLAT lesson on another channel is listed with that channel’s name. No channel pays for a place.</p></div></section>
+<p>Each topic links to a free lecture on YouTube, mostly by Abhyuday Pandey of <a href="https://www.youtube.com/@OriginCLAT" rel="noopener">Origin CLAT</a>. Where he hasn’t covered a topic, the board links to a lesson from another channel and names it.</p></div></section>
 <section class="clause"><h2>Syllabus</h2><div>
-<p>The five parts and question counts follow the CLAT UG pattern set by the Consortium of NLUs, which runs the exam. Past papers are free on its website. The topics within each part are our breakdown, based on those papers.</p>
-<p>A <a href="${REPORT}" rel="noopener">2026 expert committee report</a> recommends dropping General Knowledge and merging Legal and Logical Reasoning. Until the Consortium confirms when this applies, the board covers all five parts. Always check its official notices.</p></div></section>
-<section class="clause"><h2>Your data</h2><div>
-<p>Signing in with Google gives the board a private ID. Your Google name and email are never stored or shown to anyone. You can delete your account and everything in it from the bottom of the board.</p></div></section>
-<section class="clause"><h2>Corrections</h2><div>
-<p>Found a mistake, a broken lecture link or a better lecture for a topic? Message ${IG} on ${CONTACT.label}.</p></div></section>
-${cta('your CLAT preparation')}
+<p>The board follows the CLAT UG pattern set by the <a href="https://consortiumofnlus.ac.in" rel="noopener">Consortium of NLUs</a>. Its <a href="${REPORT}" rel="noopener">2026 expert committee report</a> proposes changes to the paper. The board will be updated if they’re confirmed.</p></div></section>
+<section class="clause"><h2>Independence</h2><div>
+<p>This site isn’t affiliated with the Consortium of NLUs, any law university or Origin CLAT. It’s free and has no ads.</p></div></section>
+<section class="clause"><h2>Privacy</h2><div>
+<p>The board stores your username, your progress and your study room messages, which are deleted after 24 hours. It doesn’t store your name or email. You can delete your account at any time from the bottom of the board.</p></div></section>
+<section class="clause"><h2>Contact</h2><div>
+<p>For mistakes, broken links or suggestions, message ${IG} on ${CONTACT.label}.</p></div></section>
 </main>`;
   fs.writeFileSync(out + 'about.html', page({
-    title: 'About CLAT case file: who we are, lecture sources, contact',
-    desc: 'CLAT case file is a free, independent CLAT UG study board. Where its YouTube lectures and syllabus come from, how your data is handled, and how to contact us.',
+    title: 'About CLAT case file: lectures, syllabus, privacy and contact',
+    desc: 'CLAT case file is a free, independent CLAT UG study board made by a CLAT aspirant. Where the lectures and syllabus come from, what data it keeps, and how to get in touch.',
     path: '/about', body: about,
     data: [crumbs([['Home', '/'], ['About', '/about']]), { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About CLAT case file', url: SITE + '/about' }],
   }));
