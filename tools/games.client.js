@@ -64,7 +64,7 @@ const game={mode:null,timers:[],me:'You',
 <p>Ten cases, each with a principle and a set of facts. Rule on each before the clock runs out. Three wrong rulings end the hearing.</p>
 <div class="areas" role="group" aria-label="Choose the cases">${AREAS.map(a=>`<button type="button" data-act="area" data-a="${a}" aria-pressed="${a===oarea()}">${a==='All'?'All areas':a}</button>`).join('')}</div>
 <p class="gcount">${GM.cases.length} cases in the bank</p>
-<div class="gfoot"><span class="grec">${ob?`Best score <b>${ob}</b>`:'Not played yet'}</span><button class="gbtn" type="button" data-act="obj">Begin hearing <span aria-hidden="true">→</span></button></div></article>
+<div class="gfoot"><span class="grec">${ob?`Best score <b>${ob}</b>`:'Not played yet'}</span><button class="gact" type="button" data-act="obj">Begin hearing <span aria-hidden="true">→</span></button></div></article>
 <article class="gentry"><p class="gno">No. 2 <span>Vocabulary</span></p><h3>Vocab Duel</h3>
 <p>Ten words, each in a sentence. Give the meaning before opposing counsel does. A right answer costs them 20 points of standing. A wrong or late one costs you.</p>
 <p class="gcount">${GM.words.length} words in the bank</p>
@@ -91,7 +91,7 @@ const game={mode:null,timers:[],me:'You',
 <p class="ask">How do you rule? <span id="osecs"></span></p>
 <div class="choices" id="overd" role="group" aria-label="Your ruling"></div>
 <div class="note" id="owhy" hidden></div>
-<div class="gnext" id="onext" hidden><button class="gbtn" type="button" data-act="onext"></button></div>`);
+<div class="gnext" id="onext" hidden><button class="gact" type="button" data-act="onext"></button></div>`);
     this.oDraw();
   },
   oDraw(){
@@ -139,10 +139,10 @@ const game={mode:null,timers:[],me:'You',
 <p class="jscore"><b id="jsc">0</b><span>points</span></p>
 <p class="jline">${o.right} of ${o.log.length} rulings correct · best streak ${o.top}${nb?' · <em>new personal best</em>':` · personal best ${rec.get('obj')}`}</p>
 <ol class="ledger">${rows}</ol>
-<div class="jacts"><button class="gbtn" type="button" data-act="obj">Hear ten more <span aria-hidden="true">→</span></button><button class="glink" type="button" data-act="home">Back to games</button></div></div>`);
+<div class="jacts"><button class="gact" type="button" data-act="obj">Hear ten more <span aria-hidden="true">→</span></button><button class="glink" type="button" data-act="home">Back to games</button></div></div>`);
     this.count($('jsc'),0,o.score,800);sfx.play('end');
     this.say(`Judgment. ${o.score} points. ${o.right} of ${o.log.length} rulings correct.${nb?' New personal best.':''}`);
-    this.el().querySelector('.gbtn').focus();
+    this.el().querySelector('.gact').focus();
   },
   // ---------- Vocab Duel ----------
   duel(ri){
@@ -213,10 +213,10 @@ const game={mode:null,timers:[],me:'You',
 <p class="jscore duo"><b>${d.me}</b><span>to</span><b>${d.foe}</b></p>
 <p class="jline">${d.right} of ${d.log.length} words correct · longest run ${d.top} · record ${rec.get('dw')}–${rec.get('dl')}</p>
 <ol class="ledger">${rows}</ol>
-<div class="jacts"><button class="gbtn" type="button" data-act="duel" data-r="${d.ri}">Rematch <span aria-hidden="true">→</span></button><button class="glink" type="button" data-act="home">Back to games</button></div></div>`);
+<div class="jacts"><button class="gact" type="button" data-act="duel" data-r="${d.ri}">Rematch <span aria-hidden="true">→</span></button><button class="glink" type="button" data-act="home">Back to games</button></div></div>`);
     sfx.play('end');
     this.say(`${head}. ${d.me} to ${d.foe}. ${d.right} words correct.`);
-    this.el().querySelector('.gbtn').focus();
+    this.el().querySelector('.gact').focus();
   },
   count(el,from,to,ms=450){
     if(calm()||from===to){el.textContent=to;return}
@@ -242,15 +242,14 @@ document.addEventListener('keydown',e=>{
   const box=game.mode==='obj'&&game.o.open?$('overd'):game.mode==='duel'&&game.d.open?$('dopts'):null;if(!box)return;
   const b=box.querySelectorAll('button')[n];if(b){e.preventDefault();b.click()}
 });
-// ---- signed-out landing: one real case to rule on, one maxim card, one syllabus topic ----
+// ---- signed-out landing: a sample case to rule on, opened from one line under the sign-in box ----
 const demo={last:-1,
-  init(){if(!$('trycase'))return;this.newCase();this.maxim();this.topic()},
   newCase(){
     const pool=GM.cases.filter(c=>c[6]===1);let i;do{i=Math.random()*pool.length|0}while(pool.length>1&&i===this.last);this.last=i;const c=this.c=pool[i];
-    $('trycase').innerHTML=`<article class="docket turn"><div class="dk"><p class="dlab">Principle</p><p class="pr">${esc(c[1])}</p><p class="dlab">Facts</p><p class="fx">${esc(c[2])}</p></div><span class="seal2" id="dmst" aria-hidden="true"></span></article>
+    $('trycase').innerHTML=`<article class="docket"><div class="dk"><p class="dlab">Principle</p><p class="pr">${esc(c[1])}</p><p class="dlab">Facts</p><p class="fx">${esc(c[2])}</p></div><span class="seal2" id="dmst" aria-hidden="true"></span></article>
 <div class="choices" role="group" aria-label="Your ruling">${c[3].map((v,k)=>`<button type="button" class="choice" data-k="${k}"><span class="cl">${LET[k]}</span><span class="ct">${esc(v)}</span><span class="cm" aria-hidden="true"></span></button>`).join('')}</div>
 <div class="note" id="dmnote" hidden></div>
-<div class="tryact" id="dmact" hidden><a class="gbtn" href="/api/google">Sign in to play ten cases</a><button type="button" class="glink" id="dmnext">Try another case</button></div>
+<div class="tryact" id="dmact" hidden><a class="gact" href="/api/google">Sign in to play ten cases</a><button type="button" class="glink" id="dmnext">Try another case</button></div>
 <p class="sr" id="dmsay" aria-live="polite"></p>`;
   },
   rule(k){
@@ -260,19 +259,8 @@ const demo={last:-1,
     $('dmnote').innerHTML=`<p class="dlab">${ok?'Correct':'Incorrect'}</p><p>${esc(c[5])}</p>`;$('dmnote').hidden=false;$('dmact').hidden=false;
     $('dmsay').textContent=(ok?'Sustained. ':'Overruled. ')+c[5];
   },
-  maxim(){this.m=MX.cards[Math.random()*MX.cards.length|0];this.side(false)},
-  side(back){
-    const c=this.m;
-    $('mxdemo').innerHTML=back?`<div class="mside"><p class="mt">${esc(c[2])}</p><p class="mm">${esc(c[4])}</p><p class="me">${esc(c[5])}</p></div><button type="button" data-side="front">Hide the meaning</button>`
-      :`<div class="mside"><p class="mt">${esc(c[2])}</p><p class="ml">Literally, “${esc(c[3])}”</p></div><button type="button" data-side="back">Show the meaning</button>`;
-  },
-  topic(){
-    const t=TOP.find(t=>t.id==='L2')||TOP[0];
-    $('syldemo').innerHTML=`<p class="sp">${PART[t.s]}: ${esc(SEC[t.s][0])}</p><h3>${esc(t.t)}</h3><ul>${t.sub.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a href="/topics/law-of-torts">Watch the lectures</a>`;
-  },
 };
 if($('trycase')){
+  $('tryit').addEventListener('toggle',()=>{if($('tryit').open&&!$('trycase').firstChild)demo.newCase()});
   $('trycase').addEventListener('click',e=>{const b=e.target.closest('.choice');if(b)return demo.rule(+b.dataset.k);if(e.target.closest('#dmnext')){demo.newCase();$('trycase').querySelector('.choice').focus()}});
-  $('mxdemo').addEventListener('click',e=>{const b=e.target.closest('[data-side]');if(!b)return;demo.side(b.dataset.side==='back');$('mxdemo').querySelector('button').focus()});
-  demo.init();
 }
