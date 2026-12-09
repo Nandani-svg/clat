@@ -30,6 +30,10 @@ function page({ title, desc, path, body, data = [] }) {
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
 ${data.map(jsonld).join('\n')}
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head><body><div class="page">
 <header class="top"><a class="brand" href="/">CLAT case file</a><nav aria-label="Site"><a href="/syllabus">Syllabus</a><a href="/maxims">Legal maxims</a><a href="/about">About</a><a class="go" href="/">Open the board</a></nav></header>
 ${body}
