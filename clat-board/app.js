@@ -473,6 +473,40 @@ document.addEventListener('keydown',e=>{
   const box=game.mode==='obj'&&game.o.open?$('overd'):game.mode==='duel'&&game.d.open?$('dopts'):null;if(!box)return;
   const b=box.querySelectorAll('button')[n];if(b){e.preventDefault();b.click()}
 });
+// ---- signed-out landing: one real case to rule on, one maxim card, one syllabus topic ----
+const demo={last:-1,
+  init(){if(!$('trycase'))return;this.newCase();this.maxim();this.topic()},
+  newCase(){
+    const pool=GM.cases.filter(c=>c[6]===1);let i;do{i=Math.random()*pool.length|0}while(pool.length>1&&i===this.last);this.last=i;const c=this.c=pool[i];
+    $('trycase').innerHTML=`<article class="docket turn"><div class="dk"><p class="dlab">Principle</p><p class="pr">${esc(c[1])}</p><p class="dlab">Facts</p><p class="fx">${esc(c[2])}</p></div><span class="seal2" id="dmst" aria-hidden="true"></span></article>
+<div class="choices" role="group" aria-label="Your ruling">${c[3].map((v,k)=>`<button type="button" class="choice" data-k="${k}"><span class="cl">${LET[k]}</span><span class="ct">${esc(v)}</span><span class="cm" aria-hidden="true"></span></button>`).join('')}</div>
+<div class="note" id="dmnote" hidden></div>
+<div class="tryact" id="dmact" hidden><a class="gbtn" href="/api/google">Sign in to play ten cases</a><button type="button" class="glink" id="dmnext">Try another case</button></div>
+<p class="sr" id="dmsay" aria-live="polite"></p>`;
+  },
+  rule(k){
+    const c=this.c,box=$('trycase');if(box.querySelector('.choice:disabled'))return;const ok=k===c[4];
+    for(const b of box.querySelectorAll('.choice')){const kk=+b.dataset.k;b.disabled=true;if(kk===c[4])b.classList.add('ok');else if(kk===k)b.classList.add('no')}
+    const st=$('dmst');st.textContent=ok?'Sustained':'Overruled';st.className='seal2 '+(ok?'win':'lose')+' press';
+    $('dmnote').innerHTML=`<p class="dlab">${ok?'Correct':'Incorrect'}</p><p>${esc(c[5])}</p>`;$('dmnote').hidden=false;$('dmact').hidden=false;
+    $('dmsay').textContent=(ok?'Sustained. ':'Overruled. ')+c[5];
+  },
+  maxim(){this.m=MX.cards[Math.random()*MX.cards.length|0];this.side(false)},
+  side(back){
+    const c=this.m;
+    $('mxdemo').innerHTML=back?`<div class="mside"><p class="mt">${esc(c[2])}</p><p class="mm">${esc(c[4])}</p><p class="me">${esc(c[5])}</p></div><button type="button" data-side="front">Hide the meaning</button>`
+      :`<div class="mside"><p class="mt">${esc(c[2])}</p><p class="ml">Literally, “${esc(c[3])}”</p></div><button type="button" data-side="back">Show the meaning</button>`;
+  },
+  topic(){
+    const t=TOP.find(t=>t.id==='L2')||TOP[0];
+    $('syldemo').innerHTML=`<p class="sp">${PART[t.s]}: ${esc(SEC[t.s][0])}</p><h3>${esc(t.t)}</h3><ul>${t.sub.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a href="/topics/law-of-torts">Watch the lectures</a>`;
+  },
+};
+if($('trycase')){
+  $('trycase').addEventListener('click',e=>{const b=e.target.closest('.choice');if(b)return demo.rule(+b.dataset.k);if(e.target.closest('#dmnext')){demo.newCase();$('trycase').querySelector('.choice').focus()}});
+  $('mxdemo').addEventListener('click',e=>{const b=e.target.closest('[data-side]');if(!b)return;demo.side(b.dataset.side==='back');$('mxdemo').querySelector('button').focus()});
+  demo.init();
+}
 
 
 // ---- legal maxims: a 3D flashcard deck ----
