@@ -242,7 +242,7 @@ document.addEventListener('keydown',e=>{
   const box=game.mode==='obj'&&game.o.open?$('overd'):game.mode==='duel'&&game.d.open?$('dopts'):null;if(!box)return;
   const b=box.querySelectorAll('button')[n];if(b){e.preventDefault();b.click()}
 });
-// ---- signed-out landing: a sample case to rule on, opened from one line under the sign-in box ----
+// ---- signed-out landing: a sample case to rule on, opened from the link under the sign-in button ----
 const demo={last:-1,
   newCase(){
     const pool=GM.cases.filter(c=>c[6]===1);let i;do{i=Math.random()*pool.length|0}while(pool.length>1&&i===this.last);this.last=i;const c=this.c=pool[i];
@@ -261,6 +261,6 @@ const demo={last:-1,
   },
 };
 if($('trycase')){
-  $('tryit').addEventListener('toggle',()=>{if($('tryit').open&&!$('trycase').firstChild)demo.newCase()});
+  $('trybtn').addEventListener('click',()=>{const t=$('trycase');if(t.hidden){t.hidden=false;demo.newCase()}t.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'});t.querySelector('.choice').focus({preventScroll:true})});
   $('trycase').addEventListener('click',e=>{const b=e.target.closest('.choice');if(b)return demo.rule(+b.dataset.k);if(e.target.closest('#dmnext')){demo.newCase();$('trycase').querySelector('.choice').focus()}});
 }

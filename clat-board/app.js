@@ -158,7 +158,7 @@ async function startUser(user){
 const SIGNIN={unavailable:'Google sign-in isn’t set up on this site yet. Try again later.',busy:'Too many sign-in attempts from here. Wait a few minutes and try again.',cancelled:'Google sign-in was cancelled. Try again whenever you’re ready.',expired:'That sign-in took too long. Continue with Google again.',unverified:'That Google account’s email isn’t verified. Verify it with Google, or use a different account.',error:'Google sign-in didn’t work. Try again.'};
 function signedOut(msg){
   remote=null;clearTimeout(tm);dirty=false;saving=false;
-  $('board').hidden=true;$('acct').hidden=true;$('auth').hidden=false;$('facts').hidden=false;$('explore').hidden=false;document.body.classList.remove('in');setCase(null);
+  $('board').hidden=true;$('acct').hidden=true;$('auth').hidden=false;$('facts').hidden=false;$('explore').hidden=false;document.body.classList.remove('in');setCase(null);drawDue();
   $('standing').hidden=true;shownRank=null;topRank=-1;
   showTab('syl');chat.msgs=[];chat.seen=null;chat.drawnMax=0;clearTimeout(chat.timer);$('msgs').textContent='';$('newc').hidden=true;
   $('gstep').hidden=false;$('pick').hidden=true;$('aerr').textContent=msg||'';$('delacct').hidden=true;
@@ -473,7 +473,7 @@ document.addEventListener('keydown',e=>{
   const box=game.mode==='obj'&&game.o.open?$('overd'):game.mode==='duel'&&game.d.open?$('dopts'):null;if(!box)return;
   const b=box.querySelectorAll('button')[n];if(b){e.preventDefault();b.click()}
 });
-// ---- signed-out landing: a sample case to rule on, opened from one line under the sign-in box ----
+// ---- signed-out landing: a sample case to rule on, opened from the link under the sign-in button ----
 const demo={last:-1,
   newCase(){
     const pool=GM.cases.filter(c=>c[6]===1);let i;do{i=Math.random()*pool.length|0}while(pool.length>1&&i===this.last);this.last=i;const c=this.c=pool[i];
@@ -492,7 +492,7 @@ const demo={last:-1,
   },
 };
 if($('trycase')){
-  $('tryit').addEventListener('toggle',()=>{if($('tryit').open&&!$('trycase').firstChild)demo.newCase()});
+  $('trybtn').addEventListener('click',()=>{const t=$('trycase');if(t.hidden){t.hidden=false;demo.newCase()}t.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'});t.querySelector('.choice').focus({preventScroll:true})});
   $('trycase').addEventListener('click',e=>{const b=e.target.closest('.choice');if(b)return demo.rule(+b.dataset.k);if(e.target.closest('#dmnext')){demo.newCase();$('trycase').querySelector('.choice').focus()}});
 }
 

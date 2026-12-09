@@ -264,27 +264,43 @@ footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mxdone{text-align:center;max-width:420px}
 .mxdone h3{font-size:28px;margin:0 0 6px}.mxdone p{color:var(--mute);margin:0 0 16px}
-.gstep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 44px;align-items:start}
-.gmain p:first-of-type{max-width:40ch}.gmain .err:empty{min-height:0}
-.perks{list-style:none;margin:2px 0 0;padding:0 0 0 32px;border-left:1px solid var(--line)}
-.perks li{display:grid;grid-template-columns:22px 1fr;column-gap:12px;padding:8px 0}
-.perks svg{grid-row:1/3;width:22px;height:22px;color:var(--violet);margin-top:1px}
-.perks b{font:700 16.5px/1.3 "Zilla Slab",serif}.perks span{font-size:14.5px;color:var(--mute)}
-#pick{max-width:460px}
-.explore{max-width:none;margin:-8px 0 22px;--ease:cubic-bezier(.2,.7,.2,1);--rule:var(--line)}
-.tryit summary{display:inline-flex;gap:6px;align-items:center;list-style:none;cursor:pointer;color:var(--mute);font-size:15px;padding:8px 0;min-height:44px}
-.tryit summary::-webkit-details-marker{display:none}
-.tryit summary b{color:var(--violet);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.tryit summary::after{content:"";width:7px;height:7px;border:solid var(--violet);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);margin-left:4px;transition:transform .25s}
-.tryit[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
-.trycase{max-width:720px;padding:8px 0 10px}
+body:not(.in) .page{max-width:1080px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:56px;align-items:center;padding-bottom:40px}
+body.in .hero{display:block;padding-bottom:0}body.in .stack{display:none}
+body:not(.in) .hero h1{font-size:clamp(42px,5.2vw,62px);white-space:nowrap}body:not(.in) .case{padding-bottom:0}
+.auth{background:none;padding:0;margin:22px 0 0;max-width:none;overflow:visible}
+.pitch{font-size:19px;line-height:1.5;color:var(--ink)!important;max-width:30em;margin:0 0 20px!important}
+.gstep .err:empty{min-height:0}
+.tryline{margin:14px 0 0!important;font-size:15px}
+.tryline button{background:none;border:0;padding:8px 0;min-height:40px;font:600 15px "Hanken Grotesk",sans-serif;color:var(--violet);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#pick{background:var(--sheet);border-radius:10px;padding:28px clamp(18px,4vw,32px);max-width:480px}
+.stack{position:relative;padding:16px 10px 22px}
+.stack::before,.stack::after{content:"";position:absolute;inset:16px 10px 22px;background:var(--sheet);border:1px solid var(--line);border-radius:10px;opacity:.8}
+.stack::before{transform:translate(12px,12px) rotate(3.2deg)}.stack::after{transform:translate(-6px,8px) rotate(-2.2deg)}
+.pv{position:relative;z-index:1;background:var(--sheet);border-radius:10px;padding:20px 24px 22px;box-shadow:0 18px 36px -12px #16181d33}
+.pvt{display:flex;gap:6px;flex-wrap:wrap}.pvt span{font:700 13px "Zilla Slab",serif;color:var(--violet);background:var(--vtint);border-radius:6px;padding:5px 10px}.pvt .on{background:var(--ink);color:var(--sheet)}
+.pvh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:18px 0 7px}.pvh b{font:700 18px "Zilla Slab",serif}.pvh span{font-size:13px;color:var(--mute)}
+.pvbar{height:4px;background:var(--line);border-radius:2px}.pvbar i{display:block;width:45%;height:100%;background:var(--violet);border-radius:2px}
+.pv ul{list-style:none;margin:12px 0 0;padding:0}
+.pv li{position:relative;display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.pv li>i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none}.pv li.done>i{background:var(--violet);border-color:var(--violet)}
+.pv li b{display:block;font:600 15px/1.3 "Hanken Grotesk",sans-serif}.pv li span{font-size:13px;color:var(--mute)}
+.pv em{position:absolute;right:6px;top:14px;font:700 13px "Zilla Slab",serif;letter-spacing:.06em;text-transform:uppercase;color:var(--violet);border:2.5px solid currentColor;border-radius:5px;padding:1px 8px;transform:rotate(-8deg);opacity:.9;filter:url(#ink);animation:thump .5s .8s cubic-bezier(.3,1.5,.6,1) both}
+.pvm{margin-top:14px;background:var(--paper);border-radius:8px;padding:12px 14px}.pvm b{display:block;font:italic 700 17px "Zilla Slab",serif}.pvm span{font-size:13.5px;color:var(--mute)}
+.explore{max-width:none;margin:0 0 22px;--ease:cubic-bezier(.2,.7,.2,1);--rule:var(--line)}
+.trycase{max-width:720px;padding:28px 0 6px;scroll-margin-top:16px}
 .trycase .dlab{text-transform:none;letter-spacing:0;font:700 14px "Zilla Slab",serif;color:var(--tape);margin-bottom:2px}
 .trycase .docket{animation:turn .38s var(--ease)}
 .trycase .dk{padding-bottom:64px}.trycase .seal2{bottom:16px;top:auto}
 .tryact{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:18px}
 .tryact .gact{text-decoration:none}
-.explore .small2{color:var(--mute);font-size:14px;margin:6px 0 0}.explore .small2 a{color:var(--violet);font-weight:600}
-@media(max-width:720px){.gstep{grid-template-columns:minmax(0,1fr)}.perks{padding:14px 0 0;border-left:0;border-top:1px solid var(--line)}}
+.explore .small2{color:var(--mute);font-size:14px;margin:22px 0 0}.explore .small2 a{color:var(--violet);font-weight:600}
+.strip{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;margin:0;padding:24px 0 0;border-top:1px solid var(--line)}
+.strip li{display:grid;grid-template-columns:20px 1fr;column-gap:10px;align-content:start}
+.strip svg{grid-row:1/3;width:20px;height:20px;color:var(--violet);margin-top:1px}
+.strip b{font:700 15.5px/1.3 "Zilla Slab",serif}.strip span{font-size:13.5px;line-height:1.45;color:var(--mute)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:34px}.stack{max-width:440px}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.strip{grid-template-columns:minmax(0,1fr);gap:14px}.stack{padding:0}.stack::before,.stack::after{display:none}.pv{padding:16px 18px 6px}.pvm,.pv li:nth-child(3){display:none}.pvt{flex-wrap:nowrap;overflow:hidden}.pvt span{font-size:12px;padding:4px 8px;white-space:nowrap}}
 /* install as an app */
 .inst{display:inline-flex;align-items:center;gap:6px;margin-left:12px;vertical-align:2px;font:600 13px "Hanken Grotesk",sans-serif;color:var(--violet);background:var(--vtint);border:0;border-radius:16px;padding:5px 12px 5px 9px;min-height:32px;cursor:pointer}
 .inst svg{width:15px;height:15px}
@@ -473,6 +489,7 @@ footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 <svg class="defs" width="0" height="0" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.8"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
 <div class="page">
 <div class="top"><span class="brand">CLAT case file <button class="inst" id="install" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Install app</button></span><span id="acct" hidden><span class="who" id="who"></span> <button class="link" id="logout" type="button">Log out</button></span></div>
+<div class="hero" id="hero"><div class="hero-l">
 <header class="case">
 <p class="im">In the matter of</p>
 <h1 id="case">You <span class="v">v.</span> CLAT 2028</h1>
@@ -482,19 +499,11 @@ footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 
 <section class="auth" id="auth" hidden aria-labelledby="authh">
 <div id="gstep" class="gstep">
-<div class="gmain">
-<h2 id="authh">Open your case file</h2>
-<p>Everything you need for CLAT 2028 in one place, free. Sign in with Google and choose a username. Other students only ever see your username.</p>
+<h2 id="authh" class="sr">Sign in</h2>
+<p class="pitch">A free study board for CLAT 2028. Sign in with Google to save your progress and join the study room.</p>
 <a class="gbtn" id="gbtn" href="/api/google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.430 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.150 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google</a>
 <p class="err" id="aerr" role="alert"></p>
-</div>
-<ul class="perks" aria-label="What you get">
-<li><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m48.24-94.780l-64-40A8 8 0 0 0 100 88v80a8 8 0 0 0 12.24 6.78l64-40a8 8 0 0 0 0-13.56M116 153.57v-51.14L156.91 128Z"/></svg><b>Lectures for every topic</b><span>From Origin CLAT, in syllabus order</span></li>
-<li><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M224 128a8 8 0 0 1-8 8h-88a8 8 0 0 1 0-16h88a8 8 0 0 1 8 8m-96-56h88a8 8 0 0 0 0-16h-88a8 8 0 0 0 0 16m88 112h-88a8 8 0 0 0 0 16h88a8 8 0 0 0 0-16M82.34 42.34L56 68.690L45.66 58.340a8 8 0 0 0-11.320 11.320l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32m0 64L56 132.69l-10.34-10.35a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32m0 64L56 196.69l-10.34-10.35a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32"/></svg><b>Syllabus tracker</b><span>Tick off topics and watch your progress</span></li>
-<li><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M184 72H40a16 16 0 0 0-16 16v112a16 16 0 0 0 16 16h144a16 16 0 0 0 16-16V88a16 16 0 0 0-16-16m0 128H40V88h144zm48-144v120a8 8 0 0 1-16 0V56H64a8 8 0 0 1 0-16h152a16 16 0 0 1 16 16"/></svg><b>Legal maxims</b><span>Flashcards with meanings and examples</span></li>
-<li><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m243.32 116.69l-16-16a16 16 0 0 0-20.84-1.53l-49.64-49.64a16 16 0 0 0-1.52-20.84l-16-16a16 16 0 0 0-22.63 0l-64 64a16 16 0 0 0 0 22.63l16 16a16 16 0 0 0 20.83 1.52l7.17 7.17l-65.38 65.38a25 25 0 0 0 35.32 35.32L132 159.32l7.17 7.16a16 16 0 0 0 1.52 20.84l16 16a16 16 0 0 0 22.630 0l64-64a16 16 0 0 0 0-22.63M80 104L64 88l64-64l16 16ZM55.32 213.38a9 9 0 0 1-12.69 0a9 9 0 0 1 0-12.68L108 135.32L120.69 148ZM101 105.66L145.66 61L195 110.34L150.35 155ZM168 192l-16-16l4-4l56-56l4-4l16 16Z"/></svg><b>Practice games</b><span>Legal reasoning and vocabulary</span></li>
-<li><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M232.07 186.76a80 80 0 0 0-62.5-114.17a80 80 0 1 0-145.64 66.17l-7.27 24.71a16 16 0 0 0 19.87 19.87l24.71-7.27a80.4 80.4 0 0 0 25.18 7.35a80 80 0 0 0 108.34 40.65l24.71 7.27a16 16 0 0 0 19.87-19.86ZM62 159.5a8.3 8.3 0 0 0-2.26.32L32 168l8.17-27.76a8 8 0 0 0-.63-6A64 64 0 1 1 65.8 160.5a8 8 0 0 0-3.8-1m153.79 28.73L224 216l-27.76-8.17a8 8 0 0 0-6 .63a64.05 64.05 0 0 1-85.87-24.88a79.930 79.930 0 0 0 70.33-93.87a64 64 0 0 1 41.75 92.48a8 8 0 0 0-.63 6.04Z"/></svg><b>Study room</b><span>Ask doubts, and climb the weekly merit list</span></li>
-</ul>
+<p class="tryline">Not ready to sign in? <button type="button" id="trybtn">Try a sample case</button></p>
 </div>
 <form id="pick" novalidate hidden>
 <h2>Choose a username</h2>
@@ -504,9 +513,24 @@ footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 <button class="btn" id="psub" type="submit">Save and continue</button>
 </form>
 </section>
+</div>
+<div class="stack" aria-hidden="true"><div class="pv">
+<div class="pvt"><span class="on">Syllabus</span><span>Maxims</span><span>Study room</span><span>Games</span></div>
+<div class="pvh"><b>Legal Reasoning</b><span>5 of 11 topics done</span></div><div class="pvbar"><i></i></div>
+<ul><li class="done"><i></i><div><b>Law of Torts</b><span>Lectures by Origin CLAT</span></div><em>Done</em></li><li><i></i><div><b>Law of Contracts</b><span>Lectures by Origin CLAT</span></div></li><li><i></i><div><b>Criminal Law</b><span>Lectures by Origin CLAT</span></div></li></ul>
+<div class="pvm"><b>Res judicata</b><span>A matter already decided by a court can’t be fought again.</span></div>
+</div></div>
+</div>
 <p class="ioshint" id="ioshint" hidden>To install on iPhone: tap <b>Share</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4M7 11H5v10h14V11h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> at the bottom of Safari, then <b>Add to Home Screen</b>. <button class="link" type="button" id="iosclose">Got it</button></p>
-<section class="explore" id="explore" aria-label="Sample case">
-<details class="tryit" id="tryit"><summary>Not ready to sign in? <b>Try a sample case</b></summary><div class="trycase" id="trycase"></div></details>
+<section class="explore" id="explore" aria-label="What you get">
+<ul class="strip">
+<li><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m48.24-94.780l-64-40A8 8 0 0 0 100 88v80a8 8 0 0 0 12.24 6.78l64-40a8 8 0 0 0 0-13.56M116 153.57v-51.14L156.91 128Z"/></svg><b>Lectures for every topic</b><span>From Origin CLAT, in syllabus order</span></li>
+<li><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M224 128a8 8 0 0 1-8 8h-88a8 8 0 0 1 0-16h88a8 8 0 0 1 8 8m-96-56h88a8 8 0 0 0 0-16h-88a8 8 0 0 0 0 16m88 112h-88a8 8 0 0 0 0 16h88a8 8 0 0 0 0-16M82.34 42.34L56 68.690L45.66 58.340a8 8 0 0 0-11.320 11.320l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32m0 64L56 132.69l-10.34-10.35a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32m0 64L56 196.69l-10.34-10.35a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0-11.32-11.32"/></svg><b>Syllabus tracker</b><span>Tick off topics and watch your progress</span></li>
+<li><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M184 72H40a16 16 0 0 0-16 16v112a16 16 0 0 0 16 16h144a16 16 0 0 0 16-16V88a16 16 0 0 0-16-16m0 128H40V88h144zm48-144v120a8 8 0 0 1-16 0V56H64a8 8 0 0 1 0-16h152a16 16 0 0 1 16 16"/></svg><b>Legal maxims</b><span>Flashcards with meanings and examples</span></li>
+<li><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m243.32 116.69l-16-16a16 16 0 0 0-20.84-1.53l-49.64-49.64a16 16 0 0 0-1.52-20.84l-16-16a16 16 0 0 0-22.63 0l-64 64a16 16 0 0 0 0 22.63l16 16a16 16 0 0 0 20.83 1.52l7.17 7.17l-65.38 65.38a25 25 0 0 0 35.32 35.32L132 159.32l7.17 7.16a16 16 0 0 0 1.52 20.84l16 16a16 16 0 0 0 22.630 0l64-64a16 16 0 0 0 0-22.63M80 104L64 88l64-64l16 16ZM55.32 213.38a9 9 0 0 1-12.69 0a9 9 0 0 1 0-12.68L108 135.32L120.69 148ZM101 105.66L145.66 61L195 110.34L150.35 155ZM168 192l-16-16l4-4l56-56l4-4l16 16Z"/></svg><b>Practice games</b><span>Legal reasoning and vocabulary</span></li>
+<li><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M232.07 186.76a80 80 0 0 0-62.5-114.17a80 80 0 1 0-145.64 66.17l-7.27 24.71a16 16 0 0 0 19.87 19.87l24.71-7.27a80.4 80.4 0 0 0 25.18 7.35a80 80 0 0 0 108.34 40.65l24.71 7.27a16 16 0 0 0 19.87-19.86ZM62 159.5a8.3 8.3 0 0 0-2.26.32L32 168l8.17-27.76a8 8 0 0 0-.63-6A64 64 0 1 1 65.8 160.5a8 8 0 0 0-3.8-1m153.79 28.73L224 216l-27.76-8.17a8 8 0 0 0-6 .63a64.05 64.05 0 0 1-85.87-24.88a79.930 79.930 0 0 0 70.33-93.87a64 64 0 0 1 41.75 92.48a8 8 0 0 0-.63 6.04Z"/></svg><b>Study room</b><span>Ask doubts, and climb the weekly merit list</span></li>
+</ul>
+<div class="trycase" id="trycase" hidden></div>
 <p class="small2">Free and independent. Not affiliated with the Consortium of NLUs or Origin CLAT. <a href="/about">About this site</a></p>
 </section>
 <p class="paperfacts" id="facts">CLAT UG: 120 questions in 2 hours. +1 for a right answer, −0.25 for a wrong one.</p>
