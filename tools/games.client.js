@@ -242,25 +242,61 @@ document.addEventListener('keydown',e=>{
   const box=game.mode==='obj'&&game.o.open?$('overd'):game.mode==='duel'&&game.d.open?$('dopts'):null;if(!box)return;
   const b=box.querySelectorAll('button')[n];if(b){e.preventDefault();b.click()}
 });
-// ---- signed-out landing: a sample case to rule on, opened from the link under the sign-in button ----
-const demo={last:-1,
-  newCase(){
-    const pool=GM.cases.filter(c=>c[6]===1);let i;do{i=Math.random()*pool.length|0}while(pool.length>1&&i===this.last);this.last=i;const c=this.c=pool[i];
+// ---- signed-out landing: today's case, live numbers and a study plan line ----
+const istDay=()=>new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10);
+const dayPool=GM.cases.filter(c=>c[6]<=2);
+const dayCase=day=>{let h=0;for(const ch of day)h=(h*31+ch.charCodeAt(0))>>>0;return dayPool[h%dayPool.length]};
+const demo={extra:false,last:null,
+  saved(){try{const o=JSON.parse(localStorage.getItem('clat-daily'));return o&&o.day===istDay()&&Number.isInteger(o.k)?o:null}catch(e){return null}},
+  show(c,extra){
+    this.c=c;this.extra=extra;
+    $('todayh').textContent=extra?'Practice case':'Today’s case';
+    $('todaydate').textContent=extra?'':new Date(Date.now()+5.5*3600e3).toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'});
     $('trycase').innerHTML=`<article class="docket"><div class="dk"><p class="dlab">Principle</p><p class="pr">${esc(c[1])}</p><p class="dlab">Facts</p><p class="fx">${esc(c[2])}</p></div><span class="seal2" id="dmst" aria-hidden="true"></span></article>
 <div class="choices" role="group" aria-label="Your ruling">${c[3].map((v,k)=>`<button type="button" class="choice" data-k="${k}"><span class="cl">${LET[k]}</span><span class="ct">${esc(v)}</span><span class="cm" aria-hidden="true"></span></button>`).join('')}</div>
 <div class="note" id="dmnote" hidden></div>
-<div class="tryact" id="dmact" hidden><a class="gact" href="/api/google">Sign in to play ten cases</a><button type="button" class="glink" id="dmnext">Try another case</button></div>
+<div class="verdict-stat" id="dmstat" hidden></div>
+<div class="tryact" id="dmact" hidden><a class="gact" href="/api/google">Sign in to play ten more cases</a><button type="button" class="glink" id="dmnext">Try a practice case</button></div>
 <p class="sr" id="dmsay" aria-live="polite"></p>`;
   },
-  rule(k){
+  rule(k,fromSave){
     const c=this.c,box=$('trycase');if(box.querySelector('.choice:disabled'))return;const ok=k===c[4];
     for(const b of box.querySelectorAll('.choice')){const kk=+b.dataset.k;b.disabled=true;if(kk===c[4])b.classList.add('ok');else if(kk===k)b.classList.add('no')}
-    const st=$('dmst');st.textContent=ok?'Sustained':'Overruled';st.className='seal2 '+(ok?'win':'lose')+' press';
+    const st=$('dmst');st.textContent=ok?'Sustained':'Overruled';st.className='seal2 '+(ok?'win':'lose')+(fromSave?' shown':' press');if(fromSave)st.style.opacity='.92';
     $('dmnote').innerHTML=`<p class="dlab">${ok?'Correct':'Incorrect'}</p><p>${esc(c[5])}</p>`;$('dmnote').hidden=false;$('dmact').hidden=false;
     $('dmsay').textContent=(ok?'Sustained. ':'Overruled. ')+c[5];
+    if(this.extra)return;
+    if(!fromSave){try{localStorage.setItem('clat-daily',JSON.stringify({day:istDay(),k}))}catch(e){}}
+    api('daily',fromSave?'GET':'POST',fromSave?undefined:{correct:ok}).then(r=>this.stat(r,ok)).catch(()=>{});
+  },
+  stat(r,ok){
+    const box=$('dmstat');if(!box)return;
+    const pct=r.total?Math.round(100*r.right/r.total):0;
+    box.innerHTML=r.total>=5
+      ?`<p><b>${pct}%</b> of ${r.total} students got today’s case right${ok?', and so did you.':'. You’ll get the next one.'} A new case comes up tomorrow.</p><div class="vbar" aria-hidden="true"><i></i></div>`
+      :`<p>${ok?'Right, and':'Not this time, but'} you’re one of the first to rule on today’s case. Come back tomorrow for a new one.</p>`;
+    box.hidden=false;const i=box.querySelector('.vbar i');if(i)requestAnimationFrame(()=>requestAnimationFrame(()=>{i.style.width=pct+'%'}));
   },
 };
 if($('trycase')){
-  $('trybtn').addEventListener('click',()=>{const t=$('trycase');if(t.hidden){t.hidden=false;demo.newCase()}t.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'});t.querySelector('.choice').focus({preventScroll:true})});
-  $('trycase').addEventListener('click',e=>{const b=e.target.closest('.choice');if(b)return demo.rule(+b.dataset.k);if(e.target.closest('#dmnext')){demo.newCase();$('trycase').querySelector('.choice').focus()}});
+  demo.show(dayCase(istDay()),false);
+  const sv=demo.saved();if(sv&&sv.k<demo.c[3].length)demo.rule(sv.k,true);
+  $('trybtn').addEventListener('click',()=>{$('today').scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'});const b=$('trycase').querySelector('.choice:not(:disabled)')||$('trycase').querySelector('button,a');if(b)b.focus({preventScroll:true})});
+  $('trycase').addEventListener('click',e=>{const b=e.target.closest('.choice');if(b)return demo.rule(+b.dataset.k,false);
+    if(e.target.closest('#dmnext')){let c;do{c=GM.cases[Math.random()*GM.cases.length|0]}while(GM.cases.length>2&&(c===demo.c||c===dayCase(istDay())));demo.show(c,true);$('trycase').querySelector('.choice').focus()}});
 }
+// Signed-out extras: a plan line under the countdown and live numbers next to the button.
+const landing={
+  run(){
+    if(document.body.classList.contains('in'))return;
+    const d=Math.ceil((EXAM-Date.now())/864e5),study=d-60;
+    if(study>TOP.length){const per=Math.max(1,Math.floor(study/TOP.length));$('plan').textContent=`Start today and one topic every ${per} days covers the whole syllabus, with two months left to revise.`;$('plan').hidden=false}
+    api('stats').then(r=>{
+      const parts=[];
+      if(r.students>=25)parts.push(`<b>${r.students.toLocaleString('en-IN')}</b> students on the board`);
+      if(r.msgs>=10)parts.push(`<b>${r.msgs.toLocaleString('en-IN')}</b> messages in the study room today`);
+      if(r.topics>=20)parts.push(`<b>${r.topics.toLocaleString('en-IN')}</b> topics finished this week`);
+      if(parts.length){$('live').innerHTML=parts.map(p=>`<span>${p}</span>`).join('');$('live').hidden=false}
+    }).catch(()=>{});
+  },
+};

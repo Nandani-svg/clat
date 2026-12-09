@@ -294,6 +294,18 @@ body:not(.in) .hero h1{font-size:clamp(42px,5.2vw,62px);white-space:nowrap}body:
 .trycase .dk{padding-bottom:64px}.trycase .seal2{bottom:16px;top:auto}
 .tryact{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:18px}
 .tryact .gact{text-decoration:none}
+.plan{margin:8px 0 0;font-size:15px;color:var(--ink)}body.in .plan{display:none}
+.live{display:flex;flex-wrap:wrap;gap:4px 18px;margin:16px 0 0!important;font-size:14.5px;color:var(--mute)!important}
+.live span{display:inline-flex;align-items:center;gap:7px}.live span:first-child::before{content:"";width:8px;height:8px;border-radius:50%;background:#2f9e5b;box-shadow:0 0 0 0 #2f9e5b80;animation:pulse 2s infinite}
+.live b{color:var(--ink);font-weight:700}
+@keyframes pulse{70%{box-shadow:0 0 0 7px #2f9e5b00}100%{box-shadow:0 0 0 0 #2f9e5b00}}
+.today{margin-top:40px;scroll-margin-top:16px}
+.todayhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.todayhead h2{font-size:28px}.todayhead span{font:700 14px "Zilla Slab",serif;color:var(--tape)}
+.todaysub{margin:4px 0 0;color:var(--mute);font-size:15px}
+.today .trycase{padding-top:18px}
+.verdict-stat{margin:16px 0 0;display:grid;gap:8px;max-width:720px}
+.verdict-stat p{margin:0;font-size:15.5px}.verdict-stat b{font-family:"Zilla Slab",serif;font-size:19px}
+.vbar{height:8px;border-radius:4px;background:color-mix(in srgb,var(--tape) 22%,var(--line));overflow:hidden}.vbar i{display:block;height:100%;width:0;background:var(--violet);border-radius:4px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
 .explore .small2{color:var(--mute);font-size:14px;margin:22px 0 0}.explore .small2 a{color:var(--violet);font-weight:600}
 .strip{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;margin:0;padding:24px 0 0;border-top:1px solid var(--line)}
 .strip li{display:grid;grid-template-columns:20px 1fr;column-gap:10px;align-content:start}
@@ -495,6 +507,7 @@ body:not(.in) .hero h1{font-size:clamp(42px,5.2vw,62px);white-space:nowrap}body:
 <p class="im">In the matter of</p>
 <h1 id="case">You <span class="v">v.</span> CLAT 2028</h1>
 <p class="due" id="due" hidden><b id="days"></b><span id="duetxt"></span></p>
+<p class="plan" id="plan" hidden></p>
 <div class="standing" id="standing" hidden><span class="sseal" id="sseal"></span><div class="stext"><p class="sname" id="sname"></p><p class="spts" id="spts"></p><div class="sline"><i id="sbar"></i></div><p class="snext" id="snext" aria-live="polite"></p></div></div>
 </header>
 
@@ -504,7 +517,8 @@ body:not(.in) .hero h1{font-size:clamp(42px,5.2vw,62px);white-space:nowrap}body:
 <p class="pitch">A free study board for CLAT 2028. Sign in with Google to save your progress and join the study room.</p>
 <a class="gbtn" id="gbtn" href="/api/google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.430 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.150 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google</a>
 <p class="err" id="aerr" role="alert"></p>
-<p class="tryline">Not ready to sign in? <button type="button" id="trybtn">Try a sample case</button></p>
+<p class="live" id="live" hidden></p>
+<p class="tryline">Not ready to sign in? <button type="button" id="trybtn">Try today’s case</button></p>
 </div>
 <form id="pick" novalidate hidden>
 <h2>Choose a username</h2>
@@ -531,7 +545,7 @@ body:not(.in) .hero h1{font-size:clamp(42px,5.2vw,62px);white-space:nowrap}body:
 <li><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m243.32 116.69l-16-16a16 16 0 0 0-20.84-1.53l-49.64-49.64a16 16 0 0 0-1.52-20.84l-16-16a16 16 0 0 0-22.63 0l-64 64a16 16 0 0 0 0 22.63l16 16a16 16 0 0 0 20.83 1.52l7.17 7.17l-65.38 65.38a25 25 0 0 0 35.32 35.32L132 159.32l7.17 7.16a16 16 0 0 0 1.52 20.84l16 16a16 16 0 0 0 22.630 0l64-64a16 16 0 0 0 0-22.63M80 104L64 88l64-64l16 16ZM55.32 213.38a9 9 0 0 1-12.69 0a9 9 0 0 1 0-12.68L108 135.32L120.69 148ZM101 105.66L145.66 61L195 110.34L150.35 155ZM168 192l-16-16l4-4l56-56l4-4l16 16Z"/></svg><b>Practice games</b><span>Legal reasoning and vocabulary</span></li>
 <li><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M232.07 186.76a80 80 0 0 0-62.5-114.17a80 80 0 1 0-145.64 66.17l-7.27 24.71a16 16 0 0 0 19.87 19.87l24.71-7.27a80.4 80.4 0 0 0 25.18 7.35a80 80 0 0 0 108.34 40.65l24.71 7.27a16 16 0 0 0 19.87-19.86ZM62 159.5a8.3 8.3 0 0 0-2.26.32L32 168l8.17-27.76a8 8 0 0 0-.63-6A64 64 0 1 1 65.8 160.5a8 8 0 0 0-3.8-1m153.79 28.73L224 216l-27.76-8.17a8 8 0 0 0-6 .63a64.05 64.05 0 0 1-85.87-24.88a79.930 79.930 0 0 0 70.33-93.87a64 64 0 0 1 41.75 92.48a8 8 0 0 0-.63 6.04Z"/></svg><b>Study room</b><span>Ask doubts, and climb the weekly merit list</span></li>
 </ul>
-<div class="trycase" id="trycase" hidden></div>
+<section class="today" id="today" aria-labelledby="todayh"><div class="todayhead"><h2 id="todayh">Today’s case</h2><span id="todaydate"></span></div><p class="todaysub">A new case every day, the same for everyone. Rule on it and see how other students did.</p><div class="trycase" id="trycase"></div></section>
 <p class="small2">Free and independent. Not affiliated with the Consortium of NLUs or Origin CLAT. <a href="/about">About this site</a></p>
 </section>
 <p class="paperfacts" id="facts">CLAT UG: 120 questions in 2 hours. +1 for a right answer, −0.25 for a wrong one.</p>
