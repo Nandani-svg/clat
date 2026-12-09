@@ -113,10 +113,10 @@ ${cta('the maxims you know with 3D flashcards')}
   const IG = `<a href="${CONTACT.url}" rel="noopener">${CONTACT.handle}</a>`;
   const about = `<main class="about">
 <h1>About CLAT case file</h1>
-<p class="lead">A free study board for CLAT UG. It brings the syllabus, a lecture for every topic, legal maxims and a study room together, and remembers what you have finished.</p>
+<p class="lead">A free study board for CLAT UG, made by a CLAT aspirant. It brings the syllabus, a lecture for every topic, legal maxims and a study room together, and remembers what you have finished.</p>
 <h2 class="ptitle" id="particulars">Particulars</h2>
 <dl class="particulars" aria-labelledby="particulars">
-<div><dt>Run by</dt><dd>${IG} on ${CONTACT.label}</dd></div>
+<div><dt>Made by</dt><dd>A CLAT aspirant, who runs it as ${IG} on ${CONTACT.label}.</dd></div>
 <div><dt>Cost</dt><dd>Free. No ads, and nothing for sale.</dd></div>
 <div><dt>Affiliation</dt><dd>Independent. Not connected to the Consortium of NLUs, any law university or Origin CLAT.</dd></div>
 <div><dt>Lectures</dt><dd>Free YouTube videos, mostly by Abhyuday Pandey of <a href="https://www.youtube.com/@OriginCLAT" rel="noopener">Origin CLAT</a>.</dd></div>
