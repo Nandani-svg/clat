@@ -1,6 +1,6 @@
 // Keeps the board's own files on the device so it opens without a connection.
 // Account data (/api) is never cached; other sites (fonts) are left to the browser.
-const CACHE = 'clat-ead87bb923be';
+const CACHE = 'clat-3e58b12b6613';
 const CORE = ['/', '/app.js', '/manifest.webmanifest', '/icons/favicon.svg', '/icons/icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
