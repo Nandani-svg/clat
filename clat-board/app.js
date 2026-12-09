@@ -243,23 +243,23 @@ const rec={
   put(k,v){const o=this.all();o[k]=v;try{localStorage.setItem('clat-games',JSON.stringify(o))}catch(e){}},
   best(k,v){if(v<=this.get(k))return false;this.put(k,v);return true},
 };
-// Quiet, short sounds made in the browser. Off until the student turns them on.
-const sfx={on:rec.all().sound===1,ctx:null,
-  play(kind){
-    if(!this.on)return;
-    try{
-      const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-      this.ctx=this.ctx||new AC();const c=this.ctx,t=c.currentTime+.01;
-      const N={good:[[660,0],[990,.07]],bad:[[196,0]],press:[[140,0]],end:[[523,0],[784,.12]]}[kind];
-      for(const[f,d]of N){
-        const o=c.createOscillator(),g=c.createGain(),len=kind==='press'?.09:.28;o.type='sine';o.frequency.setValueAtTime(f,t+d);
-        if(kind==='press')o.frequency.exponentialRampToValueAtTime(60,t+d+len);
-        g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(kind==='press'?.12:.06,t+d+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d+len);
-        o.connect(g).connect(c.destination);o.start(t+d);o.stop(t+d+len+.02);
-      }
-    }catch(e){}
+// Recorded sound effects (CC0, see /sfx/README.txt). On by default; the choice is remembered.
+// Loaded on the first tap that starts a game, then played through Web Audio so they fire instantly on phones too.
+const SFX={stamp:.9,right:.7,wrong:.8,turn:.55,hit:.8,win:.7,lose:.7,cheer:.45};
+const sfx={on:rec.all().sound!==0,ctx:null,buf:{},loading:null,
+  load(){
+    if(this.loading||!this.on)return this.loading;
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+    try{this.ctx=this.ctx||new AC()}catch(e){return null}
+    this.loading=Promise.all(Object.keys(SFX).map(n=>fetch('/sfx/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,no)=>this.ctx.decodeAudioData(b,ok,no))).then(d=>{this.buf[n]=d}).catch(()=>{})));
+    return this.loading;
   },
-  toggle(){this.on=!this.on;rec.put('sound',this.on?1:0)},
+  play(n,delay=0){
+    if(!this.on)return;this.load();const c=this.ctx,d=this.buf[n];if(!c||!d)return;
+    if(c.state==='suspended')c.resume().catch(()=>{});
+    try{const src=c.createBufferSource(),g=c.createGain();g.gain.value=SFX[n]||.7;src.buffer=d;src.connect(g).connect(c.destination);src.start(c.currentTime+delay/1000)}catch(e){}
+  },
+  toggle(){this.on=!this.on;rec.put('sound',this.on?1:0);if(this.on)this.load()},
 };
 // Questions you haven't seen come first; once a pool is used up, it starts over.
 const fresh=(key,pool,id)=>{
@@ -326,7 +326,7 @@ const game={mode:null,timers:[],me:'You',
     this.oDraw();
   },
   oDraw(){
-    this.clearT();const o=this.o,c=o.list[o.i],secs=[0,24,22,20][c[6]];markSeen('os',GM.cases.indexOf(c));
+    this.clearT();const o=this.o,c=o.list[o.i],secs=[0,24,22,20][c[6]];markSeen('os',GM.cases.indexOf(c));if(o.i)sfx.play('turn');
     $('ocase').textContent=`Case ${pad(o.i+1)} of ${o.list.length} · ${c[0]}`;
     $('opr').textContent=c[1];$('ofx').textContent=c[2];
     $('overd').innerHTML=c[3].map((v,k)=>`<button type="button" class="choice" data-act="ov" data-k="${k}"><span class="cl">${LET[k]}</span><span class="ct">${esc(v)}</span><span class="cm" aria-hidden="true"></span></button>`).join('');
@@ -347,8 +347,8 @@ const game={mode:null,timers:[],me:'You',
     for(const b of $('overd').querySelectorAll('button')){const kk=+b.dataset.k;b.disabled=true;if(kk===c[4])b.classList.add('ok');else if(kk===k)b.classList.add('no')}
     const st=$('ostamp');st.textContent=ok?'Sustained':'Overruled';st.className='seal2 '+(ok?'win':'lose')+' press';
     let gain=0;
-    if(ok){o.streak++;o.right++;o.top=Math.max(o.top,o.streak);gain=Math.round((100+left*10)*(1+Math.min(o.streak-1,5)*.2));o.score+=gain;sfx.play('press');this.later(()=>sfx.play('good'),120)}
-    else{o.streak=0;o.lives--;sfx.play('press');this.later(()=>sfx.play('bad'),120);
+    if(ok){o.streak++;o.right++;o.top=Math.max(o.top,o.streak);gain=Math.round((100+left*10)*(1+Math.min(o.streak-1,5)*.2));o.score+=gain;sfx.play('stamp');sfx.play('right',160)}
+    else{o.streak=0;o.lives--;sfx.play('stamp');sfx.play('wrong',160);
       const s=$('olives').children[2-o.lives];if(s)s.classList.add('x');const n=3-o.lives;$('olives').setAttribute('aria-label',`${n} ${n===1?'strike':'strikes'} of 3`)}
     o.log.push([c,ok,k<0]);
     const g=$('ogain');g.className='gain';void g.offsetWidth;if(gain){g.textContent='+'+gain;g.className='gain show'}
@@ -371,7 +371,7 @@ const game={mode:null,timers:[],me:'You',
 <p class="jline">${o.right} of ${o.log.length} rulings correct · best streak ${o.top}${nb?' · <em>new personal best</em>':` · personal best ${rec.get('obj')}`}</p>
 <ol class="ledger">${rows}</ol>
 <div class="jacts"><button class="gact" type="button" data-act="obj">Hear ten more <span aria-hidden="true">→</span></button><button class="glink" type="button" data-act="home">Back to games</button></div></div>`);
-    this.count($('jsc'),0,o.score,800);sfx.play('end');
+    this.count($('jsc'),0,o.score,800);sfx.play(out?'lose':'win');if(nb)sfx.play('cheer',450);
     this.say(`Judgment. ${o.score} points. ${o.right} of ${o.log.length} rulings correct.${nb?' New personal best.':''}`);
     this.el().querySelector('.gact').focus();
   },
@@ -390,7 +390,7 @@ const game={mode:null,timers:[],me:'You',
     this.dDraw();
   },
   dDraw(){
-    this.clearT();const d=this.d,w=d.list[d.i];markSeen('ws',w[0]);
+    this.clearT();const d=this.d,w=d.list[d.i];markSeen('ws',w[0]);if(d.i)sfx.play('turn');
     $('dround').textContent=`Word ${pad(d.i+1)} of ${d.list.length}`;
     $('wword').textContent=w[0];
     const s=w[1],at=s.toLowerCase().indexOf(w[0].toLowerCase());
@@ -418,9 +418,9 @@ const game={mode:null,timers:[],me:'You',
     for(const b of $('dopts').querySelectorAll('button')){b.disabled=true;if(+b.dataset.k===0)b.classList.add('ok');else if(+b.dataset.k===who)b.classList.add('no')}
     const mean=`“${w[0]}” means ${w[2].toLowerCase()}.`;let msg;
     if(who===0){d.right++;d.combo++;d.top=Math.max(d.top,d.combo);const dm=d.combo>=3?30:20;d.foe=Math.max(0,d.foe-dm);this.hit('foe',dm);
-      msg=(d.combo>=3?'Three in a row, 30 points. ':'Correct. ')+mean;this.dStatus('Point to you','you');sfx.play('good')}
+      msg=(d.combo>=3?'Three in a row, 30 points. ':'Correct. ')+mean;this.dStatus('Point to you','you');sfx.play('hit');sfx.play('right',120)}
     else{d.combo=0;const dm=who===-2?10:20;d.me=Math.max(0,d.me-dm);this.hit('me',dm);
-      msg=(who===-1?`${d.R.name} answered first. `:who===-2?'Time expired. ':'Incorrect. ')+mean;this.dStatus(`Point to ${d.R.name}`,'them');sfx.play('bad')}
+      msg=(who===-1?`${d.R.name} answered first. `:who===-2?'Time expired. ':'Incorrect. ')+mean;this.dStatus(`Point to ${d.R.name}`,'them');sfx.play('wrong')}
     d.log.push([w,who===0?'you':'them']);
     $('dline').textContent=msg;this.say(msg+` Standing: you ${d.me}, ${d.R.name} ${d.foe}.`);
     const over=d.me<=0||d.foe<=0||d.i===d.list.length-1;
@@ -445,7 +445,7 @@ const game={mode:null,timers:[],me:'You',
 <p class="jline">${d.right} of ${d.log.length} words correct · longest run ${d.top} · record ${rec.get('dw')}–${rec.get('dl')}</p>
 <ol class="ledger">${rows}</ol>
 <div class="jacts"><button class="gact" type="button" data-act="duel" data-r="${d.ri}">Rematch <span aria-hidden="true">→</span></button><button class="glink" type="button" data-act="home">Back to games</button></div></div>`);
-    sfx.play('end');
+    sfx.play(res==='lose'?'lose':'win');if(res==='win')sfx.play('cheer',450);
     this.say(`${head}. ${d.me} to ${d.foe}. ${d.right} words correct.`);
     this.el().querySelector('.gact').focus();
   },
@@ -457,7 +457,8 @@ const game={mode:null,timers:[],me:'You',
 $('gm').addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
   const a=b.dataset.act;
-  if(a==='sfx'){sfx.toggle();b.outerHTML=game.sfxBtn();if(sfx.on)sfx.play('good');return}
+  if(a==='sfx'){sfx.toggle();b.outerHTML=game.sfxBtn();if(sfx.on)(sfx.load()||Promise.resolve()).then(()=>sfx.play('right'));return}
+  if(a==='obj'||a==='duel')sfx.load();
   if(a==='area'){rec.put('oarea',b.dataset.a);for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);return}
   if(a==='home')return game.home();
   if(a==='obj')return game.obj();
