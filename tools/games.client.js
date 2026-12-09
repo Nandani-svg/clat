@@ -30,6 +30,14 @@ const sfx={on:rec.all().sound===1,ctx:null,
   },
   toggle(){this.on=!this.on;rec.put('sound',this.on?1:0)},
 };
+// Questions you haven't seen come first; once a pool is used up, it starts over.
+const fresh=(key,pool,id)=>{
+  let seen=new Set(rec.all()[key]||[]);
+  if(pool.every(x=>seen.has(id(x)))){const ids=new Set(pool.map(id));seen=new Set([...seen].filter(i=>!ids.has(i)));rec.put(key,[...seen])}
+  return[...shuffle(pool.filter(x=>!seen.has(id(x)))),...shuffle(pool.filter(x=>seen.has(id(x))))];
+};
+const markSeen=(key,v)=>{const a=rec.all()[key]||[];if(!a.includes(v)){a.push(v);rec.put(key,a)}};
+const AREAS=['All',...new Set(GM.cases.map(c=>c[0]))];
 const RIVALS=[
   {name:'S. Mehra',title:'Junior Counsel',level:'Easy',acc:.55,min:5500,max:9000},
   {name:'V. Kapoor',title:'Senior Counsel',level:'Medium',acc:.72,min:4000,max:7000},
@@ -52,9 +60,12 @@ const game={mode:null,timers:[],me:'You',
 <div class="glist">
 <article class="gentry"><p class="gno">No. 1 <span>Legal reasoning</span></p><h3>Objection!</h3>
 <p>Ten cases, each with a principle and a set of facts. Rule on each before the clock runs out. Three wrong rulings end the hearing.</p>
+<div class="areas" role="group" aria-label="Choose the cases">${AREAS.map(a=>`<button type="button" data-act="area" data-a="${a}" aria-pressed="${a===(rec.all().oarea||'All')}">${a==='All'?'All areas':a}</button>`).join('')}</div>
+<p class="gcount">${GM.cases.length} cases in the bank</p>
 <div class="gfoot"><span class="grec">${ob?`Best score <b>${ob}</b>`:'Not played yet'}</span><button class="gbtn" type="button" data-act="obj">Begin hearing <span aria-hidden="true">→</span></button></div></article>
 <article class="gentry"><p class="gno">No. 2 <span>Vocabulary</span></p><h3>Vocab Duel</h3>
 <p>Ten words, each in a sentence. Give the meaning before opposing counsel does. A right answer costs them 20 points of standing. A wrong or late one costs you.</p>
+<p class="gcount">${GM.words.length} words in the bank</p>
 <div class="gfoot"><span class="grec">${w||l?`Record <b>${w}–${l}</b>`:'Choose opposing counsel'}</span></div>
 <div class="opp" role="group" aria-label="Choose opposing counsel">${RIVALS.map((r,i)=>`<button type="button" data-act="duel" data-r="${i}"><span class="on">${r.name}</span><span class="ot">${r.title}</span><span class="ol">${r.level}</span></button>`).join('')}</div></article>
 </div>`);
@@ -62,8 +73,14 @@ const game={mode:null,timers:[],me:'You',
   // ---------- Objection! ----------
   obj(){
     this.stop();this.mode='obj';
-    const by=l=>shuffle(GM.cases.filter(c=>c[6]===l));
-    this.o={list:[...by(1).slice(0,4),...by(2).slice(0,4),...by(3).slice(0,2)],i:0,score:0,lives:3,streak:0,top:0,right:0,log:[]};
+    const area=rec.all().oarea||'All',pool=GM.cases.filter(c=>area==='All'||c[0]===area);
+    const order=fresh('os',pool,c=>GM.cases.indexOf(c)),list=[];
+    const seen=new Set(rec.all().os||[]),unseen=order.filter(c=>!seen.has(GM.cases.indexOf(c)));
+    for(const[l,n]of[[1,4],[2,4],[3,2]])list.push(...unseen.filter(c=>c[6]===l).slice(0,n));
+    for(const c of[...unseen,...order])if(list.length<10&&!list.includes(c))list.push(c);
+    // Easy to hard, but every unseen case comes before any repeat.
+    const lv=(a,b)=>a[6]-b[6],nu=list.filter(c=>unseen.includes(c)).sort(lv),re=list.filter(c=>!unseen.includes(c)).sort(lv);list.length=0;list.push(...nu,...re);
+    this.o={list,area,i:0,score:0,lives:3,streak:0,top:0,right:0,log:[]};
     this.set('play-obj',`${this.bar('Objection!','<span id="ocase"></span>')}
 <div class="ostat"><div><span class="k">Score</span><b id="oscore">0</b><span class="gain" id="ogain" aria-hidden="true"></span></div><div><span class="k">Streak</span><b id="ostreak">0</b><span class="mult" id="omult"></span></div><div><span class="k">Strikes</span><span class="strikes" id="olives" aria-label="No strikes">${'<i></i>'.repeat(3)}</span></div></div>
 <article class="docket" id="docket"><div class="clock" id="clock"><i id="clocki"></i></div>
@@ -76,7 +93,7 @@ const game={mode:null,timers:[],me:'You',
     this.oDraw();
   },
   oDraw(){
-    this.clearT();const o=this.o,c=o.list[o.i],secs=[0,24,22,20][c[6]];
+    this.clearT();const o=this.o,c=o.list[o.i],secs=[0,24,22,20][c[6]];markSeen('os',GM.cases.indexOf(c));
     $('ocase').textContent=`Case ${pad(o.i+1)} of ${o.list.length} · ${c[0]}`;
     $('opr').textContent=c[1];$('ofx').textContent=c[2];
     $('overd').innerHTML=c[3].map((v,k)=>`<button type="button" class="choice" data-act="ov" data-k="${k}"><span class="cl">${LET[k]}</span><span class="ct">${esc(v)}</span><span class="cm" aria-hidden="true"></span></button>`).join('');
@@ -116,7 +133,7 @@ const game={mode:null,timers:[],me:'You',
     const nb=rec.best('obj',o.score)&&o.score>0,out=o.lives<=0;
     const rows=o.log.map(([c,ok,late],i)=>`<li class="${ok?'ok':'no'}"><span class="rn">${pad(i+1)}</span><span class="rt">${esc(c[0])} · ${esc(c[3][c[4]])}</span><span class="rv">${ok?'Sustained':late?'Time':'Overruled'}</span></li>`).join('');
     this.set('end',`${this.bar('Objection!','Judgment')}
-<div class="judg"><p class="eyebrow">${out?'Hearing ended after three strikes':'All ten cases heard'}</p>
+<div class="judg"><p class="eyebrow">${out?'Hearing ended after three strikes':`All ${o.list.length} cases heard`}${o.area!=='All'?' · '+esc(o.area):''}</p>
 <p class="jscore"><b id="jsc">0</b><span>points</span></p>
 <p class="jline">${o.right} of ${o.log.length} rulings correct · best streak ${o.top}${nb?' · <em>new personal best</em>':` · personal best ${rec.get('obj')}`}</p>
 <ol class="ledger">${rows}</ol>
@@ -128,7 +145,7 @@ const game={mode:null,timers:[],me:'You',
   // ---------- Vocab Duel ----------
   duel(ri){
     this.stop();this.mode='duel';const R=RIVALS[ri]||RIVALS[1];
-    this.d={R,ri,list:shuffle(GM.words).slice(0,10),i:0,me:100,foe:100,combo:0,top:0,right:0,log:[]};
+    this.d={R,ri,list:fresh('ws',GM.words,w=>w[0]).slice(0,10),i:0,me:100,foe:100,combo:0,top:0,right:0,log:[]};
     this.set('play-duel',`${this.bar('Vocab Duel','<span id="dround"></span>')}
 <div class="sheet2"><div class="side me"><span class="sn">${esc(this.me)}</span><span class="sr2">You</span><b class="sv" id="hpmen">100</b><span class="sd" id="dmgme"></span><div class="sb"><i id="hpme"></i></div></div>
 <span class="sv2" aria-hidden="true">v.</span>
@@ -140,7 +157,7 @@ const game={mode:null,timers:[],me:'You',
     this.dDraw();
   },
   dDraw(){
-    this.clearT();const d=this.d,w=d.list[d.i];
+    this.clearT();const d=this.d,w=d.list[d.i];markSeen('ws',w[0]);
     $('dround').textContent=`Word ${pad(d.i+1)} of ${d.list.length}`;
     $('wword').textContent=w[0];
     const s=w[1],at=s.toLowerCase().indexOf(w[0].toLowerCase());
@@ -208,6 +225,7 @@ $('gm').addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
   const a=b.dataset.act;
   if(a==='sfx'){sfx.toggle();b.outerHTML=game.sfxBtn();if(sfx.on)sfx.play('good');return}
+  if(a==='area'){rec.put('oarea',b.dataset.a);for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);return}
   if(a==='home')return game.home();
   if(a==='obj')return game.obj();
   if(a==='duel')return game.duel(+b.dataset.r);

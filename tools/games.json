@@ -1,83 +1,2216 @@
 {
-  "note": "cases: [area, principle, facts, [verdicts], right index, why, level 1-3]. words: [word, sentence using it, right meaning, wrong, wrong, wrong].",
-  "cases": [
-    ["Torts", "A person who willingly accepts a known risk cannot claim damages for harm that comes from that risk.", "Ravi buys a ticket to a cricket match and sits near the boundary. A six flies into the stand and hits him. He sues the stadium.", ["Ravi wins: the stadium must pay", "Ravi loses: he accepted the risk of being hit"], 1, "Being hit by a ball is an ordinary risk of watching cricket, and Ravi chose to sit there. This is volenti non fit injuria.", 1],
-    ["Torts", "A person who willingly accepts a known risk cannot claim damages for harm that comes from that risk. Accepting one risk does not mean accepting a different, unexpected one.", "Ravi is watching a cricket match. The stand he sits in collapses because the stadium never repaired a cracked beam. He is injured and sues.", ["Ravi loses: he accepted the risks of the match", "Ravi wins: a collapsing stand is not a risk he accepted"], 1, "Ravi accepted the risk of the game, such as a ball flying in, not the risk of a badly kept stand falling.", 2],
-    ["Torts", "Trespass to land is entering another person’s land without permission or lawful reason.", "Meena’s cricket ball lands in her neighbour’s garden. Without asking, she climbs the wall and walks into the garden to fetch it.", ["Meena has trespassed", "No trespass: she only wanted her ball"], 0, "She entered the land without permission. Wanting her ball back is a reason, but not a lawful one.", 1],
-    ["Torts", "Trespass to land is entering another person’s land without permission or lawful reason.", "A firefighter breaks into a locked house to put out a fire that is spreading to the next building.", ["The firefighter has trespassed", "No trespass: he had a lawful reason"], 1, "Putting out a fire under official duty is a lawful reason to enter.", 1],
-    ["Torts", "Negligence means failing to take the care a reasonable person would take, where that failure causes harm to someone you owe a duty of care.", "A shopkeeper mops the floor and puts up no warning sign. A customer slips on the wet floor and breaks her wrist.", ["The shopkeeper was negligent", "Not negligent: the customer should have looked down"], 0, "A reasonable shopkeeper would warn customers about a wet floor. He owed them care and failed to take it.", 1],
-    ["Torts", "Negligence means failing to take the care a reasonable person would take, where that failure causes harm to someone you owe a duty of care. There is no liability if the harm would have happened anyway.", "A doctor forgets to examine a patient who has swallowed a deadly poison for which there is no cure. The patient dies within the hour.", ["The doctor is liable for the death", "The doctor is not liable for the death"], 1, "The care was poor, but the patient would have died even with an examination, so the failure did not cause the death.", 3],
-    ["Torts", "A person who keeps something dangerous on their land is liable if it escapes and causes damage, even without carelessness.", "A factory stores chemicals in a sealed tank. Through no fault of the owner, the tank cracks and the chemicals flow into a farmer’s field, killing his crop.", ["The factory owner is liable", "Not liable: he was not careless"], 0, "Under strict liability, carelessness does not matter. The dangerous thing escaped and caused damage.", 2],
-    ["Torts", "An employer is liable for wrongs an employee commits while doing the employer’s work, but not for wrongs done on the employee’s own business.", "A delivery driver, on his route, drives carelessly and hits a cyclist.", ["The employer is liable", "Only the driver is liable"], 0, "He was doing the employer’s work, delivering on his route, when he caused the harm.", 1],
-    ["Torts", "An employer is liable for wrongs an employee commits while doing the employer’s work, but not for wrongs done on the employee’s own business.", "On a Sunday, a delivery driver takes the company van without asking to help a friend move house, and hits a cyclist.", ["The employer is liable", "The employer is not liable"], 1, "Moving a friend’s things on a Sunday was the driver’s own business, not his job.", 2],
-    ["Torts", "Defamation is publishing a false statement that harms someone’s reputation. Truth is a complete defence.", "Arjun posts online that his neighbour was convicted of theft. The neighbour really was convicted of theft last year.", ["Arjun has defamed his neighbour", "No defamation: the statement is true"], 1, "Truth is a complete defence, and the statement is true.", 1],
-    ["Contracts", "An offer becomes a contract only when the acceptance is communicated to the person who made the offer.", "Priya offers to sell her bicycle to Sam for ₹3,000. Sam decides to accept but tells no one. The next day Priya sells it to Kabir.", ["Priya broke a contract with Sam", "There was no contract with Sam"], 1, "Sam never communicated his acceptance, so no contract was formed.", 1],
-    ["Contracts", "An agreement made by a minor (a person under 18) is void from the start.", "A 16-year-old signs an agreement to buy a motorbike on monthly payments. He stops paying, and the seller sues him.", ["The minor must pay", "The agreement cannot be enforced"], 1, "An agreement with a minor is void, so the seller cannot enforce it.", 1],
-    ["Contracts", "Consent is not free if it is obtained by coercion, that is, by threatening to commit a crime. A contract made by coercion can be cancelled by the threatened party.", "Kunal signs a deal to sell his shop cheaply after Rohan threatens to burn it down if he refuses.", ["Kunal can cancel the contract", "Kunal is bound: he signed it"], 0, "Threatening arson is threatening a crime, so the consent was obtained by coercion.", 1],
-    ["Contracts", "An agreement is void if its purpose is unlawful.", "Neha pays Amit ₹50,000 to write her university exam in her place. Amit takes the money and does not turn up. Neha sues to get it back.", ["Neha can enforce the agreement", "The agreement is void"], 1, "Impersonating a candidate in an exam is unlawful, so the agreement is void and the court will not enforce it.", 2],
-    ["Contracts", "A promise to make a gift is not binding unless there is consideration, that is, something given in return.", "Uncle Raj promises to give his nephew ₹1 lakh on his birthday, asking nothing in return. He later changes his mind.", ["The nephew can force him to pay", "The promise is not binding"], 1, "Nothing was given in return, so there is no consideration and no binding contract.", 2],
-    ["Contracts", "A contract becomes void if, after it is made, an event that neither party could control makes it impossible to perform.", "A singer agrees to perform at a hall on 5 May. On 3 May the hall burns down in an accidental fire.", ["The singer must pay damages", "The contract is void"], 1, "The fire, which nobody controlled, made the performance impossible.", 2],
-    ["Crime", "Theft is dishonestly taking movable property out of another person’s possession without consent.", "Leaving a café, Tara picks up an umbrella she honestly believes is hers. It belongs to another customer.", ["Tara committed theft", "Not theft: she was not dishonest"], 1, "Theft needs a dishonest intention. Tara honestly believed the umbrella was hers.", 2],
-    ["Crime", "A person has the right to use reasonable force to defend themselves, but not more force than is needed.", "A man shoves Ali in a queue. Ali pulls out a knife and stabs him.", ["Ali acted in self-defence", "Ali used more force than was needed"], 1, "A shove did not call for a knife. The force was far more than was needed.", 1],
-    ["Crime", "Nothing is an offence if it is done by a child under seven years of age.", "A six-year-old takes a chocolate bar from a shop without paying.", ["The child has committed an offence", "The child has committed no offence"], 1, "The child is under seven, so the act is not an offence at all.", 1],
-    ["Crime", "An act done by a person who, because of unsoundness of mind, cannot know the nature of the act is not an offence.", "During a severe psychotic episode, Dev believes his neighbour is a monster attacking him and hits him.", ["Dev has committed an offence", "Dev has committed no offence"], 1, "Because of unsoundness of mind, Dev could not know what he was really doing.", 2],
-    ["Crime", "A person is guilty of an attempt if they intend to commit a crime and do an act towards it, even if the crime is not completed.", "Asha puts her hand into a man’s pocket to steal his wallet. The pocket is empty.", ["Asha is guilty of attempted theft", "No offence: there was nothing to steal"], 0, "She intended to steal and acted towards it. That the pocket was empty does not matter.", 2],
-    ["Crime", "Criminal conspiracy is an agreement between two or more persons to commit an illegal act.", "Raj and Vikram agree to rob a bank next week. Before they do anything else, the police arrest them.", ["They are guilty of conspiracy", "No offence: they did nothing yet"], 0, "The agreement itself is the offence. They did not need to start the robbery.", 2],
-    ["Crime", "An act is not an offence if it is done in good faith, without criminal intent, to prevent other harm, and the harm caused is less than the harm prevented.", "During a flood, Sunil breaks the lock of a shut shop to take a rope and pull a drowning child out of the water.", ["Sunil committed an offence", "Sunil committed no offence"], 1, "He acted in good faith to save a life, which is a far greater harm than a broken lock.", 3],
-    ["Constitution", "The State shall not discriminate against any citizen on grounds only of religion, race, caste, sex or place of birth. The State may make special provisions for women and children.", "A State government opens a college that admits only women.", ["This breaks the rule on discrimination", "This is allowed as a special provision for women"], 1, "The principle expressly allows special provisions for women.", 2],
-    ["Constitution", "No person shall be deprived of life or personal liberty except according to a procedure established by law, and that procedure must be fair, just and reasonable.", "A man is arrested and kept in jail for two years without being told the charge and without a trial.", ["His right to liberty is violated", "No violation: he was arrested by the police"], 0, "Two years in jail with no charge and no trial is not a fair, just and reasonable procedure.", 1],
-    ["Constitution", "Every citizen has the right to freedom of speech, but the State may impose reasonable restrictions in the interests of public order.", "During a riot, the government stops a speaker from making a speech urging the crowd to attack a temple.", ["The ban violates free speech", "The ban is a reasonable restriction"], 1, "Urging a crowd to attack a place of worship threatens public order, so the restriction is reasonable.", 2],
-    ["Constitution", "No child below the age of fourteen shall be employed to work in any factory or mine.", "A factory hires a 13-year-old to pack boxes because her parents agreed and she wants the money.", ["Allowed: the parents agreed", "Not allowed: she is under fourteen"], 1, "The rule is absolute. The parents’ consent does not change it.", 1],
-    ["Torts", "A person who causes a nuisance, that is, an unreasonable interference with a neighbour’s use and enjoyment of their land, is liable. Ordinary use of one’s own home is not a nuisance.", "Every night from midnight to 4 a.m., Rahul plays loud music with large speakers on his terrace. His neighbours cannot sleep.", ["This is a nuisance", "This is ordinary use of his home"], 0, "Loud music every night at those hours is an unreasonable interference, not ordinary use.", 1],
-    ["Contracts", "A person who finds goods belonging to another and takes them into custody must take reasonable care of them and cannot keep them from the owner.", "Simran finds a gold ring in a park and takes it home. A week later the owner asks for it, and Simran says finders are keepers.", ["Simran can keep the ring", "Simran must return the ring"], 1, "A finder must keep the goods safe for the owner and cannot refuse to return them.", 1],
-    ["Torts", "A person is liable for harm caused by their careless act only if the harm was a reasonably foreseeable result of it.", "A driver carelessly bumps a parked car, making a small dent. A woman two streets away hears about it hours later, is shocked and falls ill. She sues the driver.", ["The driver is liable for her illness", "The driver is not liable for her illness"], 1, "A stranger falling ill hours later on hearing of a small dent is not a reasonably foreseeable result.", 3],
-    ["Crime", "A person who, intending to cause death, does an act that causes the death of another, commits murder, even if the person who dies is not the one they meant to kill.", "Karan shoots at Mohan, intending to kill him. He misses, and the bullet kills Shyam, who is standing nearby.", ["Karan has murdered Shyam", "Not murder: he did not mean to kill Shyam"], 0, "Karan intended to cause death, and his act caused a death. Under this principle, whose death it was does not matter.", 3],
-    ["Contracts", "A contract made by mistake is void only if both parties are mistaken about a fact essential to the agreement.", "Hari sells Mira a painting both of them believe is an original. It turns out to be a copy.", ["The contract is void", "The contract stands"], 0, "Both were mistaken about a fact essential to the sale, whether it was an original.", 3]
+ "note": "cases: [area, principle, facts, [verdicts], right index, why, level 1-3]. words: [word, sentence using it, right meaning, wrong, wrong, wrong].",
+ "cases": [
+  [
+   "Torts",
+   "A person who willingly accepts a known risk cannot claim damages for harm that comes from that risk.",
+   "Ravi buys a ticket to a cricket match and sits near the boundary. A six flies into the stand and hits him. He sues the stadium.",
+   [
+    "Ravi wins: the stadium must pay",
+    "Ravi loses: he accepted the risk of being hit"
+   ],
+   1,
+   "Being hit by a ball is an ordinary risk of watching cricket, and Ravi chose to sit there. This is volenti non fit injuria.",
+   1
   ],
-  "words": [
-    ["implausible", "The judge found the witness’s account implausible and set it aside.", "Not believable", "Very detailed", "Said in secret", "Proved in court"],
-    ["ambiguous", "The clause was ambiguous, so both parties read it differently.", "Open to more than one meaning", "Written in old language", "Very short", "Signed by mistake"],
-    ["meticulous", "She kept meticulous notes of every lecture she watched.", "Very careful and precise", "Messy", "Copied from others", "Short and rough"],
-    ["candid", "In a candid interview, the minister admitted the plan had failed.", "Honest and direct", "Rehearsed", "Angry", "Very long"],
-    ["ephemeral", "Fame on social media is often ephemeral.", "Lasting a very short time", "Hard to earn", "Shared by many", "Dangerous"],
-    ["benevolent", "A benevolent donor paid the fees of fifty students.", "Kind and generous", "Unknown", "Wealthy", "Strict"],
-    ["obsolete", "With digital records, the old filing system became obsolete.", "No longer in use", "More expensive", "Very popular", "Easy to learn"],
-    ["pragmatic", "Instead of arguing about ideals, she took a pragmatic approach.", "Practical and realistic", "Emotional", "Slow and careful", "Old-fashioned"],
-    ["lucid", "The professor gave a lucid explanation of a difficult judgment.", "Clear and easy to understand", "Long and boring", "Funny", "Incomplete"],
-    ["frugal", "Living on a small stipend, he learnt to be frugal.", "Careful with money", "Lonely", "Hard-working", "Unhappy"],
-    ["diligent", "A diligent student revises a little every day.", "Hard-working and careful", "Clever but lazy", "Quiet", "Forgetful"],
-    ["reticent", "The witness was reticent about what she had seen.", "Unwilling to say much", "Very sure", "Excited", "Confused"],
-    ["inevitable", "With no rain for months, a water shortage was inevitable.", "Certain to happen", "Unlikely", "Easy to fix", "Sudden"],
-    ["arbitrary", "The court struck down the rule as arbitrary.", "Based on whim, not reason", "Very old", "Kind to the poor", "Written clearly"],
-    ["lenient", "The judge was lenient because it was the boy’s first offence.", "Not strict in punishing", "Very angry", "Unfair", "Slow"],
-    ["unanimous", "The bench gave a unanimous verdict.", "Agreed by everyone", "Given in secret", "Reached quickly", "Disputed"],
-    ["mitigate", "Planting trees can mitigate the effects of heat.", "Make less severe", "Measure", "Make worse", "Hide"],
-    ["exacerbate", "Shouting will only exacerbate the quarrel.", "Make worse", "End", "Explain", "Record"],
-    ["scrutinise", "The auditors scrutinise every bill before paying it.", "Examine closely", "Sign quickly", "Throw away", "Copy"],
-    ["ubiquitous", "Mobile phones are now ubiquitous, even in small villages.", "Found everywhere", "Very costly", "Rarely used", "Banned"],
-    ["tenacious", "A tenacious lawyer, she fought the case for ten years.", "Refusing to give up", "Very rich", "Easily tired", "Well known"],
-    ["verbose", "The verbose report could have been half as long.", "Using too many words", "Full of errors", "Very old", "Badly printed"],
-    ["concise", "Write a concise answer of not more than fifty words.", "Short and clear", "Detailed and long", "Written in pencil", "Copied"],
-    ["impartial", "A judge must remain impartial between the parties.", "Not taking sides", "Strict", "Silent", "Quick"],
-    ["prudent", "It is prudent to keep some savings for emergencies.", "Wise and careful", "Expensive", "Required by law", "Risky"],
-    ["resilient", "The resilient town rebuilt itself within a year of the flood.", "Able to recover quickly", "Very small", "Badly damaged", "Proud"],
-    ["detrimental", "Too little sleep is detrimental to memory.", "Harmful", "Helpful", "Unrelated", "Necessary"],
-    ["eloquent", "His eloquent speech moved the whole hall.", "Fluent and persuasive", "Very loud", "Very short", "Hard to hear"],
-    ["contemplate", "She sat by the window to contemplate her next move.", "Think about carefully", "Forget", "Announce", "Hurry"],
-    ["deter", "Heavy fines are meant to deter people from littering.", "Discourage", "Encourage", "Teach", "Allow"],
-    ["vindicate", "The new evidence will vindicate the accused.", "Clear of blame", "Prove guilty", "Arrest", "Question"],
-    ["clandestine", "They held clandestine meetings at night.", "Secret", "Noisy", "Official", "Short"],
-    ["affluent", "The school is in an affluent part of the city.", "Wealthy", "Crowded", "Polluted", "Historic"],
-    ["ostracise", "The villagers threatened to ostracise anyone who broke the rule.", "Exclude from a group", "Fine", "Praise", "Arrest"],
-    ["procrastinate", "If you procrastinate now, the syllabus will pile up later.", "Put off doing something", "Work too hard", "Study in a group", "Revise quickly"],
-    ["superfluous", "Remove the superfluous words from the sentence.", "More than needed", "Spelt wrongly", "Very important", "Borrowed"],
-    ["revoke", "The authority may revoke a licence that was obtained by fraud.", "Cancel officially", "Renew", "Issue", "Print"],
-    ["adjourn", "The court will adjourn the hearing to next Monday.", "Put off to a later time", "End for good", "Speed up", "Open to the public"],
-    ["acquit", "The jury voted to acquit him of all charges.", "Declare not guilty", "Sentence", "Question", "Release on bail"],
-    ["plausible", "Her excuse for being late sounded plausible.", "Seeming reasonable or likely", "Rude", "Silly", "Rehearsed"],
-    ["candour", "I appreciate the candour of your feedback.", "Honesty", "Length", "Politeness", "Speed"],
-    ["austere", "The monk lived an austere life with no comforts.", "Very simple and strict", "Lonely", "Busy", "Happy"],
-    ["placate", "The manager offered a refund to placate the angry customer.", "Calm and pacify", "Punish", "Ignore", "Insult"],
-    ["ambivalent", "She felt ambivalent about moving to a new city.", "Having mixed feelings", "Very excited", "Totally against", "Afraid"]
+  [
+   "Torts",
+   "A person who willingly accepts a known risk cannot claim damages for harm that comes from that risk. Accepting one risk does not mean accepting a different, unexpected one.",
+   "Ravi is watching a cricket match. The stand he sits in collapses because the stadium never repaired a cracked beam. He is injured and sues.",
+   [
+    "Ravi loses: he accepted the risks of the match",
+    "Ravi wins: a collapsing stand is not a risk he accepted"
+   ],
+   1,
+   "Ravi accepted the risk of the game, such as a ball flying in, not the risk of a badly kept stand falling.",
+   2
+  ],
+  [
+   "Torts",
+   "Trespass to land is entering another person’s land without permission or lawful reason.",
+   "Meena’s cricket ball lands in her neighbour’s garden. Without asking, she climbs the wall and walks into the garden to fetch it.",
+   [
+    "Meena has trespassed",
+    "No trespass: she only wanted her ball"
+   ],
+   0,
+   "She entered the land without permission. Wanting her ball back is a reason, but not a lawful one.",
+   1
+  ],
+  [
+   "Torts",
+   "Trespass to land is entering another person’s land without permission or lawful reason.",
+   "A firefighter breaks into a locked house to put out a fire that is spreading to the next building.",
+   [
+    "The firefighter has trespassed",
+    "No trespass: he had a lawful reason"
+   ],
+   1,
+   "Putting out a fire under official duty is a lawful reason to enter.",
+   1
+  ],
+  [
+   "Torts",
+   "Negligence means failing to take the care a reasonable person would take, where that failure causes harm to someone you owe a duty of care.",
+   "A shopkeeper mops the floor and puts up no warning sign. A customer slips on the wet floor and breaks her wrist.",
+   [
+    "The shopkeeper was negligent",
+    "Not negligent: the customer should have looked down"
+   ],
+   0,
+   "A reasonable shopkeeper would warn customers about a wet floor. He owed them care and failed to take it.",
+   1
+  ],
+  [
+   "Torts",
+   "Negligence means failing to take the care a reasonable person would take, where that failure causes harm to someone you owe a duty of care. There is no liability if the harm would have happened anyway.",
+   "A doctor forgets to examine a patient who has swallowed a deadly poison for which there is no cure. The patient dies within the hour.",
+   [
+    "The doctor is liable for the death",
+    "The doctor is not liable for the death"
+   ],
+   1,
+   "The care was poor, but the patient would have died even with an examination, so the failure did not cause the death.",
+   3
+  ],
+  [
+   "Torts",
+   "A person who keeps something dangerous on their land is liable if it escapes and causes damage, even without carelessness.",
+   "A factory stores chemicals in a sealed tank. Through no fault of the owner, the tank cracks and the chemicals flow into a farmer’s field, killing his crop.",
+   [
+    "The factory owner is liable",
+    "Not liable: he was not careless"
+   ],
+   0,
+   "Under strict liability, carelessness does not matter. The dangerous thing escaped and caused damage.",
+   2
+  ],
+  [
+   "Torts",
+   "An employer is liable for wrongs an employee commits while doing the employer’s work, but not for wrongs done on the employee’s own business.",
+   "A delivery driver, on his route, drives carelessly and hits a cyclist.",
+   [
+    "The employer is liable",
+    "Only the driver is liable"
+   ],
+   0,
+   "He was doing the employer’s work, delivering on his route, when he caused the harm.",
+   1
+  ],
+  [
+   "Torts",
+   "An employer is liable for wrongs an employee commits while doing the employer’s work, but not for wrongs done on the employee’s own business.",
+   "On a Sunday, a delivery driver takes the company van without asking to help a friend move house, and hits a cyclist.",
+   [
+    "The employer is liable",
+    "The employer is not liable"
+   ],
+   1,
+   "Moving a friend’s things on a Sunday was the driver’s own business, not his job.",
+   2
+  ],
+  [
+   "Torts",
+   "Defamation is publishing a false statement that harms someone’s reputation. Truth is a complete defence.",
+   "Arjun posts online that his neighbour was convicted of theft. The neighbour really was convicted of theft last year.",
+   [
+    "Arjun has defamed his neighbour",
+    "No defamation: the statement is true"
+   ],
+   1,
+   "Truth is a complete defence, and the statement is true.",
+   1
+  ],
+  [
+   "Contracts",
+   "An offer becomes a contract only when the acceptance is communicated to the person who made the offer.",
+   "Priya offers to sell her bicycle to Sam for ₹3,000. Sam decides to accept but tells no one. The next day Priya sells it to Kabir.",
+   [
+    "Priya broke a contract with Sam",
+    "There was no contract with Sam"
+   ],
+   1,
+   "Sam never communicated his acceptance, so no contract was formed.",
+   1
+  ],
+  [
+   "Contracts",
+   "An agreement made by a minor (a person under 18) is void from the start.",
+   "A 16-year-old signs an agreement to buy a motorbike on monthly payments. He stops paying, and the seller sues him.",
+   [
+    "The minor must pay",
+    "The agreement cannot be enforced"
+   ],
+   1,
+   "An agreement with a minor is void, so the seller cannot enforce it.",
+   1
+  ],
+  [
+   "Contracts",
+   "Consent is not free if it is obtained by coercion, that is, by threatening to commit a crime. A contract made by coercion can be cancelled by the threatened party.",
+   "Kunal signs a deal to sell his shop cheaply after Rohan threatens to burn it down if he refuses.",
+   [
+    "Kunal can cancel the contract",
+    "Kunal is bound: he signed it"
+   ],
+   0,
+   "Threatening arson is threatening a crime, so the consent was obtained by coercion.",
+   1
+  ],
+  [
+   "Contracts",
+   "An agreement is void if its purpose is unlawful.",
+   "Neha pays Amit ₹50,000 to write her university exam in her place. Amit takes the money and does not turn up. Neha sues to get it back.",
+   [
+    "Neha can enforce the agreement",
+    "The agreement is void"
+   ],
+   1,
+   "Impersonating a candidate in an exam is unlawful, so the agreement is void and the court will not enforce it.",
+   2
+  ],
+  [
+   "Contracts",
+   "A promise to make a gift is not binding unless there is consideration, that is, something given in return.",
+   "Uncle Raj promises to give his nephew ₹1 lakh on his birthday, asking nothing in return. He later changes his mind.",
+   [
+    "The nephew can force him to pay",
+    "The promise is not binding"
+   ],
+   1,
+   "Nothing was given in return, so there is no consideration and no binding contract.",
+   2
+  ],
+  [
+   "Contracts",
+   "A contract becomes void if, after it is made, an event that neither party could control makes it impossible to perform.",
+   "A singer agrees to perform at a hall on 5 May. On 3 May the hall burns down in an accidental fire.",
+   [
+    "The singer must pay damages",
+    "The contract is void"
+   ],
+   1,
+   "The fire, which nobody controlled, made the performance impossible.",
+   2
+  ],
+  [
+   "Crime",
+   "Theft is dishonestly taking movable property out of another person’s possession without consent.",
+   "Leaving a café, Tara picks up an umbrella she honestly believes is hers. It belongs to another customer.",
+   [
+    "Tara committed theft",
+    "Not theft: she was not dishonest"
+   ],
+   1,
+   "Theft needs a dishonest intention. Tara honestly believed the umbrella was hers.",
+   2
+  ],
+  [
+   "Crime",
+   "A person has the right to use reasonable force to defend themselves, but not more force than is needed.",
+   "A man shoves Ali in a queue. Ali pulls out a knife and stabs him.",
+   [
+    "Ali acted in self-defence",
+    "Ali used more force than was needed"
+   ],
+   1,
+   "A shove did not call for a knife. The force was far more than was needed.",
+   1
+  ],
+  [
+   "Crime",
+   "Nothing is an offence if it is done by a child under seven years of age.",
+   "A six-year-old takes a chocolate bar from a shop without paying.",
+   [
+    "The child has committed an offence",
+    "The child has committed no offence"
+   ],
+   1,
+   "The child is under seven, so the act is not an offence at all.",
+   1
+  ],
+  [
+   "Crime",
+   "An act done by a person who, because of unsoundness of mind, cannot know the nature of the act is not an offence.",
+   "During a severe psychotic episode, Dev believes his neighbour is a monster attacking him and hits him.",
+   [
+    "Dev has committed an offence",
+    "Dev has committed no offence"
+   ],
+   1,
+   "Because of unsoundness of mind, Dev could not know what he was really doing.",
+   2
+  ],
+  [
+   "Crime",
+   "A person is guilty of an attempt if they intend to commit a crime and do an act towards it, even if the crime is not completed.",
+   "Asha puts her hand into a man’s pocket to steal his wallet. The pocket is empty.",
+   [
+    "Asha is guilty of attempted theft",
+    "No offence: there was nothing to steal"
+   ],
+   0,
+   "She intended to steal and acted towards it. That the pocket was empty does not matter.",
+   2
+  ],
+  [
+   "Crime",
+   "Criminal conspiracy is an agreement between two or more persons to commit an illegal act.",
+   "Raj and Vikram agree to rob a bank next week. Before they do anything else, the police arrest them.",
+   [
+    "They are guilty of conspiracy",
+    "No offence: they did nothing yet"
+   ],
+   0,
+   "The agreement itself is the offence. They did not need to start the robbery.",
+   2
+  ],
+  [
+   "Crime",
+   "An act is not an offence if it is done in good faith, without criminal intent, to prevent other harm, and the harm caused is less than the harm prevented.",
+   "During a flood, Sunil breaks the lock of a shut shop to take a rope and pull a drowning child out of the water.",
+   [
+    "Sunil committed an offence",
+    "Sunil committed no offence"
+   ],
+   1,
+   "He acted in good faith to save a life, which is a far greater harm than a broken lock.",
+   3
+  ],
+  [
+   "Constitution",
+   "The State shall not discriminate against any citizen on grounds only of religion, race, caste, sex or place of birth. The State may make special provisions for women and children.",
+   "A State government opens a college that admits only women.",
+   [
+    "This breaks the rule on discrimination",
+    "This is allowed as a special provision for women"
+   ],
+   1,
+   "The principle expressly allows special provisions for women.",
+   2
+  ],
+  [
+   "Constitution",
+   "No person shall be deprived of life or personal liberty except according to a procedure established by law, and that procedure must be fair, just and reasonable.",
+   "A man is arrested and kept in jail for two years without being told the charge and without a trial.",
+   [
+    "His right to liberty is violated",
+    "No violation: he was arrested by the police"
+   ],
+   0,
+   "Two years in jail with no charge and no trial is not a fair, just and reasonable procedure.",
+   1
+  ],
+  [
+   "Constitution",
+   "Every citizen has the right to freedom of speech, but the State may impose reasonable restrictions in the interests of public order.",
+   "During a riot, the government stops a speaker from making a speech urging the crowd to attack a temple.",
+   [
+    "The ban violates free speech",
+    "The ban is a reasonable restriction"
+   ],
+   1,
+   "Urging a crowd to attack a place of worship threatens public order, so the restriction is reasonable.",
+   2
+  ],
+  [
+   "Constitution",
+   "No child below the age of fourteen shall be employed to work in any factory or mine.",
+   "A factory hires a 13-year-old to pack boxes because her parents agreed and she wants the money.",
+   [
+    "Allowed: the parents agreed",
+    "Not allowed: she is under fourteen"
+   ],
+   1,
+   "The rule is absolute. The parents’ consent does not change it.",
+   1
+  ],
+  [
+   "Torts",
+   "A person who causes a nuisance, that is, an unreasonable interference with a neighbour’s use and enjoyment of their land, is liable. Ordinary use of one’s own home is not a nuisance.",
+   "Every night from midnight to 4 a.m., Rahul plays loud music with large speakers on his terrace. His neighbours cannot sleep.",
+   [
+    "This is a nuisance",
+    "This is ordinary use of his home"
+   ],
+   0,
+   "Loud music every night at those hours is an unreasonable interference, not ordinary use.",
+   1
+  ],
+  [
+   "Contracts",
+   "A person who finds goods belonging to another and takes them into custody must take reasonable care of them and cannot keep them from the owner.",
+   "Simran finds a gold ring in a park and takes it home. A week later the owner asks for it, and Simran says finders are keepers.",
+   [
+    "Simran can keep the ring",
+    "Simran must return the ring"
+   ],
+   1,
+   "A finder must keep the goods safe for the owner and cannot refuse to return them.",
+   1
+  ],
+  [
+   "Torts",
+   "A person is liable for harm caused by their careless act only if the harm was a reasonably foreseeable result of it.",
+   "A driver carelessly bumps a parked car, making a small dent. A woman two streets away hears about it hours later, is shocked and falls ill. She sues the driver.",
+   [
+    "The driver is liable for her illness",
+    "The driver is not liable for her illness"
+   ],
+   1,
+   "A stranger falling ill hours later on hearing of a small dent is not a reasonably foreseeable result.",
+   3
+  ],
+  [
+   "Crime",
+   "A person who, intending to cause death, does an act that causes the death of another, commits murder, even if the person who dies is not the one they meant to kill.",
+   "Karan shoots at Mohan, intending to kill him. He misses, and the bullet kills Shyam, who is standing nearby.",
+   [
+    "Karan has murdered Shyam",
+    "Not murder: he did not mean to kill Shyam"
+   ],
+   0,
+   "Karan intended to cause death, and his act caused a death. Under this principle, whose death it was does not matter.",
+   3
+  ],
+  [
+   "Contracts",
+   "A contract made by mistake is void only if both parties are mistaken about a fact essential to the agreement.",
+   "Hari sells Mira a painting both of them believe is an original. It turns out to be a copy.",
+   [
+    "The contract is void",
+    "The contract stands"
+   ],
+   0,
+   "Both were mistaken about a fact essential to the sale, whether it was an original.",
+   3
+  ],
+  [
+   "Torts",
+   "A person can claim damages only if one of their legal rights is violated. Causing someone a loss without violating any legal right gives no claim.",
+   "Ramesh opens a tea stall next to Suresh’s. Customers prefer Ramesh’s tea, and Suresh’s income falls by half. Suresh sues Ramesh.",
+   [
+    "Suresh wins: he lost money because of Ramesh",
+    "Suresh loses: no legal right of his was violated"
+   ],
+   1,
+   "Fair competition violates no legal right, so the loss gives no claim. This is damnum sine injuria: harm without legal injury.",
+   2
+  ],
+  [
+   "Torts",
+   "Where a person’s legal right is violated, they can sue even if they suffered no money loss.",
+   "A polling officer wrongly refuses to let Anil vote. The candidate Anil supported wins anyway. Anil sues the officer.",
+   [
+    "Anil can sue: his right to vote was violated",
+    "Anil cannot sue: he lost nothing"
+   ],
+   0,
+   "The right to vote was violated, and that is enough to sue. This is injuria sine damno: legal injury without loss.",
+   2
+  ],
+  [
+   "Torts",
+   "If the injured person’s own carelessness contributed to the harm, the damages are reduced in proportion to their share of the fault.",
+   "A car going over the speed limit hits Mira, who was crossing against the red pedestrian signal while looking at her phone.",
+   [
+    "Mira gets full damages",
+    "Mira gets reduced damages",
+    "Mira gets nothing"
+   ],
+   1,
+   "Both were careless. Mira’s own carelessness reduces her damages but does not wipe them out.",
+   2
+  ],
+  [
+   "Torts",
+   "Defamation is publishing a false statement that harms someone’s reputation. Publishing means communicating it to someone other than the person defamed.",
+   "Kiran writes a sealed letter to Raju, falsely calling him a thief. Nobody except Raju reads it.",
+   [
+    "Kiran has defamed Raju",
+    "No defamation: nobody else read it"
+   ],
+   1,
+   "The statement was never communicated to a third person, so it was not published.",
+   2
+  ],
+  [
+   "Torts",
+   "Assault is an act that makes a person reasonably fear immediate violence.",
+   "Speaking on the phone from another city, Vikas tells Yash he will beat him up when he visits next month.",
+   [
+    "This is assault",
+    "This is not assault"
+   ],
+   1,
+   "A threat of violence a month away, from another city, cannot make anyone fear immediate violence.",
+   2
+  ],
+  [
+   "Torts",
+   "False imprisonment is completely restraining a person, without lawful justification, from leaving a place.",
+   "A shopkeeper suspects a customer of shoplifting and, without any evidence, locks her in the storeroom for an hour. She had taken nothing.",
+   [
+    "This is false imprisonment",
+    "The shopkeeper was protecting his shop"
+   ],
+   0,
+   "She was completely restrained with no lawful justification.",
+   1
+  ],
+  [
+   "Torts",
+   "False imprisonment is completely restraining a person, without lawful justification, from leaving a place.",
+   "The police close one road for a procession. Seema cannot use that road but can reach home by another one.",
+   [
+    "This is false imprisonment",
+    "This is not false imprisonment"
+   ],
+   1,
+   "The restraint was not complete. Seema was free to go another way.",
+   2
+  ],
+  [
+   "Torts",
+   "A person is not liable for harm caused by natural forces so extraordinary that no human foresight could have guarded against them.",
+   "A cyclone of a force never recorded before tears the roof off a well-built warehouse, and the roof injures a passer-by.",
+   [
+    "The warehouse owner is liable",
+    "The warehouse owner is not liable"
+   ],
+   1,
+   "The harm came from an extraordinary natural force no one could foresee. This is the defence of act of God.",
+   2
+  ],
+  [
+   "Torts",
+   "An employer is liable for wrongs an employee commits while doing the employer’s work, even if the employee does it for their own benefit.",
+   "During working hours, a bank cashier pockets money a customer hands over at his counter for deposit.",
+   [
+    "The bank is liable to the customer",
+    "Only the cashier is liable"
+   ],
+   0,
+   "Taking deposits at the counter was the cashier’s job, so the bank is liable for what he did while doing it.",
+   2
+  ],
+  [
+   "Contracts",
+   "Goods displayed with a price tag in a shop are only an invitation to make an offer. The customer makes the offer at the counter, and the shopkeeper may accept or refuse it.",
+   "By mistake, a shop tags a television at ₹5,000 instead of ₹50,000. Ankit takes it to the counter, and the shopkeeper refuses to sell it at that price.",
+   [
+    "The shopkeeper must sell it for ₹5,000",
+    "The shopkeeper may refuse"
+   ],
+   1,
+   "The price tag was only an invitation. Ankit made the offer, and the shopkeeper was free to refuse it.",
+   2
+  ],
+  [
+   "Contracts",
+   "An offer can be withdrawn at any time before it is accepted.",
+   "Leela offers to sell her car to Tom. Tom says he will think about it. Before he replies, Leela calls him and withdraws the offer. The next day Tom says he accepts.",
+   [
+    "There is a contract",
+    "There is no contract"
+   ],
+   1,
+   "Leela withdrew the offer before Tom accepted it, so there was nothing left to accept.",
+   1
+  ],
+  [
+   "Contracts",
+   "An acceptance must be absolute. A reply that changes the terms is a counter-offer, which rejects the original offer.",
+   "Aman offers to sell his phone to Bela for ₹10,000. Bela replies, “I’ll pay ₹8,000.” Aman refuses. Bela then says, “All right, ₹10,000.” Aman no longer wants to sell.",
+   [
+    "Aman must sell for ₹10,000",
+    "Aman is free not to sell"
+   ],
+   1,
+   "Bela’s counter-offer rejected the original offer. Her later “₹10,000” is a fresh offer, which Aman can refuse.",
+   2
+  ],
+  [
+   "Contracts",
+   "A contract is voidable if one party is in a position to dominate the other’s will and uses that position to gain an unfair advantage.",
+   "A spiritual guru persuades an elderly devotee who trusts him completely to sell him her house for a tenth of its value.",
+   [
+    "The sale is binding",
+    "The devotee can cancel the sale"
+   ],
+   1,
+   "The guru used his dominating position to gain an unfair advantage. This is undue influence.",
+   2
+  ],
+  [
+   "Contracts",
+   "A contract is voidable if one party’s consent was obtained by a deliberate false statement of fact.",
+   "Selling a used car, Harsh says it has never been in an accident, though he knows it was badly damaged in one. Neel buys it relying on what Harsh said.",
+   [
+    "Neel can cancel the contract",
+    "Neel is bound by the contract"
+   ],
+   0,
+   "Neel’s consent was obtained by a deliberate false statement. That is fraud.",
+   1
+  ],
+  [
+   "Contracts",
+   "Mere silence about facts is not fraud, unless the person had a duty to speak.",
+   "A horse seller says nothing about the horse’s weak eyesight. The buyer never asks about it.",
+   [
+    "This is fraud",
+    "This is not fraud"
+   ],
+   1,
+   "The seller was only silent and had no duty to speak, so it is not fraud.",
+   3
+  ],
+  [
+   "Contracts",
+   "An agreement by way of a bet is void.",
+   "Two friends bet ₹2,000 on an IPL match. The loser refuses to pay, and the winner sues.",
+   [
+    "The loser must pay",
+    "The bet cannot be enforced"
+   ],
+   1,
+   "A bet is a wagering agreement, which is void.",
+   1
+  ],
+  [
+   "Contracts",
+   "An agreement that stops a person from carrying on a lawful trade or profession is void. The exception: someone who sells the goodwill of a business may agree not to carry on a similar business within reasonable local limits.",
+   "Rajesh sells his bakery, with its goodwill, and agrees not to open another bakery in the same town for three years.",
+   [
+    "The agreement is valid",
+    "The agreement is void"
+   ],
+   0,
+   "This falls within the exception for a sale of goodwill, with reasonable local limits.",
+   3
+  ],
+  [
+   "Contracts",
+   "An agreement that stops a person from carrying on a lawful trade or profession is void, except when the goodwill of a business is sold.",
+   "An employee signs a promise never to work for any other company, anywhere, after leaving her job.",
+   [
+    "The promise is binding",
+    "The promise is void"
+   ],
+   1,
+   "It restrains her profession, and no sale of goodwill is involved.",
+   2
+  ],
+  [
+   "Contracts",
+   "A person who enjoys the benefit of something another person delivered, not meaning it as a gift, must pay for it.",
+   "A trader delivers a crate of mangoes to Bina’s house by mistake. Knowing they are not a gift, Bina eats them.",
+   [
+    "Bina must pay for the mangoes",
+    "Bina need not pay: she never ordered them"
+   ],
+   0,
+   "She enjoyed goods that were not a gift, so she must pay. This is a quasi-contract.",
+   2
+  ],
+  [
+   "Contracts",
+   "When an acceptance is posted, the contract is complete against the person who made the offer as soon as the letter is posted.",
+   "Asif offers by letter to sell his land to Bhavna. She posts her acceptance on Monday, and it reaches him on Thursday. On Tuesday, Asif sells the land to Chirag.",
+   [
+    "Asif broke his contract with Bhavna",
+    "Asif was free to sell to Chirag"
+   ],
+   0,
+   "The contract was complete against Asif on Monday, when Bhavna posted her acceptance.",
+   3
+  ],
+  [
+   "Contracts",
+   "Damages for breach of contract cover only loss that arises naturally from the breach, or loss both parties knew was likely when they made the contract.",
+   "A courier delays delivering a mill’s broken shaft for repair. The mill stays shut, but the courier was never told the mill had no spare shaft. The mill sues for its lost profits.",
+   [
+    "The courier must pay the lost profits",
+    "The courier need not pay the lost profits"
+   ],
+   1,
+   "The courier did not know the mill would shut, so the lost profits were not a loss both sides expected.",
+   3
+  ],
+  [
+   "Crime",
+   "Nothing is an offence if done by a person who, because of a mistake of fact made in good faith, believes they are bound by law to do it.",
+   "After a careful inquiry, a police officer arrests Zakir, honestly believing him to be a wanted criminal. Zakir is someone else.",
+   [
+    "The officer committed an offence",
+    "The officer committed no offence"
+   ],
+   1,
+   "He acted on a good-faith mistake of fact, believing the law required the arrest.",
+   2
+  ],
+  [
+   "Crime",
+   "Ignorance of the law is no excuse.",
+   "A foreign tourist carries a knife that is banned in India, not knowing it is banned.",
+   [
+    "The tourist has committed an offence",
+    "No offence: the tourist did not know the law"
+   ],
+   0,
+   "Not knowing the law is no excuse.",
+   1
+  ],
+  [
+   "Crime",
+   "The right of private defence does not allow causing more harm than is needed to protect yourself or your property.",
+   "A farmer sees a boy stealing mangoes from his orchard and shoots him dead.",
+   [
+    "The farmer acted in private defence",
+    "The farmer went far beyond private defence"
+   ],
+   1,
+   "Killing someone to protect a few mangoes is far more harm than was needed.",
+   1
+  ],
+  [
+   "Crime",
+   "A person abets an offence if they instigate another person to commit it.",
+   "Xavier repeatedly urges Yusuf to set fire to their neighbour’s car. Yusuf does it.",
+   [
+    "Xavier abetted the offence",
+    "Only Yusuf committed an offence"
+   ],
+   0,
+   "Xavier instigated the offence, so he abetted it.",
+   1
+  ],
+  [
+   "Crime",
+   "When several persons commit a criminal act to further the common intention of all, each is liable as if they had done the whole act alone.",
+   "Asha, Bunty and Chetan plan a robbery. Asha keeps watch outside while the other two rob the shop.",
+   [
+    "Asha is liable for the robbery",
+    "Asha is not liable: she never entered the shop"
+   ],
+   0,
+   "They shared a common intention, so Asha is liable as if she had robbed the shop herself.",
+   2
+  ],
+  [
+   "Crime",
+   "Intoxication is a defence only if it was caused without the person’s knowledge or against their will, and left them unable to know what they were doing.",
+   "Rohit’s friends secretly mix a strong drug into his drink. Not knowing what he is doing, he breaks a shop window.",
+   [
+    "Rohit has committed an offence",
+    "Rohit has committed no offence"
+   ],
+   1,
+   "He was intoxicated without his knowledge and did not know what he was doing.",
+   3
+  ],
+  [
+   "Crime",
+   "Intoxication is a defence only if it was caused without the person’s knowledge or against their will.",
+   "Rohit chooses to drink heavily at a party and then breaks a shop window.",
+   [
+    "Rohit has committed an offence",
+    "Rohit has committed no offence"
+   ],
+   0,
+   "He chose to get drunk, so the intoxication is no defence.",
+   2
+  ],
+  [
+   "Crime",
+   "Nothing that causes harm is an offence if done with the consent of an adult who agreed to risk that harm, unless it was intended to cause death or grievous hurt.",
+   "In a licensed boxing match, one boxer breaks the other’s nose with a fair punch.",
+   [
+    "This is an offence",
+    "This is not an offence"
+   ],
+   1,
+   "The boxers consented to the risk of injury, and no one intended death or grievous hurt.",
+   2
+  ],
+  [
+   "Crime",
+   "Extortion is intentionally putting a person in fear of injury to make them hand over property.",
+   "Zoya threatens to post false and shameful claims about Arun online unless he pays her ₹1 lakh. He pays.",
+   [
+    "Zoya committed extortion",
+    "Zoya committed no offence: Arun paid willingly"
+   ],
+   0,
+   "Arun paid because Zoya put him in fear of injury to his reputation.",
+   2
+  ],
+  [
+   "Crime",
+   "Kidnapping from lawful guardianship is taking a minor out of the keeping of their lawful guardian without the guardian’s consent. The minor’s own consent does not matter.",
+   "Rahul, 20, takes his 16-year-old girlfriend to another city. She agrees, but her parents do not know.",
+   [
+    "Rahul has kidnapped her",
+    "No kidnapping: she agreed"
+   ],
+   0,
+   "She is a minor, so only her guardians’ consent counts, and they did not consent.",
+   3
+  ],
+  [
+   "Crime",
+   "Criminal trespass is entering another person’s property with intent to commit an offence, or to intimidate, insult or annoy the person in possession.",
+   "A hiker loses the trail and wanders onto a private farm by mistake.",
+   [
+    "This is criminal trespass",
+    "This is not criminal trespass"
+   ],
+   1,
+   "The hiker had none of the intentions criminal trespass requires.",
+   2
+  ],
+  [
+   "Crime",
+   "Cheating is deceiving a person to dishonestly make them hand over property.",
+   "Pretending to be a government officer, Manoj collects “processing fees” from job seekers for jobs that do not exist.",
+   [
+    "Manoj is guilty of cheating",
+    "No cheating: the job seekers paid willingly"
+   ],
+   0,
+   "They paid only because Manoj deceived them.",
+   1
+  ],
+  [
+   "Crime",
+   "Nothing is an offence if it happens by accident, without criminal intention or knowledge, while doing a lawful act in a lawful way with proper care.",
+   "A woodcutter is chopping wood with proper care when the axe head flies off and kills a passer-by.",
+   [
+    "The woodcutter committed an offence",
+    "The woodcutter committed no offence"
+   ],
+   1,
+   "It was an accident during a lawful act done with proper care.",
+   2
+  ],
+  [
+   "Constitution",
+   "Equality before the law allows the State to treat groups differently only if the difference is real and connected to the purpose of the law.",
+   "A tax law charges lower rates of income tax to people who earn less.",
+   [
+    "The law violates equality",
+    "The law is valid"
+   ],
+   1,
+   "Income is a real difference, and it is connected to the purpose of an income tax.",
+   2
+  ],
+  [
+   "Constitution",
+   "Equality before the law allows the State to treat groups differently only if the difference is real and connected to the purpose of the law.",
+   "A State law says that only people with blue eyes may become government clerks.",
+   [
+    "The law violates equality",
+    "The law is valid"
+   ],
+   0,
+   "Eye colour has nothing to do with being a good clerk.",
+   1
+  ],
+  [
+   "Constitution",
+   "No person shall be convicted for an act that was not an offence under the law in force when it was done.",
+   "A law passed in 2025 makes selling a certain chemical a crime. The police prosecute Om for selling it in 2023.",
+   [
+    "Om can be convicted",
+    "Om cannot be convicted"
+   ],
+   1,
+   "Selling the chemical was not an offence when Om did it in 2023.",
+   1
+  ],
+  [
+   "Constitution",
+   "No person shall be prosecuted and punished for the same offence more than once.",
+   "Yamini is convicted of a theft and serves her sentence. The prosecution then charges her again for the same theft.",
+   [
+    "The second prosecution is barred",
+    "The second prosecution is allowed"
+   ],
+   0,
+   "She has already been prosecuted and punished for that offence. This is the protection against double jeopardy.",
+   1
+  ],
+  [
+   "Constitution",
+   "No person accused of an offence shall be compelled to be a witness against themselves.",
+   "The police threaten an accused man until he signs a confession.",
+   [
+    "His right was violated",
+    "No violation: he signed it"
+   ],
+   0,
+   "He was compelled to give evidence against himself.",
+   1
+  ],
+  [
+   "Constitution",
+   "Every citizen has the right to carry on any trade, subject to reasonable restrictions in the interests of the general public.",
+   "A city requires every food stall to hold a hygiene licence.",
+   [
+    "This violates the right to trade",
+    "This is a reasonable restriction"
+   ],
+   1,
+   "A hygiene rule protects public health, so it is a reasonable restriction.",
+   2
+  ],
+  [
+   "Constitution",
+   "The State shall provide free and compulsory education to all children from six to fourteen years of age.",
+   "A government school charges a ten-year-old a tuition fee.",
+   [
+    "The fee is allowed",
+    "The fee violates the right to education"
+   ],
+   1,
+   "Education for a ten-year-old must be free.",
+   1
+  ],
+  [
+   "Constitution",
+   "Habeas corpus is a writ that orders whoever is detaining a person to bring them before the court and justify the detention.",
+   "A man has been held at a police station for five days without being taken before a magistrate. His family wants him produced before the High Court. Which writ fits?",
+   [
+    "Habeas corpus",
+    "Mandamus"
+   ],
+   0,
+   "The family wants the detained man produced and the detention justified. That is exactly what habeas corpus does.",
+   2
+  ],
+  [
+   "Constitution",
+   "Freedom of religion is subject to public order, morality and health.",
+   "A group claims a religious right to hold a fire ritual in a crowded market. Fire officials say it would endanger people, and the State bans it there.",
+   [
+    "The ban violates freedom of religion",
+    "The ban is valid"
+   ],
+   1,
+   "The freedom is subject to public order and safety, which the ban protects.",
+   2
+  ],
+  [
+   "Constitution",
+   "Untouchability is abolished, and practising it in any form is forbidden.",
+   "A temple committee bars people of one caste from entering the temple.",
+   [
+    "This is forbidden",
+    "This is the committee’s choice"
+   ],
+   0,
+   "Barring people because of their caste is a form of untouchability.",
+   1
   ]
+ ],
+ "words": [
+  [
+   "implausible",
+   "The judge found the witness’s account implausible and set it aside.",
+   "Not believable",
+   "Very detailed",
+   "Said in secret",
+   "Proved in court"
+  ],
+  [
+   "ambiguous",
+   "The clause was ambiguous, so both parties read it differently.",
+   "Open to more than one meaning",
+   "Written in old language",
+   "Very short",
+   "Signed by mistake"
+  ],
+  [
+   "meticulous",
+   "She kept meticulous notes of every lecture she watched.",
+   "Very careful and precise",
+   "Messy",
+   "Copied from others",
+   "Short and rough"
+  ],
+  [
+   "candid",
+   "In a candid interview, the minister admitted the plan had failed.",
+   "Honest and direct",
+   "Rehearsed",
+   "Angry",
+   "Very long"
+  ],
+  [
+   "ephemeral",
+   "Fame on social media is often ephemeral.",
+   "Lasting a very short time",
+   "Hard to earn",
+   "Shared by many",
+   "Dangerous"
+  ],
+  [
+   "benevolent",
+   "A benevolent donor paid the fees of fifty students.",
+   "Kind and generous",
+   "Unknown",
+   "Wealthy",
+   "Strict"
+  ],
+  [
+   "obsolete",
+   "With digital records, the old filing system became obsolete.",
+   "No longer in use",
+   "More expensive",
+   "Very popular",
+   "Easy to learn"
+  ],
+  [
+   "pragmatic",
+   "Instead of arguing about ideals, she took a pragmatic approach.",
+   "Practical and realistic",
+   "Emotional",
+   "Slow and careful",
+   "Old-fashioned"
+  ],
+  [
+   "lucid",
+   "The professor gave a lucid explanation of a difficult judgment.",
+   "Clear and easy to understand",
+   "Long and boring",
+   "Funny",
+   "Incomplete"
+  ],
+  [
+   "frugal",
+   "Living on a small stipend, he learnt to be frugal.",
+   "Careful with money",
+   "Lonely",
+   "Hard-working",
+   "Unhappy"
+  ],
+  [
+   "diligent",
+   "A diligent student revises a little every day.",
+   "Hard-working and careful",
+   "Clever but lazy",
+   "Quiet",
+   "Forgetful"
+  ],
+  [
+   "reticent",
+   "The witness was reticent about what she had seen.",
+   "Unwilling to say much",
+   "Very sure",
+   "Excited",
+   "Confused"
+  ],
+  [
+   "inevitable",
+   "With no rain for months, a water shortage was inevitable.",
+   "Certain to happen",
+   "Unlikely",
+   "Easy to fix",
+   "Sudden"
+  ],
+  [
+   "arbitrary",
+   "The court struck down the rule as arbitrary.",
+   "Based on whim, not reason",
+   "Very old",
+   "Kind to the poor",
+   "Written clearly"
+  ],
+  [
+   "lenient",
+   "The judge was lenient because it was the boy’s first offence.",
+   "Not strict in punishing",
+   "Very angry",
+   "Unfair",
+   "Slow"
+  ],
+  [
+   "unanimous",
+   "The bench gave a unanimous verdict.",
+   "Agreed by everyone",
+   "Given in secret",
+   "Reached quickly",
+   "Disputed"
+  ],
+  [
+   "mitigate",
+   "Planting trees can mitigate the effects of heat.",
+   "Make less severe",
+   "Measure",
+   "Make worse",
+   "Hide"
+  ],
+  [
+   "exacerbate",
+   "Shouting will only exacerbate the quarrel.",
+   "Make worse",
+   "End",
+   "Explain",
+   "Record"
+  ],
+  [
+   "scrutinise",
+   "The auditors scrutinise every bill before paying it.",
+   "Examine closely",
+   "Sign quickly",
+   "Throw away",
+   "Copy"
+  ],
+  [
+   "ubiquitous",
+   "Mobile phones are now ubiquitous, even in small villages.",
+   "Found everywhere",
+   "Very costly",
+   "Rarely used",
+   "Banned"
+  ],
+  [
+   "tenacious",
+   "A tenacious lawyer, she fought the case for ten years.",
+   "Refusing to give up",
+   "Very rich",
+   "Easily tired",
+   "Well known"
+  ],
+  [
+   "verbose",
+   "The verbose report could have been half as long.",
+   "Using too many words",
+   "Full of errors",
+   "Very old",
+   "Badly printed"
+  ],
+  [
+   "concise",
+   "Write a concise answer of not more than fifty words.",
+   "Short and clear",
+   "Detailed and long",
+   "Written in pencil",
+   "Copied"
+  ],
+  [
+   "impartial",
+   "A judge must remain impartial between the parties.",
+   "Not taking sides",
+   "Strict",
+   "Silent",
+   "Quick"
+  ],
+  [
+   "prudent",
+   "It is prudent to keep some savings for emergencies.",
+   "Wise and careful",
+   "Expensive",
+   "Required by law",
+   "Risky"
+  ],
+  [
+   "resilient",
+   "The resilient town rebuilt itself within a year of the flood.",
+   "Able to recover quickly",
+   "Very small",
+   "Badly damaged",
+   "Proud"
+  ],
+  [
+   "detrimental",
+   "Too little sleep is detrimental to memory.",
+   "Harmful",
+   "Helpful",
+   "Unrelated",
+   "Necessary"
+  ],
+  [
+   "eloquent",
+   "His eloquent speech moved the whole hall.",
+   "Fluent and persuasive",
+   "Very loud",
+   "Very short",
+   "Hard to hear"
+  ],
+  [
+   "contemplate",
+   "She sat by the window to contemplate her next move.",
+   "Think about carefully",
+   "Forget",
+   "Announce",
+   "Hurry"
+  ],
+  [
+   "deter",
+   "Heavy fines are meant to deter people from littering.",
+   "Discourage",
+   "Encourage",
+   "Teach",
+   "Allow"
+  ],
+  [
+   "vindicate",
+   "The new evidence will vindicate the accused.",
+   "Clear of blame",
+   "Prove guilty",
+   "Arrest",
+   "Question"
+  ],
+  [
+   "clandestine",
+   "They held clandestine meetings at night.",
+   "Secret",
+   "Noisy",
+   "Official",
+   "Short"
+  ],
+  [
+   "affluent",
+   "The school is in an affluent part of the city.",
+   "Wealthy",
+   "Crowded",
+   "Polluted",
+   "Historic"
+  ],
+  [
+   "ostracise",
+   "The villagers threatened to ostracise anyone who broke the rule.",
+   "Exclude from a group",
+   "Fine",
+   "Praise",
+   "Arrest"
+  ],
+  [
+   "procrastinate",
+   "If you procrastinate now, the syllabus will pile up later.",
+   "Put off doing something",
+   "Work too hard",
+   "Study in a group",
+   "Revise quickly"
+  ],
+  [
+   "superfluous",
+   "Remove the superfluous words from the sentence.",
+   "More than needed",
+   "Spelt wrongly",
+   "Very important",
+   "Borrowed"
+  ],
+  [
+   "revoke",
+   "The authority may revoke a licence that was obtained by fraud.",
+   "Cancel officially",
+   "Renew",
+   "Issue",
+   "Print"
+  ],
+  [
+   "adjourn",
+   "The court will adjourn the hearing to next Monday.",
+   "Put off to a later time",
+   "End for good",
+   "Speed up",
+   "Open to the public"
+  ],
+  [
+   "acquit",
+   "The jury voted to acquit him of all charges.",
+   "Declare not guilty",
+   "Sentence",
+   "Question",
+   "Release on bail"
+  ],
+  [
+   "plausible",
+   "Her excuse for being late sounded plausible.",
+   "Seeming reasonable or likely",
+   "Rude",
+   "Silly",
+   "Rehearsed"
+  ],
+  [
+   "candour",
+   "I appreciate the candour of your feedback.",
+   "Honesty",
+   "Length",
+   "Politeness",
+   "Speed"
+  ],
+  [
+   "austere",
+   "The monk lived an austere life with no comforts.",
+   "Very simple and strict",
+   "Lonely",
+   "Busy",
+   "Happy"
+  ],
+  [
+   "placate",
+   "The manager offered a refund to placate the angry customer.",
+   "Calm and pacify",
+   "Punish",
+   "Ignore",
+   "Insult"
+  ],
+  [
+   "ambivalent",
+   "She felt ambivalent about moving to a new city.",
+   "Having mixed feelings",
+   "Very excited",
+   "Totally against",
+   "Afraid"
+  ],
+  [
+   "abate",
+   "The storm began to abate after midnight.",
+   "Become less intense",
+   "Grow stronger",
+   "Change direction",
+   "Begin suddenly"
+  ],
+  [
+   "admonish",
+   "The teacher had to admonish the class for talking during the test.",
+   "Warn or scold firmly",
+   "Praise warmly",
+   "Ignore",
+   "Reward"
+  ],
+  [
+   "adversary",
+   "In court, she treated her adversary with respect.",
+   "Opponent",
+   "Client",
+   "Witness",
+   "Judge"
+  ],
+  [
+   "alleviate",
+   "The medicine helped alleviate the pain.",
+   "Make less severe",
+   "Increase",
+   "Cause",
+   "Hide"
+  ],
+  [
+   "amicable",
+   "The two brothers reached an amicable settlement.",
+   "Friendly and peaceful",
+   "Expensive",
+   "Unfair",
+   "Delayed"
+  ],
+  [
+   "anomaly",
+   "A sudden drop in sales was an anomaly in an otherwise good year.",
+   "Something unusual",
+   "A pattern",
+   "A rule",
+   "A loss"
+  ],
+  [
+   "apathy",
+   "Voter apathy kept turnout low.",
+   "Lack of interest",
+   "Anger",
+   "Excitement",
+   "Fear"
+  ],
+  [
+   "arbitrate",
+   "A retired judge agreed to arbitrate the dispute.",
+   "Settle as a neutral judge",
+   "Start",
+   "Avoid",
+   "Report"
+  ],
+  [
+   "articulate",
+   "She is articulate and explains her views clearly.",
+   "Able to express ideas clearly",
+   "Shy",
+   "Loud",
+   "Forgetful"
+  ],
+  [
+   "audacious",
+   "It was an audacious plan to climb the mountain in winter.",
+   "Bold and daring",
+   "Careful",
+   "Boring",
+   "Cheap"
+  ],
+  [
+   "belligerent",
+   "The belligerent customer shouted at every staff member.",
+   "Hostile and aggressive",
+   "Polite",
+   "Confused",
+   "Tired"
+  ],
+  [
+   "bolster",
+   "The new evidence will bolster her claim.",
+   "Support or strengthen",
+   "Weaken",
+   "Delay",
+   "Replace"
+  ],
+  [
+   "brevity",
+   "The judge praised the brevity of the written argument.",
+   "Shortness",
+   "Length",
+   "Rudeness",
+   "Accuracy"
+  ],
+  [
+   "callous",
+   "His callous remark hurt the grieving family.",
+   "Unkind and uncaring",
+   "Funny",
+   "Careful",
+   "Honest"
+  ],
+  [
+   "cogent",
+   "The lawyer made a cogent argument that convinced the bench.",
+   "Clear and convincing",
+   "Weak",
+   "Emotional",
+   "Lengthy"
+  ],
+  [
+   "coherent",
+   "After the accident he was not coherent enough to answer questions.",
+   "Clear and logical",
+   "Injured",
+   "Angry",
+   "Silent"
+  ],
+  [
+   "collusion",
+   "The two companies were fined for collusion in fixing prices.",
+   "Secret cooperation to cheat",
+   "Fair competition",
+   "A merger",
+   "A lawsuit"
+  ],
+  [
+   "complacent",
+   "After topping the mock test, he grew complacent and stopped revising.",
+   "Too satisfied to keep trying",
+   "Anxious",
+   "Hard-working",
+   "Unwell"
+  ],
+  [
+   "condone",
+   "The school will not condone cheating of any kind.",
+   "Accept or overlook",
+   "Punish",
+   "Detect",
+   "Report"
+  ],
+  [
+   "conjecture",
+   "Without evidence, his theory was mere conjecture.",
+   "A guess",
+   "A proven fact",
+   "A law",
+   "A record"
+  ],
+  [
+   "conspicuous",
+   "She wore a conspicuous red hat so we could find her.",
+   "Easy to notice",
+   "Hidden",
+   "Cheap",
+   "Old"
+  ],
+  [
+   "corroborate",
+   "A second witness was able to corroborate her story.",
+   "Confirm",
+   "Deny",
+   "Invent",
+   "Forget"
+  ],
+  [
+   "culpable",
+   "The inquiry found the manager culpable for the losses.",
+   "Deserving blame",
+   "Innocent",
+   "Unaware",
+   "Absent"
+  ],
+  [
+   "cursory",
+   "He gave the contract only a cursory glance before signing.",
+   "Quick and not thorough",
+   "Careful",
+   "Angry",
+   "Final"
+  ],
+  [
+   "curtail",
+   "The new rules curtail the powers of the committee.",
+   "Reduce or limit",
+   "Expand",
+   "Explain",
+   "Copy"
+  ],
+  [
+   "debilitate",
+   "A long illness can debilitate even a strong athlete.",
+   "Weaken",
+   "Cure",
+   "Train",
+   "Excite"
+  ],
+  [
+   "decorum",
+   "Lawyers must maintain decorum in the courtroom.",
+   "Proper behaviour",
+   "Silence",
+   "Speed",
+   "Dress"
+  ],
+  [
+   "deference",
+   "Out of deference to the elders, he waited before speaking.",
+   "Respect",
+   "Fear",
+   "Anger",
+   "Doubt"
+  ],
+  [
+   "deplete",
+   "Heavy use can deplete groundwater within a few years.",
+   "Use up",
+   "Refill",
+   "Clean",
+   "Measure"
+  ],
+  [
+   "derogatory",
+   "The court struck out the derogatory remarks from the record.",
+   "Insulting",
+   "Helpful",
+   "Accurate",
+   "Repeated"
+  ],
+  [
+   "deviate",
+   "The pilot had to deviate from the planned route because of the storm.",
+   "Turn away from",
+   "Follow",
+   "Shorten",
+   "Announce"
+  ],
+  [
+   "discern",
+   "It was hard to discern the truth from the conflicting accounts.",
+   "Make out or recognise",
+   "Hide",
+   "Ignore",
+   "Create"
+  ],
+  [
+   "discrepancy",
+   "The auditor found a discrepancy between the two accounts.",
+   "A difference that should not exist",
+   "An agreement",
+   "A signature",
+   "A total"
+  ],
+  [
+   "disparity",
+   "There is a wide disparity between rich and poor districts.",
+   "A great difference",
+   "A link",
+   "A similarity",
+   "A border"
+  ],
+  [
+   "dissent",
+   "Two judges wrote a dissent from the majority judgment.",
+   "Disagreement",
+   "Approval",
+   "Summary",
+   "Appeal"
+  ],
+  [
+   "divulge",
+   "The doctor refused to divulge any details of her patient.",
+   "Reveal",
+   "Hide",
+   "Change",
+   "Forget"
+  ],
+  [
+   "dubious",
+   "He made a dubious claim that he had never been there.",
+   "Doubtful",
+   "Certain",
+   "Proven",
+   "Brave"
+  ],
+  [
+   "egregious",
+   "Copying the whole essay was an egregious act of plagiarism.",
+   "Shockingly bad",
+   "Minor",
+   "Clever",
+   "Common"
+  ],
+  [
+   "elicit",
+   "The lawyer’s questions were meant to elicit the truth.",
+   "Draw out",
+   "Hide",
+   "Change",
+   "Prevent"
+  ],
+  [
+   "elusive",
+   "Success remained elusive despite years of effort.",
+   "Hard to achieve or catch",
+   "Easy",
+   "Certain",
+   "Small"
+  ],
+  [
+   "embellish",
+   "He tends to embellish his stories to make them exciting.",
+   "Add exaggerated details",
+   "Shorten",
+   "Forget",
+   "Prove"
+  ],
+  [
+   "emulate",
+   "Young players try to emulate their heroes.",
+   "Copy to equal or match",
+   "Criticise",
+   "Avoid",
+   "Defeat"
+  ],
+  [
+   "endorse",
+   "The committee voted to endorse the proposal.",
+   "Support or approve",
+   "Reject",
+   "Delay",
+   "Discuss"
+  ],
+  [
+   "equitable",
+   "The court ordered an equitable division of the property.",
+   "Fair and just",
+   "Equal in size",
+   "Quick",
+   "Secret"
+  ],
+  [
+   "erroneous",
+   "The newspaper corrected its erroneous report.",
+   "Wrong",
+   "Late",
+   "Long",
+   "Popular"
+  ],
+  [
+   "exonerate",
+   "The DNA evidence helped exonerate the prisoner.",
+   "Clear of blame",
+   "Convict",
+   "Release on bail",
+   "Question"
+  ],
+  [
+   "expedite",
+   "The court agreed to expedite the hearing of the urgent case.",
+   "Speed up",
+   "Postpone",
+   "Cancel",
+   "Publish"
+  ],
+  [
+   "explicit",
+   "The rules give explicit instructions on what to carry.",
+   "Clearly stated",
+   "Hinted",
+   "Secret",
+   "Optional"
+  ],
+  [
+   "extol",
+   "Critics extol the novel as a modern classic.",
+   "Praise highly",
+   "Criticise",
+   "Summarise",
+   "Translate"
+  ],
+  [
+   "fallacy",
+   "It is a fallacy that money alone brings happiness.",
+   "A mistaken belief",
+   "A proven truth",
+   "A saying",
+   "A rule"
+  ],
+  [
+   "feasible",
+   "Building the bridge in six months is not feasible.",
+   "Possible to do",
+   "Costly",
+   "Legal",
+   "Popular"
+  ],
+  [
+   "fortuitous",
+   "Their meeting at the station was fortuitous.",
+   "Happening by chance",
+   "Planned",
+   "Unlucky",
+   "Brief"
+  ],
+  [
+   "futile",
+   "Further argument was futile once the decision was made.",
+   "Pointless",
+   "Necessary",
+   "Loud",
+   "Helpful"
+  ],
+  [
+   "gratuitous",
+   "The film was criticised for gratuitous violence.",
+   "Without good reason",
+   "Realistic",
+   "Brief",
+   "Legal"
+  ],
+  [
+   "hamper",
+   "Heavy rain may hamper the rescue work.",
+   "Hinder",
+   "Help",
+   "Finish",
+   "Start"
+  ],
+  [
+   "impede",
+   "Fallen trees impede traffic on the highway.",
+   "Block or slow down",
+   "Guide",
+   "Speed up",
+   "Count"
+  ],
+  [
+   "imminent",
+   "Dark clouds showed that rain was imminent.",
+   "About to happen",
+   "Unlikely",
+   "Over",
+   "Light"
+  ],
+  [
+   "impetuous",
+   "An impetuous decision made in anger is often regretted.",
+   "Done without thinking",
+   "Wise",
+   "Slow",
+   "Fair"
+  ],
+  [
+   "incessant",
+   "The incessant noise from the construction kept us awake.",
+   "Never stopping",
+   "Soft",
+   "Rare",
+   "Pleasant"
+  ],
+  [
+   "incongruous",
+   "A swimming pool looked incongruous in the middle of the desert.",
+   "Out of place",
+   "Beautiful",
+   "Expected",
+   "Natural"
+  ],
+  [
+   "indigenous",
+   "The forest is home to many indigenous communities.",
+   "Native to a place",
+   "Foreign",
+   "Wealthy",
+   "Ancient"
+  ],
+  [
+   "indolent",
+   "The indolent clerk left every file unfinished.",
+   "Lazy",
+   "Busy",
+   "Clever",
+   "Honest"
+  ],
+  [
+   "inherent",
+   "There is an inherent risk in every surgery.",
+   "Built in; natural",
+   "Avoidable",
+   "Small",
+   "Hidden"
+  ],
+  [
+   "innocuous",
+   "The question seemed innocuous but led to a heated debate.",
+   "Harmless",
+   "Rude",
+   "Clever",
+   "Difficult"
+  ],
+  [
+   "intrepid",
+   "The intrepid explorer crossed the desert alone.",
+   "Fearless",
+   "Lost",
+   "Tired",
+   "Careless"
+  ],
+  [
+   "jeopardise",
+   "Lying on the form could jeopardise your application.",
+   "Put at risk",
+   "Improve",
+   "Complete",
+   "Speed up"
+  ],
+  [
+   "judicious",
+   "With judicious use of time, she finished the whole syllabus.",
+   "Wise and sensible",
+   "Careless",
+   "Hurried",
+   "Strict"
+  ],
+  [
+   "laudable",
+   "Her laudable efforts helped hundreds of children.",
+   "Deserving praise",
+   "Pointless",
+   "Selfish",
+   "Secret"
+  ],
+  [
+   "lethargic",
+   "The heat made everyone feel lethargic.",
+   "Sluggish and tired",
+   "Energetic",
+   "Angry",
+   "Thirsty"
+  ],
+  [
+   "magnanimous",
+   "The champion was magnanimous in victory and praised her rival.",
+   "Generous and forgiving",
+   "Proud",
+   "Rude",
+   "Silent"
+  ],
+  [
+   "malicious",
+   "The court found the complaint was filed with malicious intent.",
+   "Meaning to harm",
+   "Kind",
+   "Careless",
+   "Honest"
+  ],
+  [
+   "mandatory",
+   "Wearing a helmet is mandatory for two-wheeler riders.",
+   "Required by rule",
+   "Optional",
+   "Banned",
+   "Rare"
+  ],
+  [
+   "nonchalant",
+   "He was nonchalant about the result, as if it did not matter.",
+   "Calm and unconcerned",
+   "Worried",
+   "Excited",
+   "Angry"
+  ],
+  [
+   "notorious",
+   "The area was notorious for pickpockets.",
+   "Famous for something bad",
+   "Free of crime",
+   "Crowded",
+   "Quiet"
+  ],
+  [
+   "novice",
+   "As a novice, he made several beginner’s mistakes.",
+   "Beginner",
+   "Expert",
+   "Judge",
+   "Teacher"
+  ],
+  [
+   "obstinate",
+   "The obstinate child refused to eat anything green.",
+   "Stubborn",
+   "Hungry",
+   "Polite",
+   "Sleepy"
+  ],
+  [
+   "ominous",
+   "The ominous silence before the verdict made everyone nervous.",
+   "Suggesting something bad",
+   "Pleasant",
+   "Short",
+   "Loud"
+  ],
+  [
+   "onerous",
+   "The contract placed onerous duties on the tenant.",
+   "Heavy and burdensome",
+   "Light",
+   "Fair",
+   "Unclear"
+  ],
+  [
+   "palpable",
+   "The tension in the courtroom was palpable.",
+   "So strong it could be felt",
+   "Hidden",
+   "Mild",
+   "Fake"
+  ],
+  [
+   "paramount",
+   "The safety of passengers is paramount.",
+   "Most important",
+   "Optional",
+   "Costly",
+   "Doubtful"
+  ],
+  [
+   "perfunctory",
+   "The guard gave our bags a perfunctory check.",
+   "Done with little care",
+   "Thorough",
+   "Rude",
+   "Slow"
+  ],
+  [
+   "pertinent",
+   "Please ask only questions pertinent to the case.",
+   "Relevant",
+   "Personal",
+   "Difficult",
+   "Long"
+  ],
+  [
+   "perjury",
+   "The witness was charged with perjury after lying under oath.",
+   "Lying in court under oath",
+   "Bribery",
+   "Theft",
+   "Contempt"
+  ],
+  [
+   "plethora",
+   "The library offers a plethora of books on law.",
+   "A large amount",
+   "A shortage",
+   "A list",
+   "A few"
+  ],
+  [
+   "precarious",
+   "The climber was in a precarious position on the ledge.",
+   "Dangerously unstable",
+   "Comfortable",
+   "Famous",
+   "Hidden"
+  ],
+  [
+   "precedent",
+   "The judgment set a precedent for similar cases.",
+   "An earlier decision used as a guide",
+   "A punishment",
+   "A rule of grammar",
+   "A fee"
+  ],
+  [
+   "preclude",
+   "A prior conviction may preclude him from contesting elections.",
+   "Prevent",
+   "Allow",
+   "Require",
+   "Encourage"
+  ],
+  [
+   "prerogative",
+   "Granting a pardon is the President’s prerogative.",
+   "A special right or power",
+   "A duty",
+   "A mistake",
+   "A ceremony"
+  ],
+  [
+   "proficient",
+   "She is proficient in three languages.",
+   "Skilled",
+   "Interested",
+   "Weak",
+   "New"
+  ],
+  [
+   "prolific",
+   "A prolific writer, he published forty books.",
+   "Producing a lot",
+   "Famous",
+   "Careful",
+   "Rich"
+  ],
+  [
+   "quell",
+   "Extra police were sent to quell the riot.",
+   "Put an end to",
+   "Start",
+   "Report",
+   "Join"
+  ],
+  [
+   "rampant",
+   "Corruption was rampant in the old department.",
+   "Widespread and uncontrolled",
+   "Rare",
+   "Hidden",
+   "Punished"
+  ],
+  [
+   "rebuke",
+   "The judge issued a sharp rebuke to the lawyer for interrupting.",
+   "Sharp criticism",
+   "Praise",
+   "Question",
+   "Apology"
+  ],
+  [
+   "recalcitrant",
+   "The recalcitrant witness refused to answer any question.",
+   "Refusing to obey",
+   "Helpful",
+   "Nervous",
+   "Truthful"
+  ],
+  [
+   "rectify",
+   "The bank promised to rectify the error in my statement.",
+   "Correct",
+   "Repeat",
+   "Explain",
+   "Hide"
+  ],
+  [
+   "redundant",
+   "Remove the redundant words from your answer.",
+   "Not needed",
+   "Spelt wrongly",
+   "Important",
+   "Difficult"
+  ],
+  [
+   "refute",
+   "The defence produced documents to refute the charge.",
+   "Prove wrong",
+   "Support",
+   "Repeat",
+   "Read"
+  ],
+  [
+   "relinquish",
+   "He agreed to relinquish his claim to the property.",
+   "Give up",
+   "Strengthen",
+   "Register",
+   "Sell"
+  ],
+  [
+   "repudiate",
+   "She chose to repudiate the contract after discovering the fraud.",
+   "Reject",
+   "Sign",
+   "Renew",
+   "Copy"
+  ],
+  [
+   "rescind",
+   "The government decided to rescind the order after protests.",
+   "Cancel",
+   "Issue",
+   "Enforce",
+   "Print"
+  ],
+  [
+   "scrupulous",
+   "A scrupulous accountant checks every figure twice.",
+   "Very careful and honest",
+   "Careless",
+   "Fast",
+   "Greedy"
+  ],
+  [
+   "sporadic",
+   "There were sporadic showers through the day.",
+   "Happening now and then",
+   "Constant",
+   "Heavy",
+   "Expected"
+  ],
+  [
+   "stringent",
+   "The exam has stringent rules against carrying phones.",
+   "Strict",
+   "Relaxed",
+   "Unclear",
+   "New"
+  ],
+  [
+   "substantiate",
+   "You must substantiate your claim with documents.",
+   "Prove with evidence",
+   "Withdraw",
+   "Exaggerate",
+   "Repeat"
+  ],
+  [
+   "succinct",
+   "Give a succinct summary of the passage.",
+   "Brief and clear",
+   "Detailed",
+   "Confusing",
+   "Personal"
+  ],
+  [
+   "surreptitious",
+   "He took a surreptitious look at his phone during the meeting.",
+   "Secret",
+   "Long",
+   "Angry",
+   "Proud"
+  ],
+  [
+   "tacit",
+   "By staying silent, he gave his tacit approval.",
+   "Understood without being said",
+   "Loud",
+   "Written",
+   "Unwilling"
+  ],
+  [
+   "tangible",
+   "The scheme produced tangible results within a year.",
+   "Real and measurable",
+   "Imaginary",
+   "Small",
+   "Delayed"
+  ],
+  [
+   "tedious",
+   "Copying the notes by hand was tedious.",
+   "Long and boring",
+   "Exciting",
+   "Quick",
+   "Useful"
+  ],
+  [
+   "transient",
+   "Most of the town’s population is transient.",
+   "Staying only a short time",
+   "Permanent",
+   "Wealthy",
+   "Young"
+  ],
+  [
+   "trivial",
+   "Don’t waste time on trivial details.",
+   "Unimportant",
+   "Essential",
+   "Difficult",
+   "Hidden"
+  ],
+  [
+   "unprecedented",
+   "The flood caused unprecedented damage to the city.",
+   "Never seen before",
+   "Expected",
+   "Minor",
+   "Repeated"
+  ],
+  [
+   "venerate",
+   "Many people venerate the old saint.",
+   "Deeply respect",
+   "Fear",
+   "Ignore",
+   "Mock"
+  ],
+  [
+   "vigilant",
+   "Stay vigilant about suspicious messages asking for your password.",
+   "Watchful",
+   "Relaxed",
+   "Curious",
+   "Afraid"
+  ],
+  [
+   "volatile",
+   "Prices in the market were volatile all week.",
+   "Changing quickly and unpredictably",
+   "Stable",
+   "High",
+   "Low"
+  ],
+  [
+   "waive",
+   "The college agreed to waive the late fee.",
+   "Not insist on",
+   "Double",
+   "Collect",
+   "Announce"
+  ],
+  [
+   "wary",
+   "Be wary of offers that sound too good to be true.",
+   "Cautious",
+   "Excited",
+   "Grateful",
+   "Certain"
+  ],
+  [
+   "zealous",
+   "The zealous volunteer worked twelve hours a day.",
+   "Very enthusiastic",
+   "Lazy",
+   "Paid",
+   "New"
+  ]
+ ]
 }
