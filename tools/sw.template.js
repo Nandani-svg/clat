@@ -1,5 +1,5 @@
 // Keeps the board's own files on the device so it opens without a connection.
-// Account data (/api) is never cached; other sites (fonts) are left to the browser.
+// Account data (/api) and Vercel's analytics (/_vercel) are never touched; other sites (fonts) are left to the browser.
 const CACHE = 'clat-/*VERSION*/';
 const CORE = ['/', '/app.js', '/manifest.webmanifest', '/icons/favicon.svg', '/icons/icon-192.png'];
 self.addEventListener('install', e => {
@@ -10,7 +10,7 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
+  if (req.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/api/') || url.pathname.startsWith('/_vercel/')) return;
   // Network first, so updates show straight away; fall back to the saved copy when offline.
   e.respondWith(fetch(req).then(res => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(url.pathname === '/index.html' ? '/' : req, copy)); }
