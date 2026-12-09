@@ -239,7 +239,7 @@ const pad=n=>String(n).padStart(2,'0');
 const LET='ABCD';
 const rec={
   all(){try{const o=JSON.parse(localStorage.getItem('clat-games'));return o&&typeof o==='object'?o:{}}catch(e){return{}}},
-  get(k){return +this.all()[k]||0},
+  get(k){const v=+this.all()[k];return Number.isFinite(v)&&v>0?Math.min(Math.floor(v),1e6):0},
   put(k,v){const o=this.all();o[k]=v;try{localStorage.setItem('clat-games',JSON.stringify(o))}catch(e){}},
   best(k,v){if(v<=this.get(k))return false;this.put(k,v);return true},
 };
@@ -263,12 +263,14 @@ const sfx={on:rec.all().sound===1,ctx:null,
 };
 // Questions you haven't seen come first; once a pool is used up, it starts over.
 const fresh=(key,pool,id)=>{
-  let seen=new Set(rec.all()[key]||[]);
+  let seen=new Set(seenOf(key));
   if(pool.every(x=>seen.has(id(x)))){const ids=new Set(pool.map(id));seen=new Set([...seen].filter(i=>!ids.has(i)));rec.put(key,[...seen])}
   return[...shuffle(pool.filter(x=>!seen.has(id(x)))),...shuffle(pool.filter(x=>seen.has(id(x))))];
 };
-const markSeen=(key,v)=>{const a=rec.all()[key]||[];if(!a.includes(v)){a.push(v);rec.put(key,a)}};
+const seenOf=k=>{const a=rec.all()[k];return Array.isArray(a)?a.slice(-500):[]};
+const markSeen=(key,v)=>{const a=seenOf(key);if(!a.includes(v)){a.push(v);rec.put(key,a)}};
 const AREAS=['All',...new Set(GM.cases.map(c=>c[0]))];
+const oarea=()=>{const a=rec.all().oarea;return AREAS.includes(a)?a:'All'};
 const RIVALS=[
   {name:'S. Mehra',title:'Junior Counsel',level:'Easy',acc:.55,min:5500,max:9000},
   {name:'V. Kapoor',title:'Senior Counsel',level:'Medium',acc:.72,min:4000,max:7000},
@@ -291,7 +293,7 @@ const game={mode:null,timers:[],me:'You',
 <div class="glist">
 <article class="gentry"><p class="gno">No. 1 <span>Legal reasoning</span></p><h3>Objection!</h3>
 <p>Ten cases, each with a principle and a set of facts. Rule on each before the clock runs out. Three wrong rulings end the hearing.</p>
-<div class="areas" role="group" aria-label="Choose the cases">${AREAS.map(a=>`<button type="button" data-act="area" data-a="${a}" aria-pressed="${a===(rec.all().oarea||'All')}">${a==='All'?'All areas':a}</button>`).join('')}</div>
+<div class="areas" role="group" aria-label="Choose the cases">${AREAS.map(a=>`<button type="button" data-act="area" data-a="${a}" aria-pressed="${a===oarea()}">${a==='All'?'All areas':a}</button>`).join('')}</div>
 <p class="gcount">${GM.cases.length} cases in the bank</p>
 <div class="gfoot"><span class="grec">${ob?`Best score <b>${ob}</b>`:'Not played yet'}</span><button class="gbtn" type="button" data-act="obj">Begin hearing <span aria-hidden="true">→</span></button></div></article>
 <article class="gentry"><p class="gno">No. 2 <span>Vocabulary</span></p><h3>Vocab Duel</h3>
@@ -304,9 +306,9 @@ const game={mode:null,timers:[],me:'You',
   // ---------- Objection! ----------
   obj(){
     this.stop();this.mode='obj';
-    const area=rec.all().oarea||'All',pool=GM.cases.filter(c=>area==='All'||c[0]===area);
+    const area=oarea(),pool=GM.cases.filter(c=>area==='All'||c[0]===area);
     const order=fresh('os',pool,c=>GM.cases.indexOf(c)),list=[];
-    const seen=new Set(rec.all().os||[]),unseen=order.filter(c=>!seen.has(GM.cases.indexOf(c)));
+    const seen=new Set(seenOf('os')),unseen=order.filter(c=>!seen.has(GM.cases.indexOf(c)));
     for(const[l,n]of[[1,4],[2,4],[3,2]])list.push(...unseen.filter(c=>c[6]===l).slice(0,n));
     for(const c of[...unseen,...order])if(list.length<10&&!list.includes(c))list.push(c);
     // Easy to hard, but every unseen case comes before any repeat.
