@@ -1,6 +1,6 @@
 // Keeps the board's own files on the device so it opens without a connection.
 // Account data (/api) and Vercel's analytics (/_vercel) are never touched; other sites (fonts) are left to the browser.
-const CACHE = 'clat-7afac37ef2e3';
+const CACHE = 'clat-8061486ad9b8';
 const CORE = ['/', '/app.js', '/manifest.webmanifest', '/icons/favicon.svg', '/icons/icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

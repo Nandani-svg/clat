@@ -6,6 +6,7 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pad=n=>String(n).padStart(2,'0');
 const LET='ABCD';
+const fmtScore=x=>(x<0?'−':'')+String(Math.round(Math.abs(x)*100)/100);
 const rec={
   all(){try{const o=JSON.parse(localStorage.getItem('clat-games'));return o&&typeof o==='object'?o:{}}catch(e){return{}}},
   get(k){const v=+this.all()[k];return Number.isFinite(v)&&v>0?Math.min(Math.floor(v),1e6):0},
@@ -58,7 +59,7 @@ const game={mode:null,timers:[],me:'You',
   bar(title,meta){return `<div class="gbar"><button class="gback" type="button" data-act="home">${ico('arrow-left-bold')}<span>Games</span></button><span class="gbt">${title}</span><span class="gbm">${meta}</span></div>`},
   home(){
     this.stop();const ob=rec.get('obj'),w=rec.get('dw'),l=rec.get('dl');
-    this.set('home',`<header class="gmhead"><div><p class="eyebrow">Practice chambers</p><h2 id="gmh">Courtroom games</h2><p class="lede">Two short exercises for the skills the paper tests. Each takes about three minutes and works offline.</p></div>${this.sfxBtn()}</header>
+    this.set('home',`<header class="gmhead"><div><p class="eyebrow">Practice chambers</p><h2 id="gmh">Courtroom games</h2><p class="lede">Three short exercises for the skills the paper tests. Each takes about three minutes and works offline.</p></div>${this.sfxBtn()}</header>
 <div class="glist">
 <article class="gentry"><p class="gno">No. 1 <span>Legal reasoning</span></p><h3>Objection!</h3>
 <p>Ten cases, each with a principle and a set of facts. Rule on each before the clock runs out. Three wrong rulings end the hearing.</p>
@@ -70,6 +71,10 @@ const game={mode:null,timers:[],me:'You',
 <p class="gcount">${GM.words.length} words in the bank</p>
 <div class="gfoot"><span class="grec">${w||l?`Record <b>${w}–${l}</b>`:'Choose opposing counsel'}</span></div>
 <div class="opp" role="group" aria-label="Choose opposing counsel">${RIVALS.map((r,i)=>`<button type="button" data-act="duel" data-r="${i}"><span class="on">${r.name}</span><span class="ot">${r.title}</span><span class="ol">${r.level}</span></button>`).join('')}</div></article>
+<article class="gentry"><p class="gno">No. 3 <span>CLAT format</span></p><h3>Passages</h3>
+<p>Read a CLAT-style passage and answer its questions, 70 seconds each. Marked like the paper: +1 right, −0.25 wrong, 0 if time runs out.</p>
+<p class="gcount">${GM.passages.length} passages in the bank</p>
+<div class="gfoot"><span class="grec">${rec.get('pdone')?`Passages done <b>${rec.get('pdone')}</b>`:'Not played yet'}</span><button class="gact" type="button" data-act="psg">Start a passage <span aria-hidden="true">→</span></button></div></article>
 </div>`);
   },
   // ---------- Objection! ----------
@@ -218,6 +223,68 @@ const game={mode:null,timers:[],me:'You',
     this.say(`${head}. ${d.me} to ${d.foe}. ${d.right} words correct.`);
     this.el().querySelector('.gact').focus();
   },
+  // ---------- Passage practice: 70 seconds a question, CLAT marking ----------
+  psg(){
+    this.stop();this.mode='psg';
+    const pick=fresh('ps',GM.passages,x=>x.id)[0];markSeen('ps',pick.id);
+    this.p={P:pick,i:0,score:0,right:0,wrong:0,skip:0,times:[],log:[]};
+    this.set('play-psg',`${this.bar('Passage practice','<span id="pqn"></span>')}
+<div class="pgrid">
+<article class="passage" id="ptext" tabindex="0" aria-labelledby="ptitle"><p class="parea">${esc(pick.area)}</p><h3 id="ptitle">${esc(pick.title)}</h3>${pick.text.map(t=>`<p>${esc(t)}</p>`).join('')}</article>
+<div class="pq" id="pq">
+<div class="pclockrow"><div class="clock" id="pclock"><i id="pclocki"></i></div><span class="psecs" id="psecs"></span></div>
+<div class="pscore"><span>Score <b id="pscore">0</b></span><span>+1 right, −0.25 wrong, 0 if time runs out</span></div>
+<p class="pquestion" id="pquestion"></p>
+<div class="choices" id="popts" role="group" aria-label="Options"></div>
+<div class="note" id="pwhy" hidden></div>
+<div class="gnext" id="pnext" hidden><button class="gact" type="button" data-act="pnext"></button></div>
+</div></div>`);
+    this.pDraw();
+  },
+  pDraw(){
+    this.clearT();const p=this.p,q=p.P.qs[p.i];
+    $('pqn').textContent=`Question ${p.i+1} of ${p.P.qs.length}`;
+    $('pquestion').textContent=q[0];
+    $('popts').innerHTML=q[1].map((v,k)=>`<button type="button" class="choice" data-act="pa" data-k="${k}"><span class="cl">${LET[k]}</span><span class="ct">${esc(v)}</span><span class="cm" aria-hidden="true"></span></button>`).join('');
+    $('pwhy').hidden=true;$('pnext').hidden=true;
+    if(p.i)sfx.play('turn');
+    const ck=$('pclock'),f=$('pclocki');ck.classList.remove('late');f.classList.remove('run','held');void f.offsetWidth;f.style.animationDuration='70s';f.classList.add('run');
+    p.t0=performance.now();p.open=true;
+    const tick=()=>{if(!p.open)return;const left=Math.max(0,Math.ceil(70-(performance.now()-p.t0)/1000));$('psecs').textContent=left+'s';if(left<=10)ck.classList.add('late');if(left>0)this.later(tick,250)};tick();
+    this.later(()=>{if(p.open)this.pAnswer(-1)},70000);
+    const pq=$('pq');pq.classList.remove('turn');void pq.offsetWidth;pq.classList.add('turn');
+    this.say(`Question ${p.i+1} of ${p.P.qs.length}. ${q[0]}`);
+  },
+  pAnswer(k){
+    const p=this.p,q=p.P.qs[p.i];if(!p.open)return;p.open=false;
+    $('pclocki').classList.add('held');$('psecs').textContent='';
+    const secs=Math.min(70,Math.round((performance.now()-p.t0)/1000));p.times.push(secs);
+    const ok=k===q[2],skip=k<0;
+    for(const b of $('popts').querySelectorAll('button')){const kk=+b.dataset.k;b.disabled=true;if(kk===q[2])b.classList.add('ok');else if(kk===k)b.classList.add('no')}
+    if(ok){p.right++;p.score+=1;sfx.play('right')}else if(skip){p.skip++;sfx.play('wrong')}else{p.wrong++;p.score-=.25;sfx.play('wrong')}
+    p.log.push([q,ok,skip]);
+    $('pscore').textContent=fmtScore(p.score);
+    $('pwhy').innerHTML=`<p class="dlab">${ok?'Correct, +1':skip?'Time up, 0':'Incorrect, −0.25'}</p><p>${esc(q[3])}</p>`;$('pwhy').hidden=false;
+    const last=p.i===p.P.qs.length-1,nb=$('pnext');nb.hidden=false;nb.querySelector('button').innerHTML=(last?'See your result':'Next question')+' <span aria-hidden="true">→</span>';
+    this.say(`${ok?'Correct, plus 1':skip?'Time up, 0':'Incorrect, minus 0.25'}. ${q[3]}`);
+    this.later(()=>nb.querySelector('button').focus({preventScroll:true}),300);
+  },
+  pNext(){const p=this.p;if(p.i===p.P.qs.length-1)return this.pEnd();p.i++;this.pDraw();$('pq').scrollIntoView({block:'nearest'})},
+  pEnd(){
+    const p=this.p;this.stop();this.mode='end';
+    const n=p.P.qs.length,avg=Math.round(p.times.reduce((a,b)=>a+b,0)/n);
+    rec.put('pdone',rec.get('pdone')+1);
+    const rows=p.log.map(([q,ok,skip],i)=>`<li class="${ok?'ok':'no'}"><span class="rn">${pad(i+1)}</span><span class="rt">${esc(q[0])}<small>${esc(q[1][q[2]])}. ${esc(q[3])}</small></span><span class="rv">${ok?'+1':skip?'0':'−0.25'}</span></li>`).join('');
+    this.set('end',`${this.bar('Passage practice','Result')}
+<div class="judg"><p class="eyebrow">${esc(p.P.title)}</p>
+<p class="jscore"><b>${fmtScore(p.score)}</b><span>out of ${n}</span></p>
+<p class="jline">${p.right} right, ${p.wrong} wrong, ${p.skip} unanswered. ${avg} seconds a question on average.</p>
+<ol class="ledger pledger">${rows}</ol>
+<div class="jacts"><button class="gact" type="button" data-act="psg">Next passage <span aria-hidden="true">→</span></button><button class="glink" type="button" data-act="home">Back to games</button></div></div>`);
+    sfx.play(p.score>=n*.75?'win':p.score>0?'right':'lose');if(p.score===n)sfx.play('cheer',450);
+    this.say(`Result: ${fmtScore(p.score)} out of ${n}. ${p.right} right, ${p.wrong} wrong, ${p.skip} unanswered.`);
+    this.el().querySelector('.gact').focus();
+  },
   count(el,from,to,ms=450){
     if(from===to){el.textContent=to;return}
     const t0=performance.now(),step=now=>{const p=Math.min(1,(now-t0)/ms);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1&&el.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step);
@@ -227,7 +294,10 @@ $('gm').addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
   const a=b.dataset.act;
   if(a==='sfx'){sfx.toggle();b.outerHTML=game.sfxBtn();if(sfx.on)(sfx.load()||Promise.resolve()).then(()=>sfx.play('right'));return}
-  if(a==='obj'||a==='duel')sfx.load();
+  if(a==='obj'||a==='duel'||a==='psg')sfx.load();
+  if(a==='psg')return game.psg();
+  if(a==='pa'&&game.p&&game.p.open)return game.pAnswer(+b.dataset.k);
+  if(a==='pnext')return game.pNext();
   if(a==='area'){rec.put('oarea',b.dataset.a);for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);return}
   if(a==='home')return game.home();
   if(a==='obj')return game.obj();
@@ -240,7 +310,7 @@ document.addEventListener('keydown',e=>{
   if(tab!=='gm'||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea'))return;
   const k=e.key.toLowerCase();if(k.length!==1)return;
   const n='1234'.includes(k)?+k-1:'abcd'.indexOf(k);if(n<0)return;
-  const box=game.mode==='obj'&&game.o.open?$('overd'):game.mode==='duel'&&game.d.open?$('dopts'):null;if(!box)return;
+  const box=game.mode==='obj'&&game.o.open?$('overd'):game.mode==='duel'&&game.d.open?$('dopts'):game.mode==='psg'&&game.p.open?$('popts'):null;if(!box)return;
   const b=box.querySelectorAll('button')[n];if(b){e.preventDefault();b.click()}
 });
 // ---- signed-out landing: today's case, live numbers and a study plan line ----

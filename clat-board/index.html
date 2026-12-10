@@ -360,9 +360,9 @@ body:not(.in) .hero h1{font-size:clamp(42px,5.2vw,62px);white-space:nowrap}body:
 .lede{margin:8px 0 0;color:var(--mute);max-width:50ch}
 .sfx{display:inline-flex;gap:7px;align-items:center;font:500 13.5px "Hanken Grotesk",sans-serif;color:var(--mute);background:none;border:1px solid var(--rule);border-radius:6px;padding:7px 11px;cursor:pointer;white-space:nowrap;flex:none;transition:color .2s,border-color .2s}
 .sfx:hover{color:var(--ink);border-color:var(--mute)}.sfx .ico{font-size:15px}
-.glist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.glist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .gentry{padding:26px 28px 28px 0;display:flex;flex-direction:column;gap:10px}
-.gentry+.gentry{padding:26px 0 28px 28px;border-left:1px solid var(--rule)}
+.gentry+.gentry{padding:26px 24px 28px;border-left:1px solid var(--rule)}.gentry:first-child{padding-right:24px}.gentry:last-child{padding-right:0}
 .gno{margin:0;font:700 13px "Zilla Slab",serif;color:var(--tape);letter-spacing:.04em}
 .gno span{font:600 12px "Hanken Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-left:8px}
 .gentry h3{font-size:30px;line-height:1.05}
@@ -464,6 +464,20 @@ body:not(.in) .hero h1{font-size:clamp(42px,5.2vw,62px);white-space:nowrap}body:
 .ex u{text-decoration-color:var(--tape);text-decoration-thickness:2px;text-underline-offset:3px;font-style:normal;font-weight:600;color:var(--ink)}
 .dline{min-height:24px;margin:16px 0 0;text-align:center;font-size:15px;color:var(--mute)}
 
+/* passage practice */
+.pgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.passage{position:sticky;top:12px;max-height:72vh;overflow:auto;background:var(--paper);border-radius:4px;border-left:3px double color-mix(in srgb,var(--tape) 45%,transparent);padding:18px 22px 6px;font-size:15.5px;line-height:1.7;outline-offset:2px}
+.passage h3{font-size:21px;margin:2px 0 10px}.passage p{margin:0 0 12px}
+.parea{margin:0!important;font:700 13px "Zilla Slab",serif;color:var(--tape)}
+.pclockrow{display:flex;align-items:center;gap:12px}.pclockrow .clock{flex:1;height:4px;border-radius:2px;overflow:hidden}
+.psecs{min-width:3.2ch;text-align:right;font:700 16px "Zilla Slab",serif;font-variant-numeric:tabular-nums}
+.pclockrow:has(.clock.late) .psecs{color:var(--tape)}
+.pscore{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin:12px 0 14px;font-size:13.5px;color:var(--mute)}.pscore b{font:700 22px "Zilla Slab",serif;color:var(--ink);margin-left:4px}
+.pquestion{margin:0;font:700 18px/1.45 "Zilla Slab",serif;text-wrap:pretty}
+.pq.turn{animation:turn .35s var(--ease)}
+.pledger .rt small{display:block;color:var(--mute);font-size:13.5px;margin-top:3px;line-height:1.5}
+@media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr);gap:18px}.passage{position:static;max-height:46vh;font-size:15px}}
+@media(max-width:900px){.glist{grid-template-columns:minmax(0,1fr)}.gentry,.gentry+.gentry,.gentry:first-child{padding:22px 0}.gentry+.gentry{border-left:0;border-top:1px solid var(--rule)}}
 /* judgment */
 .judg{display:grid;justify-items:center;text-align:center;padding-top:10px}
 .jhead{margin:4px 0 0;font:700 clamp(26px,5vw,34px) "Zilla Slab",serif}

@@ -31,6 +31,12 @@ const GAMES = JSON.parse(fs.readFileSync(__dirname + '/games.json', 'utf8'));
 for (const c of GAMES.cases) if (c.length !== 7 || !(c[3][c[4]]) || !(c[6] >= 1 && c[6] <= 3)) throw new Error('bad case ' + c[1]);
 for (const w of GAMES.words) if (w.length !== 6 || !w[1].toLowerCase().includes(w[0])) throw new Error('bad word ' + w[0]);
 delete GAMES.note;
+const PS = JSON.parse(fs.readFileSync(__dirname + '/passages.json', 'utf8')).passages;
+for (const ps of PS) {
+  if (!/^[a-z0-9-]+$/.test(ps.id) || !ps.title || !Array.isArray(ps.text) || !ps.text.length) throw new Error('bad passage ' + ps.id);
+  for (const q of ps.qs) if (q.length !== 4 || q[1].length !== 4 || !(q[2] >= 0 && q[2] < 4) || !q[3]) throw new Error('bad passage question in ' + ps.id + ': ' + q[0]);
+}
+GAMES.passages = PS;
 const ICONS = JSON.parse(fs.readFileSync(__dirname + '/game-icons.json', 'utf8'));
 const json = JSON.stringify({ SEC: D.SEC, TOP: D.TOP, SECV: D.SECV, MX, GAMES, ICONS }).replace(/</g, '\\u003c');
 const out = __dirname + '/../clat-board/';
