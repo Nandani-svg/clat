@@ -1,77 +1,957 @@
 {
  "note": "Passage practice. Each passage: id, area, title, text (paragraphs), qs: [question, [four options], index of the right option, why]. All passages are original summaries written for this board.",
  "passages": [
-  {"id": "duty-of-care", "area": "Legal Reasoning", "title": "Duty of care",
+  {
+   "id": "duty-of-care",
+   "area": "Legal Reasoning",
+   "title": "Duty of care",
    "text": [
     "The law of negligence asks three things: whether the person who caused harm owed the injured person a duty to take care, whether that duty was breached, and whether the breach caused damage that was not too remote. In the well-known English case of Donoghue v Stevenson (1932), a woman fell ill after drinking ginger beer from an opaque bottle that, she said, contained the remains of a decomposed snail. She had not bought the drink herself; a friend had. Because she had no contract with the manufacturer, she could not sue in contract.",
     "The House of Lords nevertheless held that a manufacturer owes a duty of care to the ultimate consumer of its product, where the product reaches the consumer in the form in which it left the manufacturer, with no reasonable possibility of intermediate examination. Lord Atkin explained the idea through the ‘neighbour principle’: you must take reasonable care to avoid acts or omissions which you can reasonably foresee would be likely to injure your neighbour. Your neighbours, in law, are persons so closely and directly affected by your act that you ought reasonably to have them in contemplation when you act.",
     "Duty alone is not enough. The claimant must also show that the defendant fell below the standard of a reasonable person in the same position, and that this failure caused the harm. A defendant is not liable for every consequence of a careless act, only for harm of a kind that was reasonably foreseeable."
    ],
    "qs": [
-    ["According to the passage, why could the woman in Donoghue v Stevenson not sue the manufacturer in contract?", ["She had no contract with the manufacturer", "The snail was never proved to exist", "Her friend had already sued", "The bottle was transparent"], 0, "Her friend bought the drink, so there was no contract between her and the manufacturer."],
-    ["A bakery sells sealed packets of biscuits. Rina eats from a packet her brother bought and is hurt by a piece of metal baked into a biscuit. Applying the passage, does the bakery owe Rina a duty of care?", ["No: she did not buy the packet", "Yes: the packet reached her sealed, as it left the bakery", "No: her brother should have checked the biscuits", "Yes, but only if the bakery meant to harm her"], 1, "The product reached the consumer in the form it left the maker, with no chance of examination in between. Who paid does not matter."],
-    ["Which of the following would most weaken a claim in negligence, according to the passage?", ["The claimant did not buy the product", "The defendant is a large company", "The harm was of a kind no reasonable person could have foreseen", "The claimant and the defendant had never met"], 2, "The passage says a defendant is liable only for harm of a kind that was reasonably foreseeable."],
-    ["As used in the passage, a ‘neighbour’ is:", ["A person who lives next door", "Anyone so closely and directly affected by your act that you should have them in mind", "Anyone who has a contract with you", "A member of your family"], 1, "Lord Atkin defined neighbours as persons so closely and directly affected by your act that you ought to have them in contemplation."]
-   ]},
-  {"id": "consumer", "area": "Legal Reasoning", "title": "Who is a consumer?",
+    [
+     "According to the passage, why could the woman in Donoghue v Stevenson not sue the manufacturer in contract?",
+     [
+      "She had no contract with the manufacturer",
+      "The snail was never proved to exist",
+      "Her friend had already sued",
+      "The bottle was transparent"
+     ],
+     0,
+     "Her friend bought the drink, so there was no contract between her and the manufacturer."
+    ],
+    [
+     "A bakery sells sealed packets of biscuits. Rina eats from a packet her brother bought and is hurt by a piece of metal baked into a biscuit. Applying the passage, does the bakery owe Rina a duty of care?",
+     [
+      "No: she did not buy the packet",
+      "Yes: the packet reached her sealed, as it left the bakery",
+      "No: her brother should have checked the biscuits",
+      "Yes, but only if the bakery meant to harm her"
+     ],
+     1,
+     "The product reached the consumer in the form it left the maker, with no chance of examination in between. Who paid does not matter."
+    ],
+    [
+     "Which of the following would most weaken a claim in negligence, according to the passage?",
+     [
+      "The claimant did not buy the product",
+      "The defendant is a large company",
+      "The harm was of a kind no reasonable person could have foreseen",
+      "The claimant and the defendant had never met"
+     ],
+     2,
+     "The passage says a defendant is liable only for harm of a kind that was reasonably foreseeable."
+    ],
+    [
+     "As used in the passage, a ‘neighbour’ is:",
+     [
+      "A person who lives next door",
+      "Anyone so closely and directly affected by your act that you should have them in mind",
+      "Anyone who has a contract with you",
+      "A member of your family"
+     ],
+     1,
+     "Lord Atkin defined neighbours as persons so closely and directly affected by your act that you ought to have them in contemplation."
+    ]
+   ]
+  },
+  {
+   "id": "consumer",
+   "area": "Legal Reasoning",
+   "title": "Who is a consumer?",
    "text": [
     "The Consumer Protection Act, 2019 protects ‘consumers’ against defective goods, deficient services and unfair trade practices. Under the Act, a consumer is a person who buys goods, or hires or avails of services, for a consideration that has been paid, promised, or partly paid and partly promised. The definition also covers a person who uses the goods or services with the approval of the buyer, even though that person did not pay for them. The Act expressly applies to transactions made offline or online, including through electronic means, teleshopping and direct selling.",
     "Two groups are left out. A person who obtains goods for resale, or for any commercial purpose, is not a consumer. Nor is a person who avails of services for any commercial purpose. However, the Act explains that ‘commercial purpose’ does not include the use of goods bought, or services availed, exclusively for earning a livelihood by means of self-employment.",
     "The distinction matters because only a consumer can approach the consumer commissions, which offer a quicker and cheaper remedy than an ordinary civil suit. A trader who buys a thousand phones to sell in a shop must go to a civil court if the phones are defective; a student who buys one phone for personal use can file a consumer complaint."
    ],
    "qs": [
-    ["Arjun buys a laptop online and gives it to his sister to use for college. It turns out to be defective. Under the passage, is his sister a consumer?", ["No: she did not pay for it", "No: online purchases are not covered", "Yes: she uses it with the buyer’s approval", "Yes, but only if she paid Arjun back"], 2, "The definition covers a person who uses the goods with the approval of the buyer, even without paying."],
-    ["A wholesaler buys 200 fans to resell to shops. The fans are defective. According to the passage:", ["The wholesaler is not a consumer, because the fans were bought for resale", "The wholesaler is a consumer, because it paid for the fans", "The wholesaler can go to a consumer commission if the defect is serious", "No one can take any action over the fans"], 0, "A person who obtains goods for resale is not a consumer, so the wholesaler must use an ordinary civil suit."],
-    ["Meena, a tailor who works alone from home, buys a sewing machine to earn her living. It breaks within a week. Can she file a consumer complaint?", ["No: earning money from it is a commercial purpose", "Yes: use for earning a livelihood by self-employment is not a commercial purpose", "No: tailoring is a service, not goods", "Yes, but only if she bought it online"], 1, "The Act says commercial purpose does not include goods bought only to earn a livelihood by self-employment."],
-    ["Why, according to the passage, does it matter whether someone is a ‘consumer’?", ["Only consumers can buy goods online", "Consumers do not have to pay for defective goods", "Only consumers can use the quicker, cheaper consumer commissions", "Traders cannot take any legal action"], 2, "The last paragraph says only a consumer can approach the consumer commissions."]
-   ]},
-  {"id": "privacy", "area": "Legal Reasoning", "title": "Privacy as a fundamental right",
+    [
+     "Arjun buys a laptop online and gives it to his sister to use for college. It turns out to be defective. Under the passage, is his sister a consumer?",
+     [
+      "No: she did not pay for it",
+      "No: online purchases are not covered",
+      "Yes: she uses it with the buyer’s approval",
+      "Yes, but only if she paid Arjun back"
+     ],
+     2,
+     "The definition covers a person who uses the goods with the approval of the buyer, even without paying."
+    ],
+    [
+     "A wholesaler buys 200 fans to resell to shops. The fans are defective. According to the passage:",
+     [
+      "The wholesaler is not a consumer, because the fans were bought for resale",
+      "The wholesaler is a consumer, because it paid for the fans",
+      "The wholesaler can go to a consumer commission if the defect is serious",
+      "No one can take any action over the fans"
+     ],
+     0,
+     "A person who obtains goods for resale is not a consumer, so the wholesaler must use an ordinary civil suit."
+    ],
+    [
+     "Meena, a tailor who works alone from home, buys a sewing machine to earn her living. It breaks within a week. Can she file a consumer complaint?",
+     [
+      "No: earning money from it is a commercial purpose",
+      "Yes: use for earning a livelihood by self-employment is not a commercial purpose",
+      "No: tailoring is a service, not goods",
+      "Yes, but only if she bought it online"
+     ],
+     1,
+     "The Act says commercial purpose does not include goods bought only to earn a livelihood by self-employment."
+    ],
+    [
+     "Why, according to the passage, does it matter whether someone is a ‘consumer’?",
+     [
+      "Only consumers can buy goods online",
+      "Consumers do not have to pay for defective goods",
+      "Only consumers can use the quicker, cheaper consumer commissions",
+      "Traders cannot take any legal action"
+     ],
+     2,
+     "The last paragraph says only a consumer can approach the consumer commissions."
+    ]
+   ]
+  },
+  {
+   "id": "privacy",
+   "area": "Legal Reasoning",
+   "title": "Privacy as a fundamental right",
    "text": [
     "In Justice K.S. Puttaswamy (Retd.) v Union of India (2017), a nine-judge bench of the Supreme Court unanimously held that the right to privacy is a fundamental right. It is protected as an intrinsic part of the right to life and personal liberty under Article 21, and as part of the freedoms guaranteed by Part III of the Constitution. In doing so, the Court overruled earlier decisions, such as M.P. Sharma (1954) and Kharak Singh (1962), to the extent that they had held that the Constitution does not protect privacy.",
     "The Court did not hold that privacy is absolute. The State may restrict it, but any restriction must pass a test. In the plurality opinion, the restriction must be backed by a law; the law must pursue a legitimate aim of the State; and the means adopted must be proportionate to that aim, so that the intrusion is no greater than is needed to achieve it.",
     "Privacy, the judges explained, has several aspects: privacy of the body, privacy of information, and the freedom to make personal choices about one’s life, such as whom to marry or what to eat. Because informational privacy was recognised, the judgment has shaped later debates on data protection and on how the State collects and stores personal data."
    ],
    "qs": [
-    ["Which of the following best states the main point of the passage?", ["Privacy is an absolute right that the State can never restrict", "Privacy is a fundamental right that the State may restrict only through a law that is legitimate and proportionate", "The Supreme Court upheld M.P. Sharma and Kharak Singh", "Privacy is protected only by ordinary laws, not by the Constitution"], 1, "The Court held privacy to be a fundamental right but allowed restrictions that pass the test of law, legitimate aim and proportionality."],
-    ["A State issues an executive notice, with no law behind it, ordering every citizen to share their medical records with the police. Applying the passage, the order is:", ["Valid: the State may restrict privacy for any reason", "Valid: medical records are not private", "Invalid: a restriction on privacy must be backed by a law", "Invalid only because the police are involved"], 2, "The first requirement of the test is that the restriction be backed by a law."],
-    ["Choosing whom to marry falls most directly under which aspect of privacy described in the passage?", ["Freedom to make personal choices", "Privacy of information", "Privacy of the body", "Privacy of property"], 0, "The passage gives whom to marry as an example of the freedom to make personal choices."],
-    ["What did the Court do to the decisions in M.P. Sharma and Kharak Singh?", ["Upheld them in full", "Overruled them to the extent they held that privacy is not protected", "Sent them to a larger bench", "Relied on them to deny the right to privacy"], 1, "The passage says the Court overruled them to the extent that they held the Constitution does not protect privacy."]
-   ]},
-  {"id": "absolute-liability", "area": "Legal Reasoning", "title": "From strict to absolute liability",
+    [
+     "Which of the following best states the main point of the passage?",
+     [
+      "Privacy is an absolute right that the State can never restrict",
+      "Privacy is a fundamental right that the State may restrict only through a law that is legitimate and proportionate",
+      "The Supreme Court upheld M.P. Sharma and Kharak Singh",
+      "Privacy is protected only by ordinary laws, not by the Constitution"
+     ],
+     1,
+     "The Court held privacy to be a fundamental right but allowed restrictions that pass the test of law, legitimate aim and proportionality."
+    ],
+    [
+     "A State issues an executive notice, with no law behind it, ordering every citizen to share their medical records with the police. Applying the passage, the order is:",
+     [
+      "Valid: the State may restrict privacy for any reason",
+      "Valid: medical records are not private",
+      "Invalid: a restriction on privacy must be backed by a law",
+      "Invalid only because the police are involved"
+     ],
+     2,
+     "The first requirement of the test is that the restriction be backed by a law."
+    ],
+    [
+     "Choosing whom to marry falls most directly under which aspect of privacy described in the passage?",
+     [
+      "Freedom to make personal choices",
+      "Privacy of information",
+      "Privacy of the body",
+      "Privacy of property"
+     ],
+     0,
+     "The passage gives whom to marry as an example of the freedom to make personal choices."
+    ],
+    [
+     "What did the Court do to the decisions in M.P. Sharma and Kharak Singh?",
+     [
+      "Upheld them in full",
+      "Overruled them to the extent they held that privacy is not protected",
+      "Sent them to a larger bench",
+      "Relied on them to deny the right to privacy"
+     ],
+     1,
+     "The passage says the Court overruled them to the extent that they held the Constitution does not protect privacy."
+    ]
+   ]
+  },
+  {
+   "id": "absolute-liability",
+   "area": "Legal Reasoning",
+   "title": "From strict to absolute liability",
    "text": [
     "Under the rule in Rylands v Fletcher (1868), a person who brings onto his land something likely to do mischief if it escapes, and makes a non-natural use of the land, is liable for the damage caused if it escapes, even without negligence. This is called strict liability. It is not, however, without exceptions. A defendant can escape liability by showing, among other things, that the escape was caused by an act of God, by the act of a stranger or by the plaintiff’s own fault, or that the plaintiff consented to the source of danger.",
     "In M.C. Mehta v Union of India (1987), which arose from a leak of oleum gas from a factory in Delhi, the Supreme Court held that these exceptions were unsuited to Indian conditions, where hazardous industries operate close to where people live. It laid down the rule of absolute liability: an enterprise engaged in a hazardous or inherently dangerous activity is absolutely liable to compensate everyone affected by an accident in the operation of that activity. None of the exceptions available under Rylands v Fletcher applies.",
     "The Court added that the compensation must be related to the magnitude and capacity of the enterprise, so that it has a deterrent effect: the larger and more prosperous the enterprise, the greater the amount it must pay."
    ],
    "qs": [
-    ["A chemical plant handling toxic gas has a leak caused by an earthquake of unusual strength, and people nearby are injured. Under the rule in M.C. Mehta, the plant is:", ["Not liable: the leak was an act of God", "Liable: none of the exceptions, including act of God, applies", "Liable only if it was negligent", "Not liable: the people chose to live nearby"], 1, "Absolute liability allows none of the Rylands v Fletcher exceptions, so act of God is no defence."],
-    ["Under the rule in Rylands v Fletcher, which of these is a defence?", ["The defendant was not negligent", "The defendant is a large company", "The escape was caused by the act of a stranger", "The damage caused was serious"], 2, "The act of a stranger is one of the listed exceptions. Lack of negligence is not a defence, because strict liability applies even without negligence."],
-    ["Why did the Supreme Court link compensation to the size and capacity of the enterprise?", ["So that the compensation would deter such accidents", "So that small enterprises would pay more", "Because the victims asked for it", "To punish the government"], 0, "The passage says the link was meant to have a deterrent effect."],
-    ["Which statement best describes the difference between the two rules?", ["Strict liability needs negligence; absolute liability does not", "Strict liability allows certain exceptions; absolute liability allows none", "Absolute liability applies only to land; strict liability only to factories", "There is no real difference between them"], 1, "Rylands v Fletcher has exceptions; M.C. Mehta removed all of them for hazardous enterprises. Neither rule needs negligence."]
-   ]},
-  {"id": "private-defence", "area": "Legal Reasoning", "title": "The right of private defence",
+    [
+     "A chemical plant handling toxic gas has a leak caused by an earthquake of unusual strength, and people nearby are injured. Under the rule in M.C. Mehta, the plant is:",
+     [
+      "Not liable: the leak was an act of God",
+      "Liable: none of the exceptions, including act of God, applies",
+      "Liable only if it was negligent",
+      "Not liable: the people chose to live nearby"
+     ],
+     1,
+     "Absolute liability allows none of the Rylands v Fletcher exceptions, so act of God is no defence."
+    ],
+    [
+     "Under the rule in Rylands v Fletcher, which of these is a defence?",
+     [
+      "The defendant was not negligent",
+      "The defendant is a large company",
+      "The escape was caused by the act of a stranger",
+      "The damage caused was serious"
+     ],
+     2,
+     "The act of a stranger is one of the listed exceptions. Lack of negligence is not a defence, because strict liability applies even without negligence."
+    ],
+    [
+     "Why did the Supreme Court link compensation to the size and capacity of the enterprise?",
+     [
+      "So that the compensation would deter such accidents",
+      "So that small enterprises would pay more",
+      "Because the victims asked for it",
+      "To punish the government"
+     ],
+     0,
+     "The passage says the link was meant to have a deterrent effect."
+    ],
+    [
+     "Which statement best describes the difference between the two rules?",
+     [
+      "Strict liability needs negligence; absolute liability does not",
+      "Strict liability allows certain exceptions; absolute liability allows none",
+      "Absolute liability applies only to land; strict liability only to factories",
+      "There is no real difference between them"
+     ],
+     1,
+     "Rylands v Fletcher has exceptions; M.C. Mehta removed all of them for hazardous enterprises. Neither rule needs negligence."
+    ]
+   ]
+  },
+  {
+   "id": "private-defence",
+   "area": "Legal Reasoning",
+   "title": "The right of private defence",
    "text": [
     "Every person has a right, subject to certain limits, to defend their own body, and the body of any other person, against any offence affecting the human body. The right also extends to defending property against theft, robbery, mischief or criminal trespass. Indian criminal law treats this as a right, not merely an excuse: nothing done in the lawful exercise of private defence is an offence.",
     "The right has limits. It does not arise where there is time to seek the protection of the public authorities. It does not extend to inflicting more harm than is necessary for the purpose of defence. And it begins only when a reasonable apprehension of danger to the body arises from an attempt or threat to commit an offence; it continues only as long as that apprehension continues.",
     "In defending the body, the right extends to voluntarily causing death only in serious cases, such as an assault that reasonably causes apprehension that death or grievous hurt will otherwise follow, an attempt to commit rape, kidnapping or abduction, or an acid attack. In other cases the defender may cause harm short of death, provided it is no more than necessary."
    ],
    "qs": [
-    ["A man swings an iron rod at Kavita’s head. She pushes him away, and he falls and breaks his arm. Applying the passage:", ["Kavita committed an offence by breaking his arm", "Kavita acted in private defence and committed no offence", "Kavita should have waited for the police", "Kavita could act only to defend property"], 1, "A blow to the head with an iron rod gives a reasonable fear of grievous hurt, and pushing him away was no more than necessary."],
-    ["Sameer gets a letter saying he will be beaten next month. He has plenty of time to tell the police, but instead attacks the sender the next day. Applying the passage:", ["Sameer acted in private defence", "This is not private defence: there was time to seek the authorities and no immediate danger", "This is private defence, because the threat was in writing", "Sameer may attack, provided he does not kill"], 1, "The right does not arise when there is time to seek public authorities, and it starts only with a reasonable fear of danger."],
-    ["In which of these cases does the passage allow the defender to cause death?", ["An attempt to snatch a bag", "Someone insulting the defender in public", "An attempted acid attack", "Trespass into an empty field"], 2, "An acid attack is one of the serious cases the passage lists."],
-    ["The passage calls private defence ‘a right, not merely an excuse’. This means that:", ["A person acting within its limits commits no offence at all", "The person is guilty but gets a lighter sentence", "The person must pay compensation", "Only police officers have this right"], 0, "The passage says nothing done in the lawful exercise of private defence is an offence."]
-   ]},
-  {"id": "screens-sleep", "area": "Logical Reasoning", "title": "Screens and sleep",
+    [
+     "A man swings an iron rod at Kavita’s head. She pushes him away, and he falls and breaks his arm. Applying the passage:",
+     [
+      "Kavita committed an offence by breaking his arm",
+      "Kavita acted in private defence and committed no offence",
+      "Kavita should have waited for the police",
+      "Kavita could act only to defend property"
+     ],
+     1,
+     "A blow to the head with an iron rod gives a reasonable fear of grievous hurt, and pushing him away was no more than necessary."
+    ],
+    [
+     "Sameer gets a letter saying he will be beaten next month. He has plenty of time to tell the police, but instead attacks the sender the next day. Applying the passage:",
+     [
+      "Sameer acted in private defence",
+      "This is not private defence: there was time to seek the authorities and no immediate danger",
+      "This is private defence, because the threat was in writing",
+      "Sameer may attack, provided he does not kill"
+     ],
+     1,
+     "The right does not arise when there is time to seek public authorities, and it starts only with a reasonable fear of danger."
+    ],
+    [
+     "In which of these cases does the passage allow the defender to cause death?",
+     [
+      "An attempt to snatch a bag",
+      "Someone insulting the defender in public",
+      "An attempted acid attack",
+      "Trespass into an empty field"
+     ],
+     2,
+     "An acid attack is one of the serious cases the passage lists."
+    ],
+    [
+     "The passage calls private defence ‘a right, not merely an excuse’. This means that:",
+     [
+      "A person acting within its limits commits no offence at all",
+      "The person is guilty but gets a lighter sentence",
+      "The person must pay compensation",
+      "Only police officers have this right"
+     ],
+     0,
+     "The passage says nothing done in the lawful exercise of private defence is an offence."
+    ]
+   ]
+  },
+  {
+   "id": "screens-sleep",
+   "area": "Logical Reasoning",
+   "title": "Screens and sleep",
    "text": [
     "A survey of 2,000 college students found that those who used their phones for more than an hour after midnight scored, on average, lower in their end-of-term exams than those who did not. The survey’s authors concluded that late-night phone use harms academic performance, and recommended that colleges switch off campus Wi-Fi at midnight.",
     "Critics pointed out several problems. First, the survey showed only that the two things went together; it did not show that one caused the other. Students who are already struggling, or anxious about exams, may be more likely to stay up late on their phones. Second, many students use their phones at night to study, read notes or join group discussions. Third, switching off Wi-Fi would not stop students who use mobile data.",
     "The authors replied that even if the link were partly explained by anxiety, cutting late-night screen time was unlikely to do harm, and might improve sleep, which is known to affect memory."
    ],
    "qs": [
-    ["Which of the following, if true, would most weaken the authors’ conclusion?", ["Most students in the survey owned smartphones", "Students who were already scoring low before the survey were the most likely to use phones late at night", "The survey covered 2,000 students", "Sleep is known to affect memory"], 1, "If low scorers were already low before, the late-night use may be a result of struggling, not the cause of low scores."],
-    ["The critics’ first objection is that the survey:", ["Shows that the two go together, but not that phone use causes lower scores", "Used too few students", "Was carried out at night", "Ignored students who use mobile data"], 0, "The first objection is about correlation versus cause."],
-    ["The recommendation to switch off Wi-Fi assumes that:", ["Students do not own phones", "Exams are held at night", "After midnight, students mainly use campus Wi-Fi rather than mobile data", "Sleep has no effect on memory"], 2, "Switching off Wi-Fi only works if students rely on it, which is exactly what the third objection doubts."],
-    ["The authors’ reply to the critics is best described as:", ["Withdrawing the survey as flawed", "Arguing that the recommendation is worth trying even if the cause is uncertain", "Proving that phones cause low scores", "Questioning the critics’ motives"], 1, "They accept the cause may be partly anxiety but say cutting screen time is unlikely to harm and may help."]
-   ]}
+    [
+     "Which of the following, if true, would most weaken the authors’ conclusion?",
+     [
+      "Most students in the survey owned smartphones",
+      "Students who were already scoring low before the survey were the most likely to use phones late at night",
+      "The survey covered 2,000 students",
+      "Sleep is known to affect memory"
+     ],
+     1,
+     "If low scorers were already low before, the late-night use may be a result of struggling, not the cause of low scores."
+    ],
+    [
+     "The critics’ first objection is that the survey:",
+     [
+      "Shows that the two go together, but not that phone use causes lower scores",
+      "Used too few students",
+      "Was carried out at night",
+      "Ignored students who use mobile data"
+     ],
+     0,
+     "The first objection is about correlation versus cause."
+    ],
+    [
+     "The recommendation to switch off Wi-Fi assumes that:",
+     [
+      "Students do not own phones",
+      "Exams are held at night",
+      "After midnight, students mainly use campus Wi-Fi rather than mobile data",
+      "Sleep has no effect on memory"
+     ],
+     2,
+     "Switching off Wi-Fi only works if students rely on it, which is exactly what the third objection doubts."
+    ],
+    [
+     "The authors’ reply to the critics is best described as:",
+     [
+      "Withdrawing the survey as flawed",
+      "Arguing that the recommendation is worth trying even if the cause is uncertain",
+      "Proving that phones cause low scores",
+      "Questioning the critics’ motives"
+     ],
+     1,
+     "They accept the cause may be partly anxiety but say cutting screen time is unlikely to harm and may help."
+    ]
+   ]
+  },
+  {
+   "id": "minors",
+   "area": "Legal Reasoning",
+   "title": "Agreements with minors",
+   "text": [
+    "Under the Indian Contract Act, 1872, only a person who has reached the age of majority, is of sound mind and is not disqualified by law is competent to contract. In Mohori Bibee v Dharmodas Ghose (1903), the Privy Council held that an agreement with a minor is void from the beginning, not merely voidable. Dharmodas, a minor, had mortgaged his property to a moneylender. When he later sought to have the mortgage cancelled, the moneylender asked that the money advanced be returned. The Privy Council refused: since the agreement was void, the minor could not be made to repay.",
+    "A minor also cannot be held to a promise because he lied about his age. The rule exists to protect minors, and it would defeat that purpose if a false statement could make the agreement binding.",
+    "There is one important qualification. If a person supplies a minor with necessaries suited to the minor’s condition in life, such as food, clothing or education, the supplier is entitled to be reimbursed out of the minor’s property. The minor is not personally liable, however; the supplier cannot recover more than the minor’s property can bear."
+   ],
+   "qs": [
+    [
+     "According to the passage, an agreement with a minor is:",
+     [
+      "Void from the beginning",
+      "Valid until the minor objects",
+      "Voidable at the moneylender’s option",
+      "Valid if made in writing"
+     ],
+     0,
+     "Mohori Bibee held a minor’s agreement void from the beginning, not merely voidable."
+    ],
+    [
+     "Sohan, aged 16, says he is 19 and borrows money from Lata, promising to repay in a month. He does not repay. Applying the passage:",
+     [
+      "Sohan must repay because he lied about his age",
+      "Lata cannot enforce the promise, as it was made by a minor",
+      "Lata can recover double the amount",
+      "The agreement becomes valid when Sohan turns 18"
+     ],
+     1,
+     "A minor cannot be held to a promise because he lied about his age."
+    ],
+    [
+     "A shop supplies school uniforms and books to Ravi, a minor who owns some land. The shop is unpaid. What does the passage suggest?",
+     [
+      "The shop can recover the price from Ravi’s land, but cannot hold Ravi personally liable",
+      "The shop can have Ravi arrested",
+      "The shop can recover nothing at all",
+      "Ravi must pay from his future salary"
+     ],
+     0,
+     "Uniforms and books are necessaries; the supplier is reimbursed from the minor’s property, not from the minor personally."
+    ],
+    [
+     "Why, according to the passage, can a minor’s false statement about age not make an agreement binding?",
+     [
+      "Because minors never lie",
+      "Because the rule exists to protect minors, and that purpose would be defeated",
+      "Because the moneylender should have known",
+      "Because written agreements are always void"
+     ],
+     1,
+     "The passage says allowing it would defeat the protective purpose of the rule."
+    ]
+   ]
+  },
+  {
+   "id": "article-14",
+   "area": "Legal Reasoning",
+   "title": "Equality and classification",
+   "text": [
+    "Article 14 of the Constitution forbids the State from denying to any person equality before the law or the equal protection of the laws. It does not mean that every law must apply to everyone in the same way. Different groups may be treated differently, provided the classification is reasonable.",
+    "The Supreme Court has explained that a classification is reasonable if it passes two tests. First, it must be founded on an intelligible differentia: a real and understandable difference that separates the people or things grouped together from those left out. Second, that difference must have a rational relation to the object the law seeks to achieve. In State of West Bengal v Anwar Ali Sarkar (1952), a law that allowed the government to send any case it chose to special courts with a shortened procedure was struck down, because it laid down no standard for deciding which cases would go there.",
+    "Later, in E.P. Royappa v State of Tamil Nadu (1974), the Court added that equality is opposed to arbitrariness. An action that is arbitrary, that is, not guided by reason, is unequal and therefore violates Article 14."
+   ],
+   "qs": [
+    [
+     "Which of the following is the passage’s view of Article 14?",
+     [
+      "Every law must treat everyone identically",
+      "Different treatment is allowed if the classification is reasonable",
+      "The State may classify people however it likes",
+      "Article 14 applies only to criminal law"
+     ],
+     1,
+     "The passage says groups may be treated differently provided the classification is reasonable."
+    ],
+    [
+     "A State gives free bus travel to students going to school, but not to adults going to work, in order to reduce school dropouts. Under the two tests, this classification is most likely:",
+     [
+      "Invalid, because adults pay taxes",
+      "Valid: being a school student is a real difference connected to reducing dropouts",
+      "Invalid, because all travellers must be treated alike",
+      "Valid only if Parliament approves it"
+     ],
+     1,
+     "There is an intelligible differentia (school students) with a rational relation to the object (fewer dropouts)."
+    ],
+    [
+     "Why was the law in Anwar Ali Sarkar struck down?",
+     [
+      "It set no standard for which cases would go to special courts",
+      "It created too many courts",
+      "It applied only to West Bengal",
+      "It gave accused persons too many rights"
+     ],
+     0,
+     "The passage says the law laid down no standard for choosing cases."
+    ],
+    [
+     "According to E.P. Royappa, an arbitrary action violates Article 14 because:",
+     [
+      "It is always illegal under criminal law",
+      "Equality is opposed to arbitrariness, so an arbitrary act is unequal",
+      "It is done by a private person",
+      "It harms only one person"
+     ],
+     1,
+     "Royappa held that arbitrariness is the opposite of equality."
+    ]
+   ]
+  },
+  {
+   "id": "state-liability",
+   "area": "Legal Reasoning",
+   "title": "When the State must pay",
+   "text": [
+    "Can a citizen claim compensation from the government for a wrong committed by its employees? In Kasturilal Ralia Ram Jain v State of Uttar Pradesh (1965), gold seized from a trader by the police was taken away by a constable who fled to Pakistan. The Supreme Court held that the State was not liable, because the police were exercising a sovereign power, such as the power to arrest and seize, which could not be exercised by a private person.",
+    "This defence of sovereign immunity was criticised as a relic of colonial rule. In later decisions, the Court moved away from it where fundamental rights were concerned. In Nilabati Behera v State of Orissa (1993), a young man died in police custody. The Court awarded compensation to his mother and held that when the State violates the fundamental right to life, the Supreme Court and High Courts may award compensation in their writ jurisdiction. In such a claim, which belongs to public law, sovereign immunity is not a defence.",
+    "The Court added that this remedy does not take away the victim’s right to also sue for damages in an ordinary civil suit."
+   ],
+   "qs": [
+    [
+     "In Kasturilal, why was the State held not liable?",
+     [
+      "The trader had not paid tax on the gold",
+      "The police were exercising a sovereign power",
+      "The constable was not a government employee",
+      "The trader did not file a writ"
+     ],
+     1,
+     "The Court treated seizure by police as a sovereign power and applied sovereign immunity."
+    ],
+    [
+     "A prisoner is beaten to death by jail staff. His family files a writ petition in the High Court. Applying Nilabati Behera:",
+     [
+      "The State can rely on sovereign immunity",
+      "The court may award compensation, and sovereign immunity is no defence",
+      "The family must first sue in a civil court",
+      "Compensation is barred because jail staff are sovereign"
+     ],
+     1,
+     "Violation of the right to life allows compensation in writ jurisdiction, where sovereign immunity does not apply."
+    ],
+    [
+     "The passage describes sovereign immunity as criticised because it was:",
+     [
+      "A relic of colonial rule",
+      "Too favourable to citizens",
+      "Created by Parliament in 1993",
+      "Applied only to private companies"
+     ],
+     0,
+     "The second paragraph says it was criticised as a relic of colonial rule."
+    ],
+    [
+     "Which statement is supported by the final paragraph?",
+     [
+      "Writ compensation replaces the right to sue in a civil court",
+      "A victim may get writ compensation and still sue for damages in a civil court",
+      "Civil suits against the State are no longer allowed",
+      "Only the Supreme Court can award damages"
+     ],
+     1,
+     "The Court said the public law remedy does not take away the right to an ordinary civil suit."
+    ]
+   ]
+  },
+  {
+   "id": "defamation",
+   "area": "Legal Reasoning",
+   "title": "Defamation and free speech",
+   "text": [
+    "Defamation protects a person’s reputation against false statements made to others. In India it is both a civil wrong, for which damages may be claimed, and a criminal offence. In Subramanian Swamy v Union of India (2016), the Supreme Court upheld the constitutional validity of criminal defamation, holding that the right to reputation is part of the right to life under Article 21, and that criminal defamation is a reasonable restriction on the freedom of speech.",
+    "The law recognises several defences. Truth is one: a statement that is substantially true and made for the public good is not defamatory in the criminal sense. Fair comment is another: an honest opinion on a matter of public interest, such as the conduct of a public official in office or a published book, is protected, even if the opinion is harsh, provided it is based on true facts and is not made with malice.",
+    "These defences balance two interests. A society needs open criticism of those who hold power, but individuals also need protection from lies that can destroy their standing."
+   ],
+   "qs": [
+    [
+     "According to the passage, Subramanian Swamy (2016) held that:",
+     [
+      "Criminal defamation is unconstitutional",
+      "Criminal defamation is a reasonable restriction on free speech",
+      "Reputation is not protected by the Constitution",
+      "Only civil defamation is allowed"
+     ],
+     1,
+     "The Court upheld criminal defamation as a reasonable restriction."
+    ],
+    [
+     "A film critic writes that a new film is ‘dull, overlong and badly acted’. The critic honestly holds this view, and the review describes the film accurately. Applying the passage:",
+     [
+      "This is defamation, because the words are harsh",
+      "This is protected as fair comment on a published work",
+      "This is defamation, because it harms box office earnings",
+      "This is protected only if the actors agree"
+     ],
+     1,
+     "Honest opinion on a public work, based on true facts and without malice, is fair comment, however harsh."
+    ],
+    [
+     "Which of the following would defeat a defence of fair comment?",
+     [
+      "The comment was very harsh",
+      "The comment was about a public official",
+      "The comment was made with malice and based on false facts",
+      "The comment was published in a newspaper"
+     ],
+     2,
+     "Fair comment requires true facts and no malice."
+    ],
+    [
+     "The last paragraph presents the defences as:",
+     [
+      "Protecting only public officials",
+      "Balancing open criticism of power against protection from lies",
+      "Making defamation impossible to prove",
+      "Favouring newspapers over citizens"
+     ],
+     1,
+     "It describes them as balancing two interests."
+    ]
+   ]
+  },
+  {
+   "id": "wagers",
+   "area": "Legal Reasoning",
+   "title": "Wagering agreements",
+   "text": [
+    "Section 30 of the Indian Contract Act, 1872 provides that agreements by way of wager are void, and that no suit can be brought to recover anything alleged to be won on a wager. A wager is a promise to pay money or money’s worth on the happening or not happening of an uncertain future event, where neither party has any interest in the event other than the sum he may win or lose.",
+    "Two features mark a wager. First, there must be an uncertain event: the result of a match, the price of gold on a future date, or whether it will rain tomorrow. Second, each party must stand to win or lose depending on that event, so that one party’s gain is the other’s loss.",
+    "A contract of insurance is not a wager, even though payment depends on an uncertain event such as a fire, because the insured person has a real interest in the property insured. A contract to buy goods for future delivery is also not a wager if the parties intend the goods actually to be delivered."
+   ],
+   "qs": [
+    [
+     "Asha and Bina agree that if India wins the final, Bina will pay Asha ₹500, and if India loses, Asha will pay Bina ₹500. Under the passage, this is:",
+     [
+      "A valid contract",
+      "A wagering agreement, which is void",
+      "A contract of insurance",
+      "Valid if both are adults"
+     ],
+     1,
+     "It is a promise to pay on an uncertain event, where each party only wins or loses money."
+    ],
+    [
+     "Why is fire insurance not a wager, according to the passage?",
+     [
+      "The insured has a real interest in the property",
+      "Fires are certain to happen",
+      "Insurance companies are registered",
+      "The premium is paid in advance"
+     ],
+     0,
+     "The passage says the insured has a real interest in the property insured."
+    ],
+    [
+     "A trader agrees today to buy 100 bags of rice at a fixed price for delivery next month, and both intend that the rice will be delivered. This is:",
+     [
+      "A wager, because the price may change",
+      "Not a wager, because delivery is intended",
+      "Void, because the event is uncertain",
+      "A wager only if the price falls"
+     ],
+     1,
+     "A contract for future delivery is not a wager where actual delivery is intended."
+    ],
+    [
+     "If Asha wins the bet in the first question and Bina refuses to pay, can Asha sue to recover the ₹500?",
+     [
+      "Yes, in a civil court",
+      "Yes, but only half",
+      "No: no suit lies to recover anything won on a wager",
+      "No, unless the bet was in writing"
+     ],
+     2,
+     "Section 30 says no suit can be brought to recover anything won on a wager."
+    ]
+   ]
+  },
+  {
+   "id": "handwriting",
+   "area": "English",
+   "title": "Pens and keyboards",
+   "text": [
+    "For a generation of students, the laptop has replaced the notebook in the lecture hall. It is faster, it is neater, and it lets a student capture almost every word the teacher says. That last advantage, some researchers argue, may be the problem.",
+    "In a widely discussed 2014 study, Pam Mueller and Daniel Oppenheimer found that students who took notes on laptops tended to copy lectures word for word, while those writing by hand, unable to keep up, were forced to summarise. When later tested on conceptual questions, the hand-writers did better. The explanation offered was simple: summarising requires a student to think about what matters, and that thinking is where learning happens.",
+    "The finding became a favourite of teachers who disliked screens in class. Yet later attempts to repeat the study produced weaker and mixed results, and some found little difference between the two groups. What survives the debate is a narrower and more useful point. The tool matters less than the habit. A student who types a thoughtful summary may learn as much as one who writes it by hand; a student who copies mechanically, in either form, learns less."
+   ],
+   "qs": [
+    [
+     "What is the main idea of the passage?",
+     [
+      "Laptops should be banned in classrooms",
+      "How notes are taken matters more than the tool used",
+      "Handwriting is always better than typing",
+      "The 2014 study was dishonest"
+     ],
+     1,
+     "The last paragraph says the tool matters less than the habit."
+    ],
+    [
+     "According to the passage, why did hand-writers do better in the 2014 study?",
+     [
+      "They had better memories",
+      "They were forced to summarise, which made them think about what mattered",
+      "They attended more lectures",
+      "Their notes were neater"
+     ],
+     1,
+     "Hand-writers could not keep up, so they summarised, and that thinking aided learning."
+    ],
+    [
+     "The author’s attitude to the 2014 study is best described as:",
+     [
+      "Uncritical praise",
+      "Complete rejection",
+      "Cautious: it accepts a narrower lesson after mixed later results",
+      "Indifference"
+     ],
+     2,
+     "The author notes weaker results in later studies but keeps a narrower point."
+    ],
+    [
+     "As used in the passage, ‘mechanically’ most nearly means:",
+     [
+      "Without thought",
+      "With a machine",
+      "Carefully",
+      "Quickly"
+     ],
+     0,
+     "Copying mechanically means copying without thinking about the content."
+    ]
+   ]
+  },
+  {
+   "id": "commons",
+   "area": "English",
+   "title": "The fate of the commons",
+   "text": [
+    "In 1968, the ecologist Garrett Hardin published an essay that gave the world a phrase: ‘the tragedy of the commons’. Imagine, he wrote, a pasture open to all. Each herder gains the full benefit of adding one more animal, while the cost, a slightly more exhausted pasture, is shared by everyone. Acting sensibly in his own interest, each herder adds animals until the pasture is ruined. Hardin concluded that shared resources must either be divided into private property or controlled by the state.",
+    "For decades this was treated as almost a law of nature. The political economist Elinor Ostrom spent her career testing it against the real world. She studied fishing grounds, forests and irrigation systems, from Switzerland to Nepal, and found many communities that had managed shared resources well for centuries, without either privatisation or state control. They did so through rules they made themselves: clear boundaries, ways of monitoring use, graded penalties for those who broke the rules and quick, cheap ways of settling disputes.",
+    "In 2009, Ostrom became the first woman to receive the Nobel prize in economics. Her work did not prove Hardin wrong in every case. It showed that his tragedy is a possibility, not a destiny."
+   ],
+   "qs": [
+    [
+     "According to Hardin’s example, why is the pasture ruined?",
+     [
+      "The herders are careless people",
+      "Each herder gains fully from an extra animal while the cost is shared",
+      "The state overtaxes the herders",
+      "The grass does not grow back in winter"
+     ],
+     1,
+     "The full benefit goes to the individual, while the cost is spread over all."
+    ],
+    [
+     "What did Ostrom’s research show?",
+     [
+      "Shared resources always fail",
+      "Communities can manage shared resources well through their own rules",
+      "Only privatisation saves resources",
+      "Hardin’s essay was never published"
+     ],
+     1,
+     "She found many communities managing commons well with self-made rules."
+    ],
+    [
+     "Which of the following is NOT listed as a feature of the rules Ostrom found?",
+     [
+      "Clear boundaries",
+      "Ways of monitoring use",
+      "Graded penalties",
+      "Selling the resource to the highest bidder"
+     ],
+     3,
+     "Selling the resource would be privatisation, which these communities avoided."
+    ],
+    [
+     "The final sentence, ‘his tragedy is a possibility, not a destiny’, suggests that:",
+     [
+      "Hardin was entirely right",
+      "Overuse can happen but is not inevitable",
+      "Shared resources cannot exist",
+      "Ostrom disliked Hardin"
+     ],
+     1,
+     "A possibility, not a destiny: overuse may happen, but good rules can prevent it."
+    ]
+   ]
+  },
+  {
+   "id": "third-places",
+   "area": "English",
+   "title": "Libraries as third places",
+   "text": [
+    "The sociologist Ray Oldenburg used the term ‘third places’ for the spaces in a community that are neither home, the first place, nor work, the second. Cafés, barbershops, parks and tea stalls are third places: people go there by choice, stay as long as they like and meet others on equal terms. Oldenburg argued that such places hold a community together, because they are where strangers become neighbours.",
+    "Public libraries are a special kind of third place. Unlike a café, a library asks nothing of its visitors: no purchase, no membership fee, no particular reason to be there. A retired clerk reading the newspaper, a student preparing for an entrance exam and a child turning the pages of a picture book share the same room and the same rules.",
+    "This is why the argument that libraries are made unnecessary by the internet misses the point. A search engine can supply information. It cannot supply a quiet, safe, free place to sit for six hours, a reliable table and the quiet company of others who are working too. For many students without space at home, that is exactly what the library provides."
+   ],
+   "qs": [
+    [
+     "According to the passage, what is a ‘second place’?",
+     [
+      "Home",
+      "Work",
+      "A café",
+      "A library"
+     ],
+     1,
+     "Home is the first place and work the second."
+    ],
+    [
+     "What makes a library different from a café, according to the passage?",
+     [
+      "It asks nothing of visitors, such as a purchase or a fee",
+      "It is open all night",
+      "It serves better food",
+      "Only students may enter"
+     ],
+     0,
+     "The passage says a library requires no purchase, fee or reason."
+    ],
+    [
+     "The author would most likely disagree with which statement?",
+     [
+      "Libraries help students without space at home",
+      "The internet has made libraries unnecessary",
+      "Third places help hold communities together",
+      "Libraries bring different people together"
+     ],
+     1,
+     "The last paragraph says that argument misses the point."
+    ],
+    [
+     "The phrase ‘the quiet company of others who are working too’ suggests that:",
+     [
+      "Libraries are lonely places",
+      "Working alongside others has value, even without talking",
+      "Students should study in groups",
+      "Libraries should be noisier"
+     ],
+     1,
+     "It points to the value of being among others who are working, without conversation."
+    ]
+   ]
+  },
+  {
+   "id": "city-floods",
+   "area": "English",
+   "title": "Why our cities flood",
+   "text": [
+    "Every monsoon, the same pictures return: buses stalled in knee-deep water, cars floating in underpasses, residents wading home with their shoes in their hands. It is tempting to blame the rain. But the rain is not new. What has changed is the ground it falls on.",
+    "A city once had many ways of absorbing water. Lakes and tanks stored it, wetlands soaked it up, and open soil let it sink slowly into the earth. As cities have grown, many of these have been built over. Lakes have become housing colonies, drains have been narrowed or covered, and almost every surface has been paved. Water that once sank into the ground now races across concrete towards drains that were never designed to carry it.",
+    "Engineers can build bigger drains, and sometimes they must. But a city that wants to stop flooding has to give water somewhere to go: by protecting the lakes that remain, by restoring wetlands, and by leaving more ground unpaved. Flooding, in other words, is less a natural disaster than a planning decision made slowly, one building at a time."
+   ],
+   "qs": [
+    [
+     "What is the author’s main argument?",
+     [
+      "Cities flood mainly because rainfall has increased",
+      "Urban flooding is largely caused by how cities have built over places that absorbed water",
+      "Bigger drains alone will end flooding",
+      "Monsoons should be predicted better"
+     ],
+     1,
+     "The author says the rain is not new; the ground it falls on has changed."
+    ],
+    [
+     "Which of the following does the passage NOT give as a way a city once absorbed water?",
+     [
+      "Lakes and tanks",
+      "Wetlands",
+      "Open soil",
+      "Underground metro tunnels"
+     ],
+     3,
+     "Tunnels are not mentioned as absorbing water."
+    ],
+    [
+     "The statement that flooding is ‘a planning decision made slowly, one building at a time’ means that:",
+     [
+      "Flooding is caused by one bad decision",
+      "Many small building choices over time have led to flooding",
+      "Planners want cities to flood",
+      "Buildings cause rain"
+     ],
+     1,
+     "It points to the build-up of many small decisions."
+    ],
+    [
+     "What is the author’s view of building bigger drains?",
+     [
+      "They are useless",
+      "They are sometimes necessary but not enough on their own",
+      "They are the only solution",
+      "They make flooding worse"
+     ],
+     1,
+     "The author says engineers sometimes must build them, but water also needs somewhere to go."
+    ]
+   ]
+  },
+  {
+   "id": "four-day-week",
+   "area": "Logical Reasoning",
+   "title": "A shorter working week",
+   "text": [
+    "In a six-month trial, dozens of British companies moved their staff to a four-day week with no cut in pay. At the end, most companies chose to continue with the shorter week, and many employees reported less stress and better sleep. Supporters of the idea now argue that every company should adopt a four-day week, since it makes workers happier at no cost to the business.",
+    "Sceptics raise several points. The companies chose to take part, and firms that expected the change to work were more likely to volunteer. Many were small offices in which work could be reorganised easily; a hospital or a factory running round the clock faces different problems. And six months may be too short to show whether productivity holds up once the novelty wears off.",
+    "Supporters reply that the results are at least strong evidence that the shorter week can work in many offices, and that other firms should try it for themselves."
+   ],
+   "qs": [
+    [
+     "Which of the following, if true, would most strengthen the supporters’ case that every company should adopt the shorter week?",
+     [
+      "The companies in the trial were all small offices",
+      "A similar trial in hospitals and factories also kept output steady with no cut in pay",
+      "Some employees disliked working longer days",
+      "The trial lasted only six months"
+     ],
+     1,
+     "It answers the sceptics’ concern that the trial did not include round-the-clock workplaces."
+    ],
+    [
+     "The sceptics’ first point is mainly that:",
+     [
+      "The workers lied about their stress",
+      "The companies that volunteered may not represent all companies",
+      "Six months is too long",
+      "Pay was cut in secret"
+     ],
+     1,
+     "Firms expecting success were more likely to volunteer, so the sample may be biased."
+    ],
+    [
+     "The supporters’ conclusion that ‘every company should adopt a four-day week’ assumes that:",
+     [
+      "What worked for the companies in the trial will work for all companies",
+      "Workers do not want to be happier",
+      "Productivity always falls",
+      "Hospitals are offices"
+     ],
+     0,
+     "Generalising from the trial to every company assumes the results apply everywhere."
+    ],
+    [
+     "The supporters’ final reply does what?",
+     [
+      "Strengthens their claim to cover every firm",
+      "Narrows their claim to many offices and invites others to test it",
+      "Admits the trial failed",
+      "Attacks the sceptics personally"
+     ],
+     1,
+     "They now say it can work in many offices, a narrower claim."
+    ]
+   ]
+  },
+  {
+   "id": "coaching",
+   "area": "Logical Reasoning",
+   "title": "Does coaching cause success?",
+   "text": [
+    "An advertisement for a coaching institute claims: ‘Eighty per cent of last year’s top 100 rankers in the entrance exam studied with us. Join us, and you too can be a topper.’",
+    "The claim may be true and still prove little. If the institute is the largest in the country and enrols a large share of all serious candidates, many toppers would be its students whether or not its teaching made any difference. The advertisement also says nothing about the thousands of its students who did not rank highly. Further, students who join an expensive coaching programme may already differ from others: they may be more motivated, have more time to study, or come from schools that prepared them better.",
+    "To know whether the coaching itself helps, one would need to compare similar students, alike in ability and effort, some of whom joined the institute and some of whom did not."
+   ],
+   "qs": [
+    [
+     "Which of the following, if true, most weakens the advertisement’s implied claim?",
+     [
+      "The institute’s fees are high",
+      "The institute enrols about eighty per cent of all candidates who take the exam seriously",
+      "Toppers often thank their parents",
+      "The exam is held once a year"
+     ],
+     1,
+     "If it enrols that share of serious candidates, eighty per cent of toppers would be its students regardless of teaching quality."
+    ],
+    [
+     "What does the passage say the advertisement leaves out?",
+     [
+      "The number of its students who did not rank highly",
+      "The name of the exam",
+      "The address of the institute",
+      "The fees of rival institutes"
+     ],
+     0,
+     "It says nothing about the thousands of its students who did not rank highly."
+    ],
+    [
+     "The passage suggests that students who join expensive coaching may do well partly because:",
+     [
+      "Coaching is always useless",
+      "They may already be more motivated or better prepared",
+      "The exam favours them",
+      "They study less"
+     ],
+     1,
+     "The second paragraph lists these differences."
+    ],
+    [
+     "Which study design would best test whether the coaching helps?",
+     [
+      "Asking toppers which institute they liked",
+      "Comparing similar students, alike in ability and effort, who did and did not join",
+      "Counting the institute’s advertisements",
+      "Surveying the teachers"
+     ],
+     1,
+     "The last paragraph describes exactly this comparison."
+    ]
+   ]
+  }
  ]
 }

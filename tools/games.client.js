@@ -228,16 +228,17 @@ const game={mode:null,timers:[],me:'You',
     this.stop();this.mode='psg';
     const pick=fresh('ps',GM.passages,x=>x.id)[0];markSeen('ps',pick.id);
     this.p={P:pick,i:0,score:0,right:0,wrong:0,skip:0,times:[],log:[]};
+    const n=pick.qs.length;
     this.set('play-psg',`${this.bar('Passage practice','<span id="pqn"></span>')}
+<div class="examstrip"><span>${esc(pick.area)}</span><span class="estat">Score <b id="pscore">0</b></span><span class="etimer" id="ptimer" role="timer" aria-label="Time left for this question"><i class="clock" id="pclock"><i id="pclocki"></i></i><b id="psecs">1:10</b></span></div>
 <div class="pgrid">
-<article class="passage" id="ptext" tabindex="0" aria-labelledby="ptitle"><p class="parea">${esc(pick.area)}</p><h3 id="ptitle">${esc(pick.title)}</h3>${pick.text.map(t=>`<p>${esc(t)}</p>`).join('')}</article>
+<article class="passage" id="ptext" tabindex="0" aria-labelledby="ptitle"><p class="phead" id="ptitle">Passage <span>(Questions 1 to ${n})</span></p><h3>${esc(pick.title)}</h3>${pick.text.map(t=>`<p>${esc(t)}</p>`).join('')}</article>
 <div class="pq" id="pq">
-<div class="pclockrow"><div class="clock" id="pclock"><i id="pclocki"></i></div><span class="psecs" id="psecs"></span></div>
-<div class="pscore"><span>Score <b id="pscore">0</b></span><span>+1 right, −0.25 wrong, 0 if time runs out</span></div>
-<p class="pquestion" id="pquestion"></p>
-<div class="choices" id="popts" role="group" aria-label="Options"></div>
-<div class="note" id="pwhy" hidden></div>
+<p class="pquestion"><b id="pnum"></b> <span id="pquestion"></span></p>
+<div class="popts" id="popts" role="group" aria-label="Options"></div>
+<div class="pfeed" id="pwhy" hidden></div>
 <div class="gnext" id="pnext" hidden><button class="gact" type="button" data-act="pnext"></button></div>
+<p class="pmark">Marking: +1 for a right answer, −0.25 for a wrong one, 0 if time runs out.</p>
 </div></div>`);
     this.pDraw();
   },
@@ -245,26 +246,27 @@ const game={mode:null,timers:[],me:'You',
     this.clearT();const p=this.p,q=p.P.qs[p.i];
     $('pqn').textContent=`Question ${p.i+1} of ${p.P.qs.length}`;
     $('pquestion').textContent=q[0];
-    $('popts').innerHTML=q[1].map((v,k)=>`<button type="button" class="choice" data-act="pa" data-k="${k}"><span class="cl">${LET[k]}</span><span class="ct">${esc(v)}</span><span class="cm" aria-hidden="true"></span></button>`).join('');
+    p.order=shuffle([0,1,2,3]);$('pnum').textContent=(p.i+1)+'.';
+    $('popts').innerHTML=p.order.map((k,j)=>`<button type="button" class="popt" data-act="pa" data-k="${k}"><span class="pl">(${LET[j]})</span><span class="pt">${esc(q[1][k])}</span><span class="pm" aria-hidden="true"></span></button>`).join('');
     $('pwhy').hidden=true;$('pnext').hidden=true;
     if(p.i)sfx.play('turn');
-    const ck=$('pclock'),f=$('pclocki');ck.classList.remove('late');f.classList.remove('run','held');void f.offsetWidth;f.style.animationDuration='70s';f.classList.add('run');
+    const f=$('pclocki');$('ptimer').classList.remove('late');f.classList.remove('run','held');void f.offsetWidth;f.style.animationDuration='70s';f.classList.add('run');
     p.t0=performance.now();p.open=true;
-    const tick=()=>{if(!p.open)return;const left=Math.max(0,Math.ceil(70-(performance.now()-p.t0)/1000));$('psecs').textContent=left+'s';if(left<=10)ck.classList.add('late');if(left>0)this.later(tick,250)};tick();
+    const tick=()=>{if(!p.open)return;const left=Math.max(0,Math.ceil(70-(performance.now()-p.t0)/1000));$('psecs').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('ptimer').classList.toggle('late',left<=10);if(left>0)this.later(tick,250)};tick();
     this.later(()=>{if(p.open)this.pAnswer(-1)},70000);
     const pq=$('pq');pq.classList.remove('turn');void pq.offsetWidth;pq.classList.add('turn');
     this.say(`Question ${p.i+1} of ${p.P.qs.length}. ${q[0]}`);
   },
   pAnswer(k){
     const p=this.p,q=p.P.qs[p.i];if(!p.open)return;p.open=false;
-    $('pclocki').classList.add('held');$('psecs').textContent='';
+    $('pclocki').classList.add('held');
     const secs=Math.min(70,Math.round((performance.now()-p.t0)/1000));p.times.push(secs);
     const ok=k===q[2],skip=k<0;
     for(const b of $('popts').querySelectorAll('button')){const kk=+b.dataset.k;b.disabled=true;if(kk===q[2])b.classList.add('ok');else if(kk===k)b.classList.add('no')}
     if(ok){p.right++;p.score+=1;sfx.play('right')}else if(skip){p.skip++;sfx.play('wrong')}else{p.wrong++;p.score-=.25;sfx.play('wrong')}
     p.log.push([q,ok,skip]);
     $('pscore').textContent=fmtScore(p.score);
-    $('pwhy').innerHTML=`<p class="dlab">${ok?'Correct, +1':skip?'Time up, 0':'Incorrect, −0.25'}</p><p>${esc(q[3])}</p>`;$('pwhy').hidden=false;
+    $('pwhy').innerHTML=`<p class="pverdict ${ok?'ok':'no'}">${ok?'Correct. +1':skip?`Time up. 0. The answer is (${LET[p.order.indexOf(q[2])]}).`:`Incorrect. −0.25. The answer is (${LET[p.order.indexOf(q[2])]}).`}</p><p>${esc(q[3])}</p>`;$('pwhy').hidden=false;
     const last=p.i===p.P.qs.length-1,nb=$('pnext');nb.hidden=false;nb.querySelector('button').innerHTML=(last?'See your result':'Next question')+' <span aria-hidden="true">→</span>';
     this.say(`${ok?'Correct, plus 1':skip?'Time up, 0':'Incorrect, minus 0.25'}. ${q[3]}`);
     this.later(()=>nb.querySelector('button').focus({preventScroll:true}),300);
