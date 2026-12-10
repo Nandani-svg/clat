@@ -472,8 +472,8 @@ const game={mode:null,timers:[],me:'You',
 <aside class="omr" aria-label="Answer sheet">
 <div class="omrhead"><b>Answer sheet</b><span class="etimer" id="ptimer" role="timer" aria-label="Time left"><i class="clock"><i id="pclocki"></i></i><b id="psecs">${mm(total)}</b></span></div>
 <p class="omrnote">Fill one bubble for each question. Tap a filled bubble again to clear it.</p>
-<ol class="omrrows">${pick.qs.map((q,i)=>`<li><span class="onum" aria-hidden="true">${i+1}</span><span class="bubbles" role="radiogroup" aria-label="Question ${i+1}">${[0,1,2,3].map(j=>`<button type="button" class="bub" role="radio" aria-checked="false" aria-label="Question ${i+1}, option ${LET[j]}" data-act="pf" data-q="${i}" data-j="${j}">${LET[j]}</button>`).join('')}</span></li>`).join('')}</ol>
-<p class="omrcount" id="pcount">0 of ${n} answered</p>
+<ol class="omrrows">${pick.qs.map((q,i)=>`<li id="orow${i}"><button type="button" class="onum" data-act="pgo" data-q="${i}" aria-label="Go to question ${i+1}">${i+1}</button><span class="bubbles" role="radiogroup" aria-label="Question ${i+1}">${[0,1,2,3].map(j=>`<button type="button" class="bub" role="radio" aria-checked="false" aria-label="Question ${i+1}, option ${LET[j]}" data-act="pf" data-q="${i}" data-j="${j}"><span>${LET[j]}</span></button>`).join('')}</span></li>`).join('')}</ol>
+<div class="omrbar" aria-hidden="true"><i id="pbar"></i></div><p class="omrcount" id="pcount">0 of ${n} answered</p><span class="omrstamp" id="pstamp" aria-hidden="true">Submitted</span>
 <button class="gact psub" type="button" data-act="psub" id="omrsub">Submit answer sheet</button>
 <p class="pmark">Marking: +1 right, −0.25 wrong, 0 for a blank.</p>
 </aside></div>`);
@@ -487,13 +487,20 @@ const game={mode:null,timers:[],me:'You',
     P.marks[i]=P.marks[i]===j?-1:j;P.confirm=false;
     for(const b of document.querySelectorAll(`.bub[data-q="${i}"]`)){const on=+b.dataset.j===P.marks[i];b.classList.toggle('on',on);b.setAttribute('aria-checked',on)}
     const done=P.marks.filter(m=>m>=0).length;$('pcount').textContent=`${done} of ${P.marks.length} answered`;$('omrsub').textContent='Submit answer sheet';
+    $('pbar').style.width=(100*done/P.marks.length)+'%';$('orow'+i).classList.toggle('done',P.marks[i]>=0);
+    const bq=$('bq'+i);bq.classList.remove('flash');void bq.offsetWidth;if(P.marks[i]>=0)bq.classList.add('flash');
     sfx.play('hit');
   },
   pSubmit(auto){
     const P=this.p;if(!P||!P.open)return;
     const blank=P.marks.filter(m=>m<0).length;
     if(!auto&&blank&&!P.confirm){P.confirm=true;$('omrsub').textContent=`${blank} left blank. Submit anyway?`;this.say(`${blank} questions are blank. Press submit again to submit anyway.`);return}
-    P.open=false;this.stop();this.mode='end';
+    P.open=false;this.clearT();
+    $('pstamp').classList.add('press');sfx.play('stamp');for(const b of document.querySelectorAll('.bub,.onum,#omrsub'))b.disabled=true;
+    this.later(()=>this.pResult(auto),calm()?150:850);
+  },
+  pResult(auto){
+    const P=this.p;this.stop();this.mode='end';
     const qs=P.P.qs,n=qs.length,used=Math.min(P.total,Math.round((performance.now()-P.t0)/1000));
     let score=0,right=0,wrong=0;
     const res=qs.map((q,i)=>{const pos=P.orders[i].indexOf(q[2]),m=P.marks[i],ok=m===pos;if(m<0)return{q,i,pos,m,mark:0};if(ok){right++;score+=1}else{wrong++;score-=.25}return{q,i,pos,m,mark:ok?1:-.25}});
@@ -502,14 +509,15 @@ const game={mode:null,timers:[],me:'You',
     const rows=res.map(r=>`<li class="${r.mark>0?'ok':'no'}"><span class="rn">${r.i+1}</span><span class="rt">${esc(r.q[0])}<span class="keyline">Your answer ${r.m<0?'<span class="kb blank">–</span>':bub(r.m,r.mark>0?'right':'wrong')} Correct ${bub(r.pos,'right')} <em>${esc(r.q[1][r.q[2]])}</em></span><small>${esc(r.q[3])}</small></span><span class="rv">${r.mark>0?'+1':r.mark<0?'−0.25':'0'}</span></li>`).join('');
     this.set('end',`${this.bar('Passage practice','Result')}
 <div class="judg"><p class="eyebrow">${esc(P.P.title)}${auto?', submitted when time ran out':''}</p>
-<p class="jscore"><b>${fmtScore(score)}</b><span>out of ${n}</span></p>
+<div class="pres"><svg class="pring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="pr-bg"/><circle cx="60" cy="60" r="52" class="pr-fg" id="pring" style="--p:${right/n}"/></svg><div class="pres-t"><p class="jscore"><b id="psc">0</b><span>out of ${n}</span></p><p class="pacc">${Math.round(100*right/n)}% accuracy</p></div></div>
 <p class="jline">${right} right, ${wrong} wrong, ${n-right-wrong} blank. Time used ${Math.floor(used/60)}:${String(used%60).padStart(2,'0')} of ${Math.floor(P.total/60)}:${String(P.total%60).padStart(2,'0')}.</p>
 <h3 class="akey">Answer key</h3>
 <ol class="ledger pledger">${rows}</ol>
 <div class="jacts"><button class="gact" type="button" data-act="psg">Next passage <span aria-hidden="true">→</span></button><button class="glink" type="button" data-act="home">Back to games</button></div></div>`);
-    sfx.play('stamp');sfx.play(score>=n*.75?'win':score>0?'right':'lose',250);if(score===n)sfx.play('cheer',650);
+    sfx.play(score>=n*.75?'win':score>0?'right':'lose');if(score===n)sfx.play('cheer',400);
+    const ps=$('psc');if(calm())ps.textContent=fmtScore(score);else{const t0=performance.now(),run=t=>{const k=Math.min(1,(t-t0)/900),v=score*(1-Math.pow(1-k,3));ps.textContent=fmtScore(Math.round(v*4)/4);if(k<1&&ps.isConnected)requestAnimationFrame(run)};requestAnimationFrame(run)}
     this.say(`Result: ${fmtScore(score)} out of ${n}. ${right} right, ${wrong} wrong, ${n-right-wrong} blank.`);
-    this.el().querySelector('.gact').focus();
+    this.el().querySelector('.gact').focus({preventScroll:true});this.el().scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'});
   },
   count(el,from,to,ms=450){
     if(from===to){el.textContent=to;return}
@@ -524,6 +532,7 @@ $('gm').addEventListener('click',e=>{
   if(a==='psg')return game.psg();
   if(a==='pf')return game.pFill(+b.dataset.q,+b.dataset.j);
   if(a==='psub')return game.pSubmit(false);
+  if(a==='pgo'){const q=$('bq'+b.dataset.q);if(q){q.scrollIntoView({behavior:calm()?'auto':'smooth',block:'center'});q.classList.remove('flash');void q.offsetWidth;q.classList.add('flash')}return}
   if(a==='area'){rec.put('oarea',b.dataset.a);for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);return}
   if(a==='home')return game.home();
   if(a==='obj')return game.obj();
