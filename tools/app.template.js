@@ -23,7 +23,7 @@ const PART={E:'Part I',G:'Part II',L:'Part III',R:'Part IV',Q:'Part V'};
 const today=()=>Math.floor((Date.now()+5.5*3600e3)/864e5);
 const stampDate=v=>typeof v==='number'?new Date(v*864e5).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}).toUpperCase():'CLAT 2028';
 let justStamped=null;
-const lec=([n,id,sec,ch],q)=>`<li class="lec ${seen(id)?'seen':''}"><button class="chk ring" data-v="${id}" aria-pressed="${seen(id)}" aria-label="Watched: ${esc(n)}"><span>${CHECK}</span></button><a href="${url(id)}" target="_blank" rel="noopener"><span class="lt">${hl(n,q)}</span>${sec<120?'<span class="tag">1-min short</span>':''}<span class="dur">${dur(sec)}</span></a>${ch?`<div class="by">${esc(ch)}</div>`:''}</li>`;
+const lec=([n,id,sec,ch],q,first)=>`<li class="lec ${seen(id)?'seen':''}"><button class="chk ring" data-v="${id}" aria-pressed="${seen(id)}" aria-label="Watched: ${esc(n)}"><span>${CHECK}</span></button><a href="${url(id)}" target="_blank" rel="noopener"><span class="lt">${hl(n,q)}</span>${sec<120?'<span class="tag">1-min short</span>':''}<span class="dur">${dur(sec)}</span></a>${first||ch?`<div class="by">${first?'<span class="core">Start here</span>':''}${first&&ch?' · ':''}${ch?esc(ch):''}</div>`:''}</li>`;
 const metaOf=t=>{const w=t.v.filter(v=>seen(v[1])).length,tot=t.v.reduce((a,v)=>a+v[2],0);return `<span>${w} of ${t.v.length} lectures</span><span>${dur(tot)}</span>`};
 const match=(t,q)=>!q||(t.t+' '+t.sub.join(' ')+' '+t.v.map(v=>v[0]).join(' ')).toLowerCase().includes(q);
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
@@ -31,6 +31,7 @@ function render(){
   for(const d of app.querySelectorAll('details[open]'))open.add(d.dataset.id);
   const nt=TOP.filter(fin).length,nv=ALLV.filter(seen).length;
   drawScore();
+  drawPace();
   drawStanding(false);
   document.getElementById('tot').innerHTML=`<b>${nt} of ${TOP.length}</b> topics finished and <b>${nv} of ${ALLV.length}</b> lectures watched.`;
   const q=qEl.value.trim().toLowerCase();
@@ -41,7 +42,7 @@ function render(){
     ${l.map(t=>`<div class="topic ${fin(t)?'done':''} ${justStamped===t.id?'shake':''}"><button class="chk box" data-t="${t.id}" aria-pressed="${fin(t)}" aria-label="Finished: ${esc(t.t)}"><span>${CHECK}</span></button>
     <details data-id="${t.id}" ${open.has(t.id)||q?'open':''}><summary><span class="code">${code(t.id)}</span><span class="name">${hl(t.t,q)}</span>${fin(t)?`<span class="stamp ${justStamped===t.id?'thump':''}" aria-hidden="true"><b>DONE</b><i>${stampDate(S.done[t.id])}</i></span>`:''}<span class="meta">${metaOf(t)}</span></summary>
     <div class="body"><div class="covers"><div class="field">Covers</div><ul>${t.sub.map(x=>`<li>${hl(x,q)}</li>`).join('')}</ul></div>
-    <div class="lects"><div class="field">Lectures</div><ol>${t.v.map(v=>lec(v,q)).join('')}</ol><a class="more" href="${ys(t.q.replace(/^CLAT /,''))}" target="_blank" rel="noopener">Search Origin CLAT for “${esc(t.q.replace(/^CLAT /,''))}”</a></div></div></details></div>`).join('')}
+    <div class="lects"><div class="field">Lectures</div><ol>${t.v.map((v,i)=>lec(v,q,i===0)).join('')}</ol><a class="more" href="${ys(t.q.replace(/^CLAT /,''))}" target="_blank" rel="noopener">Search Origin CLAT for “${esc(t.q.replace(/^CLAT /,''))}”</a></div></div></details></div>`).join('')}
     ${q||hide?'':`<div class="whole"><div class="field">Lectures covering the whole part</div><ol class="lects">${SECV[s].map(v=>lec(v,'')).join('')}</ol></div>`}</section>`}).join('')||`<p class="empty">Nothing matches “${esc(qEl.value)}”. Try a shorter word.</p>`;
   justStamped=null;
   if(window.__mxRefresh)__mxRefresh();
@@ -193,6 +194,39 @@ $('logout').addEventListener('click',async()=>{
 });
 
 // ---- score rings ----
+// ---- pace planner ----
+// Hours left = the "start here" (first) lecture of every unfinished topic, at the chosen speed and hours a day.
+// The two choices are device preferences, so they stay in this browser; the server only stores progress.
+const HRS=[0.5,1,1.5,2,3,4],SPD=[1,1.25,1.5,2],PK='clat-pace';
+const PACE=(()=>{try{const p=JSON.parse(localStorage.getItem(PK))||{};return{h:HRS.includes(p.h)?p.h:1.5,x:SPD.includes(p.x)?p.x:1}}catch(e){return{h:1.5,x:1}}})();
+const hm=s=>{const m=Math.round(s/60);return m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' m':m+' min'};
+let paceBuilt=false,paceShown=null;
+function drawPace(){
+  const el=$('pace');if(!el)return;
+  if(!paceBuilt){
+    const chips=(name,list,cur,fmt)=>list.map((v,i)=>`<input type="radio" name="${name}" id="${name}${i}" value="${v}" ${cur===v?'checked':''}><label for="${name}${i}">${fmt(v)}</label>`).join('');
+    el.innerHTML=`<div class="pacetop"><div><p class="field">Your pace</p><p class="pleft"><b id="phl" aria-live="polite"></b> <span>left to watch</span></p></div><p class="pfin" id="pfin"></p></div>
+    <div class="pmeter" aria-hidden="true"><i id="pbar"></i></div><p class="pmlab"><span id="pdone"></span><span id="ptot"></span></p>
+    <div class="pctrl"><fieldset><legend>I can study, per day</legend><div class="chips">${chips('ph',HRS,PACE.h,v=>v<1?'½ h':v+' h')}</div></fieldset>
+    <fieldset><legend>I watch lectures at</legend><div class="chips">${chips('px',SPD,PACE.x,v=>v+'×')}</div></fieldset></div>
+    <p class="pnote">Counts the lecture marked <span class="core">Start here</span> in each topic you haven’t finished. The other lectures are extra.</p>`;
+    el.addEventListener('change',e=>{const v=Number(e.target.value);if(e.target.name==='ph')PACE.h=v;else if(e.target.name==='px')PACE.x=v;else return;try{localStorage.setItem(PK,JSON.stringify(PACE))}catch(err){}drawPace()});
+    paceBuilt=true;
+  }
+  const all=TOP.reduce((a,t)=>a+t.v[0][2],0),left=TOP.reduce((a,t)=>a+(fin(t)||seen(t.v[0][1])?0:t.v[0][2]),0);
+  const real=left/PACE.x,days=Math.ceil(real/3600/PACE.h);
+  const end=new Date();end.setHours(0,0,0,0);end.setDate(end.getDate()+days);
+  const wk=Math.floor((EXAM-end)/864e5/7);
+  $('pfin').innerHTML=left===0?'Every topic is done. Spend the time left on past papers and revision.'
+    :`At ${PACE.h} h a day${PACE.x>1?` at ${PACE.x}× speed`:''}, you’ll finish by <mark>${end.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'long',year:'numeric'})}</mark>. `+(wk>=1?`That leaves about ${plural(wk,'week')} for revision and mocks before CLAT.`:'<b class="late">That’s too close to CLAT. Add more time a day.</b>');
+  const p=100-left/all*100;
+  requestAnimationFrame(()=>{$('pbar').style.width=p.toFixed(1)+'%'});
+  $('pdone').textContent=`${Math.round(p)}% of the start-here lectures watched`;
+  $('ptot').textContent=`${hm(all)} in all at 1× speed`;
+  const from=paceShown==null?real:paceShown;paceShown=real;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||from===real){$('phl').textContent=hm(real);return}
+  const t0=performance.now(),step=t=>{const k=Math.min(1,(t-t0)/650),e=1-(1-k)**3;$('phl').textContent=hm(from+(real-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+}
 const SHORT={E:'English',G:'GK',L:'Legal',R:'Logical',Q:'Quant'};
 const ringSvg=(size,w)=>{const r=(size-w)/2;return `<svg class="ringv" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle class="trk" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke-width="${w}"/><circle class="val" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke-width="${w}" pathLength="100" stroke-dasharray="0 100"/></svg>`};
 let scoreBuilt=false;

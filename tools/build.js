@@ -13,6 +13,18 @@ T('L5').v = [
 // Official QT syllabus includes basic statistics.
 T('Q4').t = 'Averages & basic statistics';
 T('Q4').sub = ['Simple & weighted averages', 'Mean, median & mode', 'Reading averages from tables'];
+// Dedicated lectures for topics that only had general one-shots (all verified playable, Dec 2026).
+// put(id, videos) puts these first: a topic's first lecture is its "start here" lecture, the one the pace planner counts.
+const put = (id, vids) => { const t = T(id); t.v = [...vids, ...t.v.filter(v => !vids.some(n => n[1] === v[1]))]; };
+put('E4', [['Main idea based questions', 'mr6HkyaSBV0', 3141, 'PW CLAT'], ['How to find the title of a passage', 'A4wkbrdWbC4', 1457, '12 Minutes to CLAT']]);
+put('GS6', [['CLAT 2027 Indian polity', 'jYE94aw9WIk', 4448, 'Law Prep Tutorial']]);
+put('GS8', [['General science: physics', 'OaNBY2uJfks', 3141, 'Adda247'], ['General science: chemistry', 'j39KKaErF2Y', 3143, 'Adda247'], ['Important inventions & discoveries', 'WxwOgzkPGxw', 755, 'StudyIQ']]);
+put('R6', [['Cause & effect statements', 'NiA26NIq4cg', 1970, 'PW CLAT'], ['Statement & course of action (one shot)', '_w0pfHv35tE', 2045, 'Law Wallah']]);
+put('Q9', [['Linear equations: complete basics', 'va1DT5T4lfI', 4370, 'Viral Maths']]);
+T('Q3').v.push(['Mixture & alligation one shot', '2AcVWraGWEw', 5590, 'Law Prep Tutorial']);
+T('Q4').v.push(['Statistics in one shot (mean, median, mode)', 'HIJQTslEX6A', 2913, 'Adda247']);
+put('E6', [T('E6').v.find(v => v[1] === 'CQh6LD0hL-0')]); // grammar-only lecture before the 6-hour English marathon
+
 // Past-paper videos were mislabelled; these are the verified titles.
 D.SECV = {
   E: [['RC & CR marathon (CLAT 2027)', 'VraL_D8mWlY', 24537]],
