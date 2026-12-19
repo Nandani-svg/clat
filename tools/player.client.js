@@ -24,15 +24,15 @@ function stTick(){
   clearTimeout(tickId);if(run)tickId=setTimeout(stTick,1000-(studied()%1000));
 }
 // Pop-out: an always-on-top mini window (Chrome/Edge desktop) that floats over YouTube or any other app.
-const PIPCSS=`*{box-sizing:border-box}body{margin:0;height:100vh;display:grid;place-items:center;background:#0b0c10;color:#eceae6;font:500 14px system-ui,sans-serif}
-.pp{display:flex;align-items:center;gap:16px;padding:0 18px;width:100%}.pp div{flex:1}
-#pt{display:block;font:700 40px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-body.run #pt{color:#ffb547;text-shadow:0 0 22px rgba(255,181,71,.45)}span{color:#8f909b;font-size:13px}
-button{font:600 15px system-ui,sans-serif;color:#1b1205;background:#ffb547;border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
-body:not(.run) button{background:#2a2c36;color:#eceae6}`;
+const PIPCSS=`*{box-sizing:border-box}body{margin:0;height:100vh;display:grid;place-items:center;background:#0d0d0c;color:#e8e3d7;font:500 11px ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}
+.pp{display:flex;align-items:center;gap:14px;padding:0 14px;width:100%}.pp div{flex:1;display:flex;align-items:baseline;gap:10px}
+#pt{font:italic 400 34px/1 Georgia,serif;letter-spacing:-.02em;text-transform:none;font-variant-numeric:tabular-nums}
+span{color:#8b877e}
+button{font:500 11px ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#0d0d0c;background:#e8e3d7;border:1px solid #e8e3d7;padding:9px 14px;cursor:pointer}
+body.run button{background:transparent;color:#e8e3d7;border-color:#3a3934}`;
 async function popOut(){
   if(pip){pip.focus();return}
-  try{pip=await documentPictureInPicture.requestWindow({width:300,height:120})}catch(e){pip=null;return}
+  try{pip=await documentPictureInPicture.requestWindow({width:320,height:130})}catch(e){pip=null;return}
   const st=pip.document.createElement('style');st.textContent=PIPCSS;pip.document.head.append(st);
   pip.document.title='Study timer';
   pip.document.body.innerHTML='<div class="pp"><div><b id="pt"></b><span>studied today</span></div><button id="pb" type="button"></button></div>';
