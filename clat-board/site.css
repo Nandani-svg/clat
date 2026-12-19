@@ -1,7 +1,7 @@
 /* Public pages (syllabus, topics, maxims): the board's case-file look, readable without signing in. */
-:root{color-scheme:dark; --paper:#0d0d0c;--sheet:#121211;--ink:#e8e3d7;--mute:#8b877e; --line:#2a2926;--violet:#e8e3d7;--vtint:rgba(232,227,215,.07);--tape:#a8a296; --hl:#e8e3d7;--on-v:#0d0d0c;--glow:none;--mono:"IBM Plex Mono",ui-monospace,monospace}
+:root{color-scheme:dark; --paper:#0d0d0c;--sheet:#121211;--ink:#e8e3d7;--mute:#8b877e; --line:#2a2926;--violet:#e8e3d7;--vtint:rgba(232,227,215,.07);--tape:#a8a296; --hl:#e8e3d7;--on-v:#0d0d0c;--glow:none;--mono:"Instrument Sans",system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "DM Sans",system-ui,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif}
 a{color:var(--violet)}
 .page{max-width:900px;margin:auto;padding:0 max(4vw,16px)}
 .top{display:flex;gap:8px 20px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:20px 0}
@@ -17,7 +17,7 @@ h2{font-size:clamp(23px,3.4vw,28px);margin:0 0 6px}
 .lead{color:var(--mute);font-size:18px;max-width:68ch;margin:0 0 10px}
 .crumbs{font-size:14.5px;color:var(--mute)}.crumbs a{color:var(--mute)}
 .part{padding-top:30px;scroll-margin-top:16px}
-.part .rn{color:var(--tape);font:700 15px "DM Sans",sans-serif;margin-right:8px;vertical-align:4px}
+.part .rn{color:var(--tape);font:700 15px "Instrument Sans",sans-serif;margin-right:8px;vertical-align:4px}
 .meta{color:var(--mute);margin:0 0 8px;font-size:15px}
 .tl,.lec,.cov{list-style:none;margin:0;padding:0}
 .tl li,.lec li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
@@ -34,13 +34,13 @@ h2{font-size:clamp(23px,3.4vw,28px);margin:0 0 6px}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
 .toc a{background:var(--paper);color:var(--ink);text-decoration:none;border-radius:20px;padding:6px 13px;font-size:14.5px;font-weight:600}
 .mx{margin:6px 0 0}.mx>div{padding:14px 0;border-bottom:1px solid var(--line)}
-.mx dt{font:700 21px "Instrument Serif",serif}.mx dt i{font:400 15px "DM Sans",sans-serif;color:var(--mute);margin-left:6px}
+.mx dt{font:700 21px "Instrument Serif",serif}.mx dt i{font:400 15px "Instrument Sans",sans-serif;color:var(--mute);margin-left:6px}
 .mx dd{margin:4px 0 0}.mx dd p{margin:2px 0}.mx .ex,.mx .src{font-size:15.5px}.mx b{color:var(--tape);font-weight:700}
 footer{padding:8px 0 50px;color:var(--mute);font-size:15px}footer b{color:var(--ink)}
 :focus-visible{outline:2.5px solid var(--violet);outline-offset:2px}
 /* About: a particulars table and clauses with their headings in the margin, like a filed document. */
 .about h1{margin-bottom:12px}.about .lead{color:var(--ink);font-size:19px;max-width:34em;margin:0 0 34px}
-.ptitle{font:700 15px "DM Sans",sans-serif;letter-spacing:0;color:var(--tape);margin:36px 0 10px}
+.ptitle{font:700 15px "Instrument Sans",sans-serif;letter-spacing:0;color:var(--tape);margin:36px 0 10px}
 .particulars{margin:0;border-top:1.5px solid var(--ink)}
 .particulars div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;padding:12px 0;border-bottom:1px solid var(--line)}
 .particulars dt{color:var(--mute);font-size:15px;font-weight:600}

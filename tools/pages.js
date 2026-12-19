@@ -27,7 +27,7 @@ function page({ title, desc, path, body, data = [] }) {
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0d0d0c">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
 <!-- Vercel Web Analytics: page views only, loaded from this domain, so the strict script policy still applies. -->
 <script src="/_vercel/insights/script.js" defer></script>

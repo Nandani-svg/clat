@@ -871,16 +871,16 @@ function stTick(){
   clearTimeout(tickId);if(run)tickId=setTimeout(stTick,1000-(studied()%1000));
 }
 // Pop-out: an always-on-top mini window (Chrome/Edge desktop) that floats over YouTube or any other app.
-const PIPCSS=`*{box-sizing:border-box}body{margin:0;height:100vh;display:grid;place-items:center;background:#0d0d0c;color:#e8e3d7;font:500 11px ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}
+const PIPCSS=`*{box-sizing:border-box}body{margin:0;height:100vh;display:grid;place-items:center;background:#0d0d0c;color:#e8e3d7;font:500 11px "Instrument Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .pp{display:flex;align-items:center;gap:14px;padding:0 14px;width:100%}.pp div{flex:1;display:flex;align-items:baseline;gap:10px}
-#pt{font:italic 400 34px/1 Georgia,serif;letter-spacing:-.02em;text-transform:none;font-variant-numeric:tabular-nums}
+#pt{font:italic 400 36px/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;text-transform:none;font-variant-numeric:tabular-nums}
 span{color:#8b877e}
-button{font:500 11px ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#0d0d0c;background:#e8e3d7;border:1px solid #e8e3d7;padding:9px 14px;cursor:pointer}
+button{font:500 11px "Instrument Sans",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0d0d0c;background:#e8e3d7;border:1px solid #e8e3d7;padding:9px 14px;cursor:pointer}
 body.run button{background:transparent;color:#e8e3d7;border-color:#3a3934}`;
 async function popOut(){
   if(pip){pip.focus();return}
   try{pip=await documentPictureInPicture.requestWindow({width:320,height:130})}catch(e){pip=null;return}
-  const st=pip.document.createElement('style');st.textContent=PIPCSS;pip.document.head.append(st);
+  const st=pip.document.createElement('style');st.textContent=PIPCSS;const fl=pip.document.createElement('link');fl.rel='stylesheet';fl.href='https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&family=Instrument+Serif:ital@1&display=swap';pip.document.head.append(fl,st);
   pip.document.title='Study timer';
   pip.document.body.innerHTML='<div class="pp"><div><b id="pt"></b><span>studied today</span></div><button id="pb" type="button"></button></div>';
   pip.document.getElementById('pb').addEventListener('click',timerToggle);
