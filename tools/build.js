@@ -54,7 +54,7 @@ const json = JSON.stringify({ SEC: D.SEC, TOP: D.TOP, SECV: D.SECV, MX, GAMES, I
 const out = __dirname + '/../clat-board/';
 const js = fs.readFileSync(__dirname + '/app.template.js', 'utf8');
 if (!js.includes('/*DATA*/')) throw new Error('app.template.js missing /*DATA*/');
-fs.writeFileSync(out + 'app.js', js.replace('/*DATA*/', () => 'const DATA=' + json + ';').replace('/*GAMES*/', () => fs.readFileSync(__dirname + '/games.client.js', 'utf8')));
+fs.writeFileSync(out + 'app.js', js.replace('/*DATA*/', () => 'const DATA=' + json + ';').replace('/*GAMES*/', () => fs.readFileSync(__dirname + '/games.client.js', 'utf8')).replace('/*PLAYER*/', () => fs.readFileSync(__dirname + '/player.client.js', 'utf8')));
 fs.writeFileSync(out + 'index.html', fs.readFileSync(__dirname + '/template.html', 'utf8').replace('/*MXTOTAL*/', MX.cards.length));
 // The server accepts only these ids, so nobody can earn points or merit-list places for made-up topics.
 const ids = { topics: D.TOP.map(t => t.id), videos: [...new Set(D.TOP.flatMap(t => t.v.map(v => v[1])).concat(Object.values(D.SECV).flat().map(v => v[1])))], maxims: MX.cards.map(c => c[0]) };

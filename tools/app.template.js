@@ -23,7 +23,7 @@ const PART={E:'Part I',G:'Part II',L:'Part III',R:'Part IV',Q:'Part V'};
 const today=()=>Math.floor((Date.now()+5.5*3600e3)/864e5);
 const stampDate=v=>typeof v==='number'?new Date(v*864e5).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}).toUpperCase():'CLAT 2028';
 let justStamped=null;
-const lec=([n,id,sec,ch],q,first)=>`<li class="lec ${seen(id)?'seen':''}"><button class="chk ring" data-v="${id}" aria-pressed="${seen(id)}" aria-label="Watched: ${esc(n)}"><span>${CHECK}</span></button><a href="${url(id)}" target="_blank" rel="noopener"><span class="lt">${hl(n,q)}</span>${sec<120?'<span class="tag">1-min short</span>':''}<span class="dur">${dur(sec)}</span></a>${first||ch?`<div class="by">${first?'<span class="core">Start here</span>':''}${first&&ch?' · ':''}${ch?esc(ch):''}</div>`:''}</li>`;
+const lec=([n,id,sec,ch],q,first)=>`<li class="lec ${seen(id)?'seen':''}"><button class="chk ring" data-v="${id}" aria-pressed="${seen(id)}" aria-label="Watched: ${esc(n)}"><span>${CHECK}</span></button><a href="${url(id)}" target="_blank" rel="noopener" data-ch="${esc(ch||'')}"><span class="lt">${hl(n,q)}</span>${sec<120?'<span class="tag">1-min short</span>':''}<span class="dur">${dur(sec)}</span></a>${first||ch?`<div class="by">${first?'<span class="core">Start here</span>':''}${first&&ch?' · ':''}${ch?esc(ch):''}</div>`:''}</li>`;
 const metaOf=t=>{const w=t.v.filter(v=>seen(v[1])).length,tot=t.v.reduce((a,v)=>a+v[2],0);return `<span>${w} of ${t.v.length} lectures</span><span>${dur(tot)}</span>`};
 const match=(t,q)=>!q||(t.t+' '+t.sub.join(' ')+' '+t.v.map(v=>v[0]).join(' ')).toLowerCase().includes(q);
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
@@ -368,7 +368,7 @@ const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('mxchips').addEventListener('click',e=>{const b=e.target.closest('button[data-cat]');if(!b||mx.busy)return;mx.cat=b.dataset.cat;mx.review=false;mx.build();mx.draw(true)});
 $('mxrev').onclick=()=>mx.decide('rev');$('mxknow').onclick=()=>mx.decide('know');$('mxflip').onclick=()=>mx.flip();$('mxundo').onclick=()=>mx.undo();
 document.addEventListener('keydown',e=>{
-  if(tab!=='mx'||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,#tabs,.chips'))return;
+  if(tab!=='mx'||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,#tabs,.chips,dialog'))return;
   if(e.key==='1'||e.key==='ArrowLeft'){e.preventDefault();mx.decide('rev')}
   else if(e.key==='2'||e.key==='ArrowRight'){e.preventDefault();mx.decide('know')}
   else if((e.key===' '||e.key==='Enter')&&!e.target.closest('button,a,#fc')){e.preventDefault();mx.flip()}
@@ -468,6 +468,7 @@ async function loadBoard(){
   }catch(e){if(e.status===401)return signedOut('Your session ended. Sign in again.');box.textContent=e.message}
 }
 
+/*PLAYER*/
 (async()=>{
   // Inside Claude, the Claude account is the login.
   if(window.claude&&claude.use){try{

@@ -14,34 +14,32 @@
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<meta name="theme-color" content="#eef3ea" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0b0c10">
 <meta name="apple-mobile-web-app-title" content="CLAT">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Outfit:wght@500..800&display=swap" rel="stylesheet">
 <style>
 /* IDEA: your CLAT prep as a law-office case file — "Meera v. CLAT 2028".
    Pale stamp-paper green behind white file sheets; violet rubber-stamp ink for everything you finish,
    red-tape red for file labels, a yellow highlighter for the one number that matters (days left).
    TYPE: Zilla Slab for titles and stamps, Hanken Grotesk for everything else.
    ONE BOLD THING: finishing a topic thumps a dated DONE stamp onto it. */
-:root{color-scheme:light dark;
- --paper:light-dark(#eef3ea,#14161a);--sheet:light-dark(#fff,#1d2026);--ink:light-dark(#16181d,#eceef1);--mute:light-dark(#5e6470,#9ba1ab);
- --line:light-dark(#dbe2d6,#333842);--violet:light-dark(#5a2d91,#bb9ef2);--vtint:light-dark(#efe8f7,#2a2338);--tape:light-dark(#c8203a,#ff7486);
- --hl:#ffe24a;--on-v:light-dark(#fff,#14161a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;
+ --paper:#0b0c10;--sheet:#14161c;--ink:#eceae6;--mute:#8f909b;
+ --line:#252731;--violet:#ffb547;--vtint:rgba(255,181,71,.12);--tape:#ff8a8a;
+ --hl:#ffcf70;--on-v:#1b1205;--glow:0 0 28px rgba(255,181,71,.28)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 "Hanken Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 "DM Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
 a{color:inherit}
 .page{max-width:900px;margin:auto;padding:0 max(4vw,16px)}
-.slab{font-family:"Zilla Slab",Georgia,serif;font-weight:700}
-h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;font-weight:700;margin:0;letter-spacing:-.015em}
+.slab{font-family:"Outfit",Georgia,serif;font-weight:700}
+h1,h2,h3{font-family:"Outfit",Georgia,serif;font-weight:700;margin:0;letter-spacing:-.015em}
 
 /* top bar + case title */
 .top{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-top:22px;font-size:14px}
-.brand{font:700 18px "Zilla Slab",serif;color:var(--tape)}
+.brand{font:700 18px "Outfit",serif;color:var(--tape)}
 .who{color:var(--mute)}.who b{color:var(--ink);font-weight:600}
 .link{border:0;background:none;padding:10px 0;font:inherit;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;text-align:left}
 .link:hover{color:var(--ink)}
@@ -52,27 +50,27 @@ h1 .v{color:var(--tape)}
 .due{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:baseline;margin-top:14px;color:var(--mute)}
 .due b{background:var(--hl);color:#16181d;padding:1px 8px;font-weight:700}
 /* advocate ranks: fine-line seals in one ink each (lighter inks in dark mode) */
-.rk-intern{--rk:light-dark(#4f6b5e,#9cc4b0)}.rk-junior{--rk:light-dark(#5a2d91,#c3a6f2)}.rk-senior{--rk:light-dark(#3b1e66,#a993e0)}.rk-judge{--rk:light-dark(#7a5200,#e0b45a)}
+.rk-intern{--rk:#9cc4b0}.rk-junior{--rk:#c3a6f2}.rk-senior{--rk:#a993e0}.rk-judge{--rk:#ffcf70}
 .seal{display:block;color:var(--rk);flex:none}
 .standing{display:flex;gap:14px;align-items:center;margin-top:18px;max-width:420px}
 .standing .seal{width:52px;height:52px;transition:opacity .3s}
 .stext{flex:1}.stext p{margin:0}
-.sname{font:700 19px/1.2 "Zilla Slab",serif;color:var(--rk)}
+.sname{font:700 19px/1.2 "Outfit",serif;color:var(--rk)}
 .spts{font-size:14px;color:var(--mute)}
 .sline{height:2px;background:var(--line);margin:7px 0 5px}.sline i{display:block;height:100%;width:0;background:var(--rk);transition:width .6s}
 .snext{font-size:13.5px;color:var(--mute)}
 .snext.promo{color:var(--rk);font-weight:600}
 .standing.up .seal{animation:sealin .5s ease-out}
 @keyframes sealin{from{opacity:0;transform:scale(.85)}}
-.rtag{display:inline-flex;align-items:center;gap:5px;font:600 12px/1.6 "Hanken Grotesk",sans-serif;color:var(--rk);border:1px solid color-mix(in srgb,var(--rk) 45%,transparent);border-radius:20px;padding:0 8px 0 3px;white-space:nowrap}
+.rtag{display:inline-flex;align-items:center;gap:5px;font:600 12px/1.6 "DM Sans",sans-serif;color:var(--rk);border:1px solid color-mix(in srgb,var(--rk) 45%,transparent);border-radius:20px;padding:0 8px 0 3px;white-space:nowrap}
 .rtag .seal{width:15px;height:15px}
 
 /* tabs as file dividers sitting on the sheet */
 .tabs{display:flex;gap:6px;align-items:flex-end}
-.tabs button{font:700 17px "Zilla Slab",serif;color:var(--violet);background:var(--vtint);border:0;border-radius:10px 10px 0 0;padding:12px 20px 11px;min-height:48px;cursor:pointer;display:flex;gap:8px;align-items:center;transition:padding .15s}
-.tabs button:hover{background:color-mix(in srgb,var(--vtint) 70%,var(--violet) 12%)}
-.tabs button[aria-selected=true]{background:var(--sheet);color:var(--ink);padding-top:15px}
-.tabs .new{min-width:21px;height:21px;padding:0 6px;border-radius:11px;background:var(--tape);color:#fff;font:700 12px/21px "Hanken Grotesk",sans-serif;text-align:center}
+.tabs button{font:600 16.5px "Outfit",serif;color:var(--mute);background:rgba(255,255,255,.03);border:0;border-radius:10px 10px 0 0;padding:12px 20px 11px;min-height:48px;cursor:pointer;display:flex;gap:8px;align-items:center;transition:padding .15s}
+.tabs button:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.tabs button[aria-selected=true]{background:var(--sheet);color:var(--violet);padding-top:15px;box-shadow:inset 0 2px 0 var(--violet)}
+.tabs .new{min-width:21px;height:21px;padding:0 6px;border-radius:11px;background:var(--tape);color:#fff;font:700 12px/21px "DM Sans",sans-serif;text-align:center}
 .sheet{background:var(--sheet);border-radius:0 10px 10px 10px;padding:34px clamp(18px,4.6vw,44px) 40px;margin-bottom:28px}
 
 /* progress seals */
@@ -82,13 +80,13 @@ h1 .v{color:var(--tape)}
 .ringv .val{stroke:var(--violet);stroke-linecap:round;transition:stroke-dasharray 1s cubic-bezier(.3,.7,.2,1)}
 .big{position:relative;width:168px;height:168px;flex:none}
 .big .pct,.small .pct{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.big .pct b{font:700 46px/1 "Zilla Slab",serif;color:var(--violet)}
+.big .pct b{font:700 46px/1 "Outfit",serif;color:var(--violet)}
 .big .pct span{font-size:13px;color:var(--mute);margin-top:4px}
 .parts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;flex:1}
 .parts a{display:grid;justify-items:center;gap:6px;text-decoration:none;padding:4px 2px;min-width:72px}
 .small{position:relative;width:72px;height:72px}
-.small .pct b{font:700 15px/1 "Hanken Grotesk",sans-serif}
-.parts .lbl{font:700 15px/1.1 "Zilla Slab",serif;color:var(--violet)}
+.small .pct b{font:700 15px/1 "DM Sans",sans-serif}
+.parts .lbl{font:700 15px/1.1 "Outfit",serif;color:var(--violet)}
 .parts a:hover .lbl{text-decoration:underline;text-underline-offset:3px}
 .parts .sub{font-size:12.5px;color:var(--mute);margin-top:-4px}
 .tot{margin:0 0 6px;color:var(--mute)}.tot b{color:var(--ink);font-weight:600}
@@ -97,7 +95,7 @@ h1 .v{color:var(--tape)}
 .pacetop{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:flex-end;justify-content:space-between}
 .pace .field{margin:0 0 2px}
 .pleft{margin:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.pleft b{font:700 clamp(36px,7vw,52px)/1 "Zilla Slab",Georgia,serif;letter-spacing:-.02em;color:var(--violet)}
+.pleft b{font:700 clamp(36px,7vw,52px)/1 "Outfit",Georgia,serif;letter-spacing:-.02em;color:var(--violet)}
 .pleft span{color:var(--mute);font-size:15px}
 .pfin{margin:0;font-size:16px;max-width:30em}
 .pfin mark{background:var(--hl);color:#16181d;box-shadow:none;font-weight:700;padding:1px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
@@ -118,7 +116,7 @@ h1 .v{color:var(--tape)}
 .core{color:var(--violet);font-weight:600}
 
 .tools{position:sticky;top:0;z-index:3;background:var(--sheet);display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap;padding:12px 0;margin-top:14px;border-bottom:2px solid var(--ink)}
-.tools input[type=search]{flex:1 1 240px;font:16px "Hanken Grotesk",sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:8px;padding:11px 14px;min-height:46px;outline:2px solid transparent}
+.tools input[type=search]{flex:1 1 240px;font:16px "DM Sans",sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:8px;padding:11px 14px;min-height:46px;outline:2px solid transparent}
 .tools input[type=search]:focus{outline-color:var(--violet)}
 .tools input[type=search]::placeholder{color:var(--mute)}
 .tools label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px;cursor:pointer;white-space:nowrap}
@@ -156,8 +154,8 @@ details[open] .meta::after{transform:rotate(225deg) translate(-2px,-2px)}
 
 /* the rubber stamp */
 .stamp{margin:-10px 6px;display:grid;justify-items:center;padding:3px 12px 5px;border:3px solid var(--violet);border-radius:7px;color:var(--violet);transform:rotate(-8deg);opacity:.88;pointer-events:none;filter:url(#ink);line-height:1}
-.stamp b{font:700 21px/1 "Zilla Slab",serif;letter-spacing:.14em;margin-right:-.14em}
-.stamp i{font:700 9.5px/1.2 "Hanken Grotesk",sans-serif;font-style:normal;letter-spacing:.12em;margin-top:2px}
+.stamp b{font:700 21px/1 "Outfit",serif;letter-spacing:.14em;margin-right:-.14em}
+.stamp i{font:700 9.5px/1.2 "DM Sans",sans-serif;font-style:normal;letter-spacing:.12em;margin-top:2px}
 .stamp.thump{animation:thump .42s cubic-bezier(.2,.9,.3,1.2) both}
 @keyframes thump{0%{transform:scale(2.4) rotate(-16deg);opacity:0}55%{transform:scale(.93) rotate(-7deg);opacity:1}75%{transform:scale(1.04) rotate(-8.5deg)}100%{transform:scale(1) rotate(-8deg);opacity:.88}}
 .topic.shake{animation:shake .3s .18s}
@@ -165,7 +163,7 @@ details[open] .meta::after{transform:rotate(225deg) translate(-2px,-2px)}
 
 .body{display:grid;gap:18px;padding:0 0 24px 2.8em}
 @media(min-width:760px){.body{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px}}
-.field{font:700 15px "Zilla Slab",serif;color:var(--violet);margin-bottom:2px}
+.field{font:700 15px "Outfit",serif;color:var(--violet);margin-bottom:2px}
 .covers ul{margin:0;padding:0;list-style:none;font-size:15px}
 .covers li{padding:3px 0 3px 16px;position:relative}
 .covers li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--tape)}
@@ -190,10 +188,10 @@ mark{background:var(--hl);color:#16181d;padding:0 1px}
 .auth form{display:grid;gap:14px}
 .auth label{display:grid;gap:5px;font-weight:600;font-size:14.5px}
 .auth label .hint{font-weight:400;color:var(--mute)}
-.auth input{font:17px "Hanken Grotesk",sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:8px;padding:12px 14px;min-height:48px;outline:2px solid transparent}
+.auth input{font:17px "DM Sans",sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:8px;padding:12px 14px;min-height:48px;outline:2px solid transparent}
 .auth input:focus{outline-color:var(--violet)}
 .auth .err{color:var(--tape);font-weight:600;min-height:1.4em;margin:0}
-.btn{font:700 17px "Zilla Slab",serif;color:var(--on-v);background:var(--violet);border:0;border-radius:8px;padding:12px 24px;min-height:50px;cursor:pointer;justify-self:start;transition:transform .1s}
+.btn{font:700 17px "Outfit",serif;color:var(--on-v);background:var(--violet);border:0;border-radius:8px;padding:12px 24px;min-height:50px;cursor:pointer;justify-self:start;transition:transform .1s}
 .btn:hover{filter:brightness(1.1)}.btn:active{transform:translateY(1px) scale(.98)}
 .btn[disabled]{opacity:.6;cursor:progress}
 .auth .alt{border-top:1px solid var(--line);margin-top:18px;padding-top:4px}
@@ -207,19 +205,19 @@ mark{background:var(--hl);color:#16181d;padding:0 1px}
 .msg{padding:11px 0 11px 14px;border-bottom:1px solid var(--line);position:relative}
 .msg.me::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;border-radius:2px;background:var(--violet)}
 .msg .mh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-.msg .mu{font:700 16px "Zilla Slab",serif;color:var(--tape)}
+.msg .mu{font:700 16px "Outfit",serif;color:var(--tape)}
 .msg.me .mu{color:var(--violet)}
 .msg .mt{font-size:12.5px;color:var(--mute)}
 .msg .mx{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px}
 .msg.fresh{animation:drop .35s ease-out}
 @keyframes drop{from{opacity:0;transform:translateY(8px)}}
 .msg .acts{margin-left:auto;display:flex;gap:14px}
-.msg .acts button{border:0;background:none;padding:6px 0;font:13px "Hanken Grotesk",sans-serif;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.msg .acts button{border:0;background:none;padding:6px 0;font:13px "DM Sans",sans-serif;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .msg .acts button:hover{color:var(--tape)}
-.day{text-align:center;font:700 13px "Zilla Slab",serif;color:var(--violet);padding:14px 0 4px;list-style:none}
+.day{text-align:center;font:700 13px "Outfit",serif;color:var(--violet);padding:14px 0 4px;list-style:none}
 .roomempty{color:var(--mute);padding:40px 10px;text-align:center;list-style:none}
 #chatf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px;background:var(--paper);border-top:2px solid var(--sheet);border-radius:0 0 10px 10px;align-items:end}
-#ct{font:16px/1.45 "Hanken Grotesk",sans-serif;color:var(--ink);background:var(--sheet);border:0;border-radius:8px;padding:12px 14px;min-height:50px;max-height:160px;resize:none;outline:2px solid transparent}
+#ct{font:16px/1.45 "DM Sans",sans-serif;color:var(--ink);background:var(--sheet);border:0;border-radius:8px;padding:12px 14px;min-height:50px;max-height:160px;resize:none;outline:2px solid transparent}
 #ct:focus{outline-color:var(--violet)}
 .chatfoot{display:flex;justify-content:space-between;gap:10px;padding:8px 2px 0;font-size:13.5px;color:var(--mute)}
 .chatfoot .err{color:var(--tape);font-weight:600}
@@ -229,12 +227,12 @@ mark{background:var(--hl);color:#16181d;padding:0 1px}
 .lb .sub{margin:0 0 18px;color:var(--mute)}
 .lb ol{list-style:none;margin:0;padding:0}
 .lb li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line);border-radius:8px}
-.lb .rk{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 19px "Zilla Slab",serif;color:var(--violet);border:2px dashed var(--line)}
+.lb .rk{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 19px "Outfit",serif;color:var(--violet);border:2px dashed var(--line)}
 .lb li:nth-child(1) .rk{background:var(--violet);color:var(--on-v);border:3px double var(--sheet);box-shadow:0 0 0 2px var(--violet)}
 .lb li:nth-child(2) .rk,.lb li:nth-child(3) .rk{border:2px solid var(--violet)}
 .lb .nm{font-weight:600;font-size:17px;overflow-wrap:anywhere;display:grid;justify-items:start;gap:3px}
 .lb .n{font-size:15px;color:var(--mute);white-space:nowrap}
-.lb li.me{background:light-dark(#fff3a6,#2d2540)}
+.lb li.me{background:var(--vtint)}
 .lb .you{margin:20px 0 0;font-size:16px}
 .lb .you b{color:var(--violet)}
 
@@ -246,10 +244,10 @@ footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 /* maxims: a real 3D deck */
 .mxhead{display:flex;gap:14px 24px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
 .mxhead h2{font-size:30px}.mxhead p{margin:2px 0 0;color:var(--mute)}
-.mxhead>div:first-child{flex:1 1 360px}.mxprog{text-align:right;margin-left:auto}.mxprog p{margin:0 0 6px;color:var(--mute);font-weight:500}.mxprog b{font:700 30px/1 "Zilla Slab",serif;color:var(--violet);margin-right:4px}
+.mxhead>div:first-child{flex:1 1 360px}.mxprog{text-align:right;margin-left:auto}.mxprog p{margin:0 0 6px;color:var(--mute);font-weight:500}.mxprog b{font:700 30px/1 "Outfit",serif;color:var(--violet);margin-right:4px}
 .mxbar{width:200px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.mxbar i{display:block;height:100%;width:0;background:var(--violet);border-radius:4px;transition:width .5s}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
-.chips button{font:600 14px "Hanken Grotesk",sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:20px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chips button{font:600 14px "DM Sans",sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:20px;padding:8px 14px;min-height:40px;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--violet);color:var(--on-v)}
 .chips button span{opacity:.65;margin-left:4px;font-weight:500}
 .stage{position:relative;height:500px;perspective:1400px;perspective-origin:50% 35%;display:grid;place-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -259,20 +257,20 @@ footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 .fc{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.75,.25,1.15);cursor:grab;outline:none}
 .fc:active{cursor:grabbing}
 .fc:focus-visible .face{outline:3px solid var(--violet);outline-offset:3px}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;background:var(--sheet);border:1.5px solid var(--line);box-shadow:0 18px 34px -14px rgba(22,24,29,.35),0 2px 0 var(--line);padding:26px 28px 24px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;background:var(--sheet);border:1.5px solid var(--line);box-shadow:0 18px 34px -14px rgba(0,0,0,.55),0 2px 0 var(--line);padding:26px 28px 24px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
 .face.back{transform:rotateY(180deg);background:color-mix(in srgb,var(--sheet) 92%,var(--violet) 8%)}
 .fc.flipped{transform:rotateY(180deg)}
-.face .ctag{align-self:flex-start;font:700 12px "Hanken Grotesk",sans-serif;color:#fff;background:var(--tape);padding:3px 8px;border-radius:4px}
+.face .ctag{align-self:flex-start;font:700 12px "DM Sans",sans-serif;color:#fff;background:var(--tape);padding:3px 8px;border-radius:4px}
 .face.back .ctag{background:var(--violet)}
 .face h3{font-size:clamp(32px,8vw,44px);line-height:1.02;margin-top:auto;overflow-wrap:anywhere}
 .face .lit{color:var(--mute);font-size:15px;margin:0}
-.face .hint,.face .hint2{margin-top:auto;font:600 13.5px "Hanken Grotesk",sans-serif;color:var(--violet)}
-.face .mean{font:700 20px/1.25 "Zilla Slab",serif;margin:4px 0 2px}
-.face .lbl{font:700 12.5px "Hanken Grotesk",sans-serif;color:var(--tape);margin:4px 0 -6px}
+.face .hint,.face .hint2{margin-top:auto;font:600 13.5px "DM Sans",sans-serif;color:var(--violet)}
+.face .mean{font:700 20px/1.25 "Outfit",serif;margin:4px 0 2px}
+.face .lbl{font:700 12.5px "DM Sans",sans-serif;color:var(--tape);margin:4px 0 -6px}
 .face .ex,.face .src{margin:0;font-size:14.5px;line-height:1.45}
 .face.blank{background:var(--sheet)}
 .face.blank::after{content:"";position:absolute;inset:14px;border:1.5px dashed var(--line);border-radius:10px}
-.fcw .mstamp{position:absolute;left:50%;top:44%;translate:-50% -50%;padding:4px 16px 6px;border:3.5px solid var(--violet);border-radius:8px;color:var(--violet);font:700 30px/1 "Zilla Slab",serif;letter-spacing:.14em;transform:rotate(-10deg) translateZ(2px);opacity:0;pointer-events:none;filter:url(#ink);background:var(--sheet)}
+.fcw .mstamp{position:absolute;left:50%;top:44%;translate:-50% -50%;padding:4px 16px 6px;border:3.5px solid var(--violet);border-radius:8px;color:var(--violet);font:700 30px/1 "Outfit",serif;letter-spacing:.14em;transform:rotate(-10deg) translateZ(2px);opacity:0;pointer-events:none;filter:url(#ink);background:var(--sheet)}
 .fcw .mstamp.rev{color:var(--tape);border-color:var(--tape);font-size:22px;letter-spacing:.08em}
 .fcw.stamped .mstamp{animation:mthump .32s cubic-bezier(.2,.9,.3,1.2) forwards}
 @keyframes mthump{0%{transform:scale(2.2) rotate(-18deg);opacity:0}60%{transform:scale(.94) rotate(-9deg);opacity:1}100%{transform:scale(1) rotate(-10deg);opacity:.9}}
@@ -280,7 +278,7 @@ footer p{margin:0;max-width:72ch}footer b{color:var(--ink);font-weight:600}
 @keyframes rise{from{transform:translate3d(0,10px,-30px) rotateZ(-1.5deg);opacity:.6}}
 .mxacts{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:8px}
 .mxbtn{display:grid;justify-items:center;gap:1px;min-width:150px;padding:11px 22px;border:0;border-radius:10px;background:var(--paper);color:var(--ink);cursor:pointer;transition:transform .1s}
-.mxbtn b{font:700 18px "Zilla Slab",serif}.mxbtn span{font-size:12.5px;color:var(--mute)}
+.mxbtn b{font:700 18px "Outfit",serif}.mxbtn span{font-size:12.5px;color:var(--mute)}
 .mxbtn.pri{background:var(--violet);color:var(--on-v)}.mxbtn.pri span{color:color-mix(in srgb,var(--on-v) 75%,transparent)}
 .mxbtn:active{transform:scale(.97)}
 .mxbtn[disabled]{opacity:.45;cursor:default}
@@ -296,24 +294,24 @@ body:not(.in) .hero h1{font-size:clamp(42px,5.2vw,62px);white-space:nowrap}body:
 .pitch{font-size:19px;line-height:1.5;color:var(--ink)!important;max-width:30em;margin:0 0 20px!important}
 .gstep .err:empty{min-height:0}
 .tryline{margin:14px 0 0!important;font-size:15px}
-.tryline button{background:none;border:0;padding:8px 0;min-height:40px;font:600 15px "Hanken Grotesk",sans-serif;color:var(--violet);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.tryline button{background:none;border:0;padding:8px 0;min-height:40px;font:600 15px "DM Sans",sans-serif;color:var(--violet);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 #pick{background:var(--sheet);border-radius:10px;padding:28px clamp(18px,4vw,32px);max-width:480px}
 .stack{position:relative;padding:16px 10px 22px}
 .stack::before,.stack::after{content:"";position:absolute;inset:16px 10px 22px;background:var(--sheet);border:1px solid var(--line);border-radius:10px;opacity:.8}
 .stack::before{transform:translate(12px,12px) rotate(3.2deg)}.stack::after{transform:translate(-6px,8px) rotate(-2.2deg)}
 .pv{position:relative;z-index:1;background:var(--sheet);border-radius:10px;padding:20px 24px 22px;box-shadow:0 18px 36px -12px #16181d33}
-.pvt{display:flex;gap:6px;flex-wrap:wrap}.pvt span{font:700 13px "Zilla Slab",serif;color:var(--violet);background:var(--vtint);border-radius:6px;padding:5px 10px}.pvt .on{background:var(--ink);color:var(--sheet)}
-.pvh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:18px 0 7px}.pvh b{font:700 18px "Zilla Slab",serif}.pvh span{font-size:13px;color:var(--mute)}
+.pvt{display:flex;gap:6px;flex-wrap:wrap}.pvt span{font:700 13px "Outfit",serif;color:var(--violet);background:var(--vtint);border-radius:6px;padding:5px 10px}.pvt .on{background:var(--ink);color:var(--sheet)}
+.pvh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:18px 0 7px}.pvh b{font:700 18px "Outfit",serif}.pvh span{font-size:13px;color:var(--mute)}
 .pvbar{height:4px;background:var(--line);border-radius:2px}.pvbar i{display:block;width:45%;height:100%;background:var(--violet);border-radius:2px}
 .pv ul{list-style:none;margin:12px 0 0;padding:0}
 .pv li{position:relative;display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .pv li>i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none}.pv li.done>i{background:var(--violet);border-color:var(--violet)}
-.pv li b{display:block;font:600 15px/1.3 "Hanken Grotesk",sans-serif}.pv li span{font-size:13px;color:var(--mute)}
-.pv em{position:absolute;right:6px;top:14px;font:700 13px "Zilla Slab",serif;letter-spacing:.06em;text-transform:uppercase;color:var(--violet);border:2.5px solid currentColor;border-radius:5px;padding:1px 8px;transform:rotate(-8deg);opacity:.9;filter:url(#ink);animation:thump .5s .8s cubic-bezier(.3,1.5,.6,1) both}
-.pvm{margin-top:14px;background:var(--paper);border-radius:8px;padding:12px 14px}.pvm b{display:block;font:italic 700 17px "Zilla Slab",serif}.pvm span{font-size:13.5px;color:var(--mute)}
+.pv li b{display:block;font:600 15px/1.3 "DM Sans",sans-serif}.pv li span{font-size:13px;color:var(--mute)}
+.pv em{position:absolute;right:6px;top:14px;font:700 13px "Outfit",serif;letter-spacing:.06em;text-transform:uppercase;color:var(--violet);border:2.5px solid currentColor;border-radius:5px;padding:1px 8px;transform:rotate(-8deg);opacity:.9;filter:url(#ink);animation:thump .5s .8s cubic-bezier(.3,1.5,.6,1) both}
+.pvm{margin-top:14px;background:var(--paper);border-radius:8px;padding:12px 14px}.pvm b{display:block;font:italic 700 17px "Outfit",serif}.pvm span{font-size:13.5px;color:var(--mute)}
 .explore{max-width:none;margin:0 0 22px;--ease:cubic-bezier(.2,.7,.2,1);--rule:var(--line)}
 .trycase{max-width:720px;padding:28px 0 6px;scroll-margin-top:16px}
-.trycase .dlab{text-transform:none;letter-spacing:0;font:700 14px "Zilla Slab",serif;color:var(--tape);margin-bottom:2px}
+.trycase .dlab{text-transform:none;letter-spacing:0;font:700 14px "Outfit",serif;color:var(--tape);margin-bottom:2px}
 .trycase .docket{animation:turn .38s var(--ease)}
 .trycase .dk{padding-bottom:64px}.trycase .seal2{bottom:16px;top:auto}
 .tryact{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:18px}
@@ -324,27 +322,27 @@ body:not(.in) .hero h1{font-size:clamp(42px,5.2vw,62px);white-space:nowrap}body:
 .live b{color:var(--ink);font-weight:700}
 @keyframes pulse{70%{box-shadow:0 0 0 7px #2f9e5b00}100%{box-shadow:0 0 0 0 #2f9e5b00}}
 .today{margin-top:40px;scroll-margin-top:16px}
-.todayhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.todayhead h2{font-size:28px}.todayhead span{font:700 14px "Zilla Slab",serif;color:var(--tape)}
+.todayhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.todayhead h2{font-size:28px}.todayhead span{font:700 14px "Outfit",serif;color:var(--tape)}
 .todaysub{margin:4px 0 0;color:var(--mute);font-size:15px}
 .today .trycase{padding-top:18px}
 .verdict-stat{margin:16px 0 0;display:grid;gap:8px;max-width:720px}
-.verdict-stat p{margin:0;font-size:15.5px}.verdict-stat b{font-family:"Zilla Slab",serif;font-size:19px}
+.verdict-stat p{margin:0;font-size:15.5px}.verdict-stat b{font-family:"Outfit",serif;font-size:19px}
 .vbar{height:8px;border-radius:4px;background:color-mix(in srgb,var(--tape) 22%,var(--line));overflow:hidden}.vbar i{display:block;height:100%;width:0;background:var(--violet);border-radius:4px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
 .explore .small2{color:var(--mute);font-size:14px;margin:22px 0 0}.explore .small2 a{color:var(--violet);font-weight:600}
 .strip{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;margin:0;padding:24px 0 0;border-top:1px solid var(--line)}
 .strip li{display:grid;grid-template-columns:20px 1fr;column-gap:10px;align-content:start}
 .strip svg{grid-row:1/3;width:20px;height:20px;color:var(--violet);margin-top:1px}
-.strip b{font:700 15.5px/1.3 "Zilla Slab",serif}.strip span{font-size:13.5px;line-height:1.45;color:var(--mute)}
+.strip b{font:700 15.5px/1.3 "Outfit",serif}.strip span{font-size:13.5px;line-height:1.45;color:var(--mute)}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:34px}.stack{max-width:440px}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.strip{grid-template-columns:minmax(0,1fr);gap:14px}.stack{padding:0}.stack::before,.stack::after{display:none}.pv{padding:16px 18px 6px}.pvm,.pv li:nth-child(3){display:none}.pvt{flex-wrap:nowrap;overflow:hidden}.pvt span{font-size:12px;padding:4px 8px;white-space:nowrap}}
 /* install as an app */
-.inst{display:inline-flex;align-items:center;gap:6px;margin-left:12px;vertical-align:2px;font:600 13px "Hanken Grotesk",sans-serif;color:var(--violet);background:var(--vtint);border:0;border-radius:16px;padding:5px 12px 5px 9px;min-height:32px;cursor:pointer}
+.inst{display:inline-flex;align-items:center;gap:6px;margin-left:12px;vertical-align:2px;font:600 13px "DM Sans",sans-serif;color:var(--violet);background:var(--vtint);border:0;border-radius:16px;padding:5px 12px 5px 9px;min-height:32px;cursor:pointer}
 .inst svg{width:15px;height:15px}
 .inst:hover{filter:brightness(.97)}
 .ioshint{font-size:14px;background:var(--vtint);border-radius:10px;padding:10px 14px;margin:0 0 14px}
 .ioshint svg{width:16px;height:16px;vertical-align:-3px}
 /* Google sign-in */
-.gbtn{display:inline-flex;align-items:center;gap:12px;font:600 16px "Hanken Grotesk",sans-serif;color:#1f1f1f;background:#fff;border:1px solid #747775;border-radius:24px;padding:0 22px 0 14px;min-height:48px;text-decoration:none;margin:4px 0 6px}
+.gbtn{display:inline-flex;align-items:center;gap:12px;font:600 16px "DM Sans",sans-serif;color:#1f1f1f;background:#fff;border:1px solid #747775;border-radius:24px;padding:0 22px 0 14px;min-height:48px;text-decoration:none;margin:4px 0 6px}
 .gbtn svg{width:20px;height:20px}
 .gbtn:hover{background:#f6f8f6}
 .gbtn:focus-visible{outline:2.5px solid var(--violet);outline-offset:2px}
@@ -355,7 +353,7 @@ body:not(.in) .hero h1{font-size:clamp(42px,5.2vw,62px);white-space:nowrap}body:
 .msg.gone .mx{color:var(--mute);font-style:italic}
 .muted{margin-top:10px;font-size:14px;color:var(--mute);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .muted b{color:var(--ink)}
-.muted button{font:600 13px "Hanken Grotesk",sans-serif;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:16px;padding:4px 10px;cursor:pointer}
+.muted button{font:600 13px "DM Sans",sans-serif;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:16px;padding:4px 10px;cursor:pointer}
 @media(max-width:640px){
  .mxprog{text-align:left;margin-left:0}
  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px 6px;padding:0 18px 4px;scrollbar-width:none}.chips button{flex:none}
@@ -378,47 +376,47 @@ body:not(.in) .hero h1{font-size:clamp(42px,5.2vw,62px);white-space:nowrap}body:
 /* ===== games: same case-file language as the board. Two inks, fine rules, short precise motion ===== */
 .gm{--ease:cubic-bezier(.2,.7,.2,1);--rule:var(--line)}
 .ico{width:1em;height:1em;display:inline-block;vertical-align:-.13em;flex:none}
-.eyebrow{margin:0 0 6px;font:600 12px/1.3 "Hanken Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.eyebrow{margin:0 0 6px;font:600 12px/1.3 "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .gmhead{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding-bottom:22px;border-bottom:1px solid var(--rule)}
 .gmhead h2{font-size:34px;line-height:1.05}
 .lede{margin:8px 0 0;color:var(--mute);max-width:50ch}
-.sfx{display:inline-flex;gap:7px;align-items:center;font:500 13.5px "Hanken Grotesk",sans-serif;color:var(--mute);background:none;border:1px solid var(--rule);border-radius:6px;padding:7px 11px;cursor:pointer;white-space:nowrap;flex:none;transition:color .2s,border-color .2s}
+.sfx{display:inline-flex;gap:7px;align-items:center;font:500 13.5px "DM Sans",sans-serif;color:var(--mute);background:none;border:1px solid var(--rule);border-radius:6px;padding:7px 11px;cursor:pointer;white-space:nowrap;flex:none;transition:color .2s,border-color .2s}
 .sfx:hover{color:var(--ink);border-color:var(--mute)}.sfx .ico{font-size:15px}
 .glist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .gentry{padding:26px 28px 28px 0;display:flex;flex-direction:column;gap:10px}
 .gentry+.gentry{padding:26px 24px 28px;border-left:1px solid var(--rule)}.gentry:first-child{padding-right:24px}.gentry:last-child{padding-right:0}
-.gno{margin:0;font:700 13px "Zilla Slab",serif;color:var(--tape);letter-spacing:.04em}
-.gno span{font:600 12px "Hanken Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-left:8px}
+.gno{margin:0;font:700 13px "Outfit",serif;color:var(--tape);letter-spacing:.04em}
+.gno span{font:600 12px "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-left:8px}
 .gentry h3{font-size:30px;line-height:1.05}
 .gentry>p:not(.gno){margin:0;color:color-mix(in srgb,var(--ink) 82%,var(--mute))}
 .gfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:14px;flex-wrap:wrap}
 .grec{font-size:14px;color:var(--mute)}.grec b{color:var(--ink);font-weight:700}
-.gact{display:inline-flex;gap:10px;align-items:center;font:700 16px "Zilla Slab",serif;color:var(--on-v);background:var(--ink);border:0;border-radius:6px;padding:12px 20px;min-height:46px;cursor:pointer;transition:background .2s}
+.gact{display:inline-flex;gap:10px;align-items:center;font:700 16px "Outfit",serif;color:var(--on-v);background:var(--ink);border:0;border-radius:6px;padding:12px 20px;min-height:46px;cursor:pointer;transition:background .2s}
 .gact span{transition:transform .25s var(--ease)}
 .gact:hover{background:var(--violet)}.gact:hover span{transform:translateX(3px)}
-.glink{font:500 15px "Hanken Grotesk",sans-serif;background:none;border:0;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 6px}
+.glink{font:500 15px "DM Sans",sans-serif;background:none;border:0;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 6px}
 .glink:hover{color:var(--ink)}
 .areas{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px}
-.areas button{background:none;border:0;padding:6px 0;min-height:36px;font:500 14px "Hanken Grotesk",sans-serif;color:var(--mute);cursor:pointer;border-bottom:1.5px solid transparent;transition:color .2s,border-color .2s}
+.areas button{background:none;border:0;padding:6px 0;min-height:36px;font:500 14px "DM Sans",sans-serif;color:var(--mute);cursor:pointer;border-bottom:1.5px solid transparent;transition:color .2s,border-color .2s}
 .areas button:hover{color:var(--ink)}.areas button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--tape)}
 .gcount{margin:0!important;font-size:13px;color:var(--mute)!important}
 .opp{display:grid;border-top:1px solid var(--rule)}
 .opp button{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:baseline;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:12px 4px;min-height:48px;cursor:pointer;color:var(--ink);transition:background .2s,padding .25s var(--ease)}
 .opp button:hover{background:var(--paper);padding-left:10px}
-.opp .on{font:700 16.5px "Zilla Slab",serif}.opp .ot{font-size:14px;color:var(--mute)}
-.opp .ol{font:600 11.5px "Hanken Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.opp .on{font:700 16.5px "Outfit",serif}.opp .ot{font-size:14px;color:var(--mute)}
+.opp .ol{font:600 11.5px "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .opp button:hover .ol{color:var(--violet)}
 
 /* in play */
 .gbar{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--rule);margin-bottom:18px}
-.gback{display:inline-flex;gap:6px;align-items:center;background:none;border:0;color:var(--mute);font:500 14px "Hanken Grotesk",sans-serif;cursor:pointer;padding:8px 0;min-height:40px}
+.gback{display:inline-flex;gap:6px;align-items:center;background:none;border:0;color:var(--mute);font:500 14px "DM Sans",sans-serif;cursor:pointer;padding:8px 0;min-height:40px}
 .gback:hover{color:var(--ink)}
-.gbt{font:700 20px "Zilla Slab",serif;padding-left:14px;border-left:1px solid var(--rule)}
+.gbt{font:700 20px "Outfit",serif;padding-left:14px;border-left:1px solid var(--rule)}
 .gbm{margin-left:auto;font-size:13.5px;color:var(--mute);font-variant-numeric:tabular-nums}
 .ostat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:18px}
 .ostat>div{position:relative;display:grid;gap:1px;padding-left:16px;border-left:1px solid var(--rule)}.ostat>div:first-child{padding-left:0;border-left:0}
-.ostat .k{font:600 11.5px "Hanken Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.ostat b{font:700 28px/1.1 "Zilla Slab",serif;font-variant-numeric:tabular-nums}
+.ostat .k{font:600 11.5px "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.ostat b{font:700 28px/1.1 "Outfit",serif;font-variant-numeric:tabular-nums}
 .mult{position:absolute;left:44px;bottom:5px;font-size:13px;font-weight:600;color:var(--violet)}
 .gain{position:absolute;left:84px;bottom:6px;font-size:13.5px;font-weight:700;color:var(--violet);opacity:0}
 .gain.show{animation:gainin 1.6s var(--ease)}
@@ -436,29 +434,29 @@ body:not(.in) .hero h1{font-size:clamp(42px,5.2vw,62px);white-space:nowrap}body:
 .clock.late i{background:var(--tape)}
 @keyframes clock{to{transform:scaleX(0)}}
 .dk{padding:22px 26px 26px 26px;border-left:3px double color-mix(in srgb,var(--tape) 45%,transparent);margin-left:22px}
-.dlab{margin:0 0 4px;font:600 11.5px "Hanken Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.pr{margin:0 0 18px;font:700 20px/1.4 "Zilla Slab",serif;text-wrap:pretty}
+.dlab{margin:0 0 4px;font:600 11.5px "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.pr{margin:0 0 18px;font:700 20px/1.4 "Outfit",serif;text-wrap:pretty}
 .fx{margin:0;font-size:17px;line-height:1.6;text-wrap:pretty}
-.seal2{position:absolute;right:18px;bottom:16px;font:700 19px/1 "Zilla Slab",serif;letter-spacing:.16em;text-transform:uppercase;border:2.5px solid currentColor;border-radius:4px;padding:7px 12px 6px;transform:rotate(-4deg);opacity:0;pointer-events:none;filter:url(#ink);background:var(--sheet)}
+.seal2{position:absolute;right:18px;bottom:16px;font:700 19px/1 "Outfit",serif;letter-spacing:.16em;text-transform:uppercase;border:2.5px solid currentColor;border-radius:4px;padding:7px 12px 6px;transform:rotate(-4deg);opacity:0;pointer-events:none;filter:url(#ink);background:var(--sheet)}
 .seal2.win{color:var(--violet)}.seal2.lose{color:var(--tape)}
 .seal2.press{animation:press .22s cubic-bezier(.5,0,.75,0) forwards}
 @keyframes press{from{opacity:0;transform:rotate(-4deg) scale(1.35)}to{opacity:.92;transform:rotate(-4deg) scale(1)}}
-.ask{display:flex;justify-content:space-between;margin:22px 0 8px;font:600 12px "Hanken Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.ask{display:flex;justify-content:space-between;margin:22px 0 8px;font:600 12px "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .ask span{letter-spacing:0;font-variant-numeric:tabular-nums}
 .choices{display:grid;border-top:1px solid var(--rule)}
 .choices.grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
-.choice{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:15px 6px;min-height:58px;font:500 16.5px/1.4 "Hanken Grotesk",sans-serif;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
-.cl{font:700 15px "Zilla Slab",serif;color:var(--mute);width:28px;height:28px;border:1px solid var(--rule);border-radius:50%;display:grid;place-items:center;transition:background .2s,color .2s,border-color .2s}
+.choice{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:15px 6px;min-height:58px;font:500 16.5px/1.4 "DM Sans",sans-serif;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.cl{font:700 15px "Outfit",serif;color:var(--mute);width:28px;height:28px;border:1px solid var(--rule);border-radius:50%;display:grid;place-items:center;transition:background .2s,color .2s,border-color .2s}
 .choice:hover:not(:disabled){background:var(--paper)}
 .choice:hover:not(:disabled) .cl{border-color:var(--ink);color:var(--ink)}
 .choice:disabled{cursor:default}
 .choice:disabled:not(.ok):not(.no){color:var(--mute)}
 .choice.ok .cl{background:var(--violet);border-color:var(--violet);color:var(--on-v)}
 .choice.ok{color:var(--violet);font-weight:600}
-.choice.ok .cm::after{content:"Correct";font:600 11.5px "Hanken Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.choice.ok .cm::after{content:"Correct";font:600 11.5px "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .choice.no .cl{background:var(--tape);border-color:var(--tape);color:#fff}
 .choice.no .ct{text-decoration:line-through;text-decoration-color:var(--tape);color:var(--mute)}
-.choice.no .cm::after{content:"Your answer";font:600 11.5px "Hanken Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--tape)}
+.choice.no .cm::after{content:"Your answer";font:600 11.5px "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--tape)}
 .note{margin-top:18px;padding:2px 0 2px 18px;border-left:2px solid var(--violet);animation:turn .35s var(--ease)}
 .note p:last-child{margin:0;font-size:16px}
 .gnext{display:flex;justify-content:flex-end;margin-top:20px}
@@ -466,9 +464,9 @@ body:not(.in) .hero h1{font-size:clamp(42px,5.2vw,62px);white-space:nowrap}body:
 /* duel */
 .sheet2{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:end}
 .side{position:relative;display:grid;grid-template-columns:1fr auto;column-gap:10px}
-.sn{font:700 18px "Zilla Slab",serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sn{font:700 18px "Outfit",serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sr2{grid-row:2;font-size:13px;color:var(--mute)}
-.sv{grid-row:1/3;grid-column:2;align-self:end;font:700 34px/1 "Zilla Slab",serif;font-variant-numeric:tabular-nums}
+.sv{grid-row:1/3;grid-column:2;align-self:end;font:700 34px/1 "Outfit",serif;font-variant-numeric:tabular-nums}
 .foe{text-align:right;grid-template-columns:auto 1fr}.foe .sv{grid-column:1;grid-row:1/3}.foe .sn,.foe .sr2{grid-column:2}
 .sd{position:absolute;top:-18px;font-size:13px;font-weight:700;color:var(--tape);opacity:0}
 .me .sd{right:0}.foe .sd{left:0}
@@ -476,14 +474,14 @@ body:not(.in) .hero h1{font-size:clamp(42px,5.2vw,62px);white-space:nowrap}body:
 .sb{grid-column:1/-1;height:3px;background:color-mix(in srgb,var(--rule) 70%,transparent);margin-top:10px}
 .sb i{display:block;height:100%;width:100%;transition:width .6s var(--ease)}
 .me .sb i{background:var(--violet)}.foe .sb i{background:var(--ink);margin-left:auto}
-.sv2{font:italic 700 22px "Zilla Slab",serif;color:var(--tape);padding-bottom:6px}
+.sv2{font:italic 700 22px "Outfit",serif;color:var(--tape);padding-bottom:6px}
 .status{display:flex;gap:8px;align-items:center;justify-content:center;min-height:22px;margin:18px 0 14px;font-size:13.5px;color:var(--mute)}
 .status i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:0}
 .status.on i{opacity:1;animation:breathe 1.2s ease-in-out infinite}
 .status.you{color:var(--violet)}.status.them,.status.out{color:var(--tape)}
 @keyframes breathe{50%{opacity:.25}}
 .entry{border-top:1px solid var(--rule);padding:26px 0 24px;text-align:center}
-.hw{margin:0;font:700 clamp(34px,6vw,46px)/1.05 "Zilla Slab",serif;letter-spacing:-.01em}
+.hw{margin:0;font:700 clamp(34px,6vw,46px)/1.05 "Outfit",serif;letter-spacing:-.01em}
 .ex{margin:12px auto 0;max-width:46ch;font:italic 400 18px/1.55 Georgia,"Times New Roman",serif;color:color-mix(in srgb,var(--ink) 82%,var(--mute))}
 .ex u{text-decoration-color:var(--tape);text-decoration-thickness:2px;text-underline-offset:3px;font-style:normal;font-weight:600;color:var(--ink)}
 .dline{min-height:24px;margin:16px 0 0;text-align:center;font-size:15px;color:var(--mute)}
@@ -491,25 +489,25 @@ body:not(.in) .hero h1{font-size:clamp(42px,5.2vw,62px);white-space:nowrap}body:
 /* passage practice: a printed question booklet and an OMR answer sheet */
 .omrgrid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:28px;align-items:start;border-top:1.5px solid var(--ink);padding-top:20px}
 .booklet{font:400 16.5px/1.75 Georgia,"Times New Roman",serif;color:var(--ink);hyphens:auto}
-.phead{margin:0 0 2px!important;font:700 15px "Hanken Grotesk",sans-serif}.phead span{font-weight:400;color:var(--mute)}
+.phead{margin:0 0 2px!important;font:700 15px "DM Sans",sans-serif}.phead span{font-weight:400;color:var(--mute)}
 .booklet h3{font:italic 400 15px Georgia,serif;color:var(--mute);margin:0 0 14px}
 .ptextb p{margin:0 0 14px;text-align:justify}
 .bqs{list-style:none;margin:22px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:20px}
-.pquestion{margin:0 0 8px;font:400 16.5px/1.6 Georgia,"Times New Roman",serif;text-wrap:pretty}.pquestion b{font-family:"Hanken Grotesk",sans-serif;margin-right:4px}
+.pquestion{margin:0 0 8px;font:400 16.5px/1.6 Georgia,"Times New Roman",serif;text-wrap:pretty}.pquestion b{font-family:"DM Sans",sans-serif;margin-right:4px}
 .bopts{list-style:none;margin:0;padding:0 0 0 22px;display:grid;gap:4px}.bopts li{display:grid;grid-template-columns:34px 1fr}
-.pl{font:600 14px "Hanken Grotesk",sans-serif;color:var(--mute)}
+.pl{font:600 14px "DM Sans",sans-serif;color:var(--mute)}
 .omr{position:sticky;top:12px;border:1px solid var(--line);border-radius:8px;padding:16px 16px 18px;background:var(--sheet);font-size:14px}
-.omrhead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}.omrhead>b{font:700 16px "Zilla Slab",serif}
+.omrhead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}.omrhead>b{font:700 16px "Outfit",serif}
 .etimer{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:6px;padding:4px 8px 4px 10px}
 .etimer .clock{display:block;width:44px;height:3px;border-radius:2px;overflow:hidden;background:var(--line)}
-.etimer b{font:600 16px "Hanken Grotesk",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+.etimer b{font:600 16px "DM Sans",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
 .etimer.late{border-color:var(--tape)}.etimer.late b{color:var(--tape)}.etimer.late .clock i{background:var(--tape)}
 .omrnote{margin:10px 0 8px;color:var(--mute);font-size:13px;line-height:1.45}
 .omrrows{list-style:none;margin:0;padding:0}
 .omrrows li{display:flex;align-items:center;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
-.omrrows .onum{width:20px;text-align:right;font:600 14px "Hanken Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.omrrows .onum{width:20px;text-align:right;font:600 14px "DM Sans",sans-serif;font-variant-numeric:tabular-nums}
 .bubbles{display:flex;gap:8px}
-.bub{width:34px;height:34px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--ink) 45%,transparent);background:none;color:var(--mute);font:600 12.5px "Hanken Grotesk",sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .12s,color .12s,transform .12s}
+.bub{width:34px;height:34px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--ink) 45%,transparent);background:none;color:var(--mute);font:600 12.5px "DM Sans",sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .12s,color .12s,transform .12s}
 .bub:hover{border-color:var(--ink);color:var(--ink)}
 .bub.on{background:var(--ink);border-color:var(--ink);color:var(--sheet);animation:fill .18s ease-out}
 @keyframes fill{from{transform:scale(.8)}}
@@ -518,7 +516,7 @@ body:not(.in) .hero h1{font-size:clamp(42px,5.2vw,62px);white-space:nowrap}body:
 .pmark{margin:10px 0 0;font-size:12.5px;color:var(--mute)}
 .akey{font-size:20px;margin:6px 0 10px;justify-self:center;width:min(620px,100%);text-align:left}
 .keyline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:13.5px;color:var(--mute)}.keyline em{font-style:normal;color:var(--ink)}
-.kb{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:600 12px "Hanken Grotesk",sans-serif;color:#fff;margin-right:8px}
+.kb{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:600 12px "DM Sans",sans-serif;color:#fff;margin-right:8px}
 .kb.right{background:var(--violet);color:var(--on-v)}.kb.wrong{background:var(--tape)}.kb.blank{background:none;border:1.5px dashed var(--line);color:var(--mute)}
 .pledger .rt small{display:block;color:var(--mute);font-size:13.5px;margin-top:4px;line-height:1.5}
 /* passage practice: motion */
@@ -542,7 +540,7 @@ body:not(.in) .hero h1{font-size:clamp(42px,5.2vw,62px);white-space:nowrap}body:
 .etimer.late{animation:tpulse 1s ease-in-out infinite}
 @keyframes tpulse{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--tape) 22%,transparent)}}
 .omr{position:sticky}
-.omrstamp{position:absolute;left:50%;top:46%;translate:-50% -50%;font:700 24px "Zilla Slab",serif;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);border:3px solid currentColor;border-radius:6px;padding:4px 14px;background:var(--sheet);opacity:0;pointer-events:none;filter:url(#ink);transform:rotate(-8deg)}
+.omrstamp{position:absolute;left:50%;top:46%;translate:-50% -50%;font:700 24px "Outfit",serif;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);border:3px solid currentColor;border-radius:6px;padding:4px 14px;background:var(--sheet);opacity:0;pointer-events:none;filter:url(#ink);transform:rotate(-8deg)}
 .omrstamp.press{animation:press .25s cubic-bezier(.5,0,.75,0) forwards}
 .pres{display:flex;align-items:center;gap:22px;margin:6px 0 14px}
 .pring{width:118px;height:118px;transform:rotate(-90deg)}
@@ -559,19 +557,19 @@ body:not(.in) .hero h1{font-size:clamp(42px,5.2vw,62px);white-space:nowrap}body:
 @media(max-width:900px){.glist{grid-template-columns:minmax(0,1fr)}.gentry,.gentry+.gentry,.gentry:first-child{padding:22px 0}.gentry+.gentry{border-left:0;border-top:1px solid var(--rule)}}
 /* judgment */
 .judg{display:grid;justify-items:center;text-align:center;padding-top:10px}
-.jhead{margin:4px 0 0;font:700 clamp(26px,5vw,34px) "Zilla Slab",serif}
+.jhead{margin:4px 0 0;font:700 clamp(26px,5vw,34px) "Outfit",serif}
 .jhead.win{color:var(--violet)}.jhead.lose{color:var(--tape)}
 .jscore{margin:6px 0 2px;display:flex;gap:10px;align-items:baseline}
-.jscore b{font:700 clamp(56px,11vw,84px)/1 "Zilla Slab",serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.jscore b{font:700 clamp(56px,11vw,84px)/1 "Outfit",serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .jscore span{color:var(--mute);font-size:16px}
 .jscore.duo b{font-size:clamp(44px,9vw,64px)}
 .jline{margin:4px 0 22px;color:var(--mute);font-size:15px}.jline em{font-style:normal;color:var(--violet);font-weight:600}
 .ledger{list-style:none;margin:0;padding:0;width:min(620px,100%);text-align:left;border-top:1px solid var(--ink)}
 .ledger li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:baseline;padding:10px 2px;border-bottom:1px solid var(--rule);font-size:15px;animation:turn .3s var(--ease) backwards}
 .ledger li:nth-child(2){animation-delay:.04s}.ledger li:nth-child(3){animation-delay:.08s}.ledger li:nth-child(4){animation-delay:.12s}.ledger li:nth-child(5){animation-delay:.16s}.ledger li:nth-child(6){animation-delay:.2s}.ledger li:nth-child(7){animation-delay:.24s}.ledger li:nth-child(8){animation-delay:.28s}.ledger li:nth-child(9){animation-delay:.32s}.ledger li:nth-child(10){animation-delay:.36s}
-.rn{font:700 13px "Zilla Slab",serif;color:var(--mute);font-variant-numeric:tabular-nums}
-.rt b{font-family:"Zilla Slab",serif;margin-right:6px}
-.rv{font:600 11.5px "Hanken Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.rn{font:700 13px "Outfit",serif;color:var(--mute);font-variant-numeric:tabular-nums}
+.rt b{font-family:"Outfit",serif;margin-right:6px}
+.rv{font:600 11.5px "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .ledger .ok .rv{color:var(--violet)}.ledger .no .rv{color:var(--tape)}
 .jacts{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:24px}
 @media(max-width:640px){
@@ -591,6 +589,39 @@ body:not(.in) .hero h1{font-size:clamp(42px,5.2vw,62px);white-space:nowrap}body:
 }
 /* Phones with "reduce motion" or "remove animations" on still get feedback, just shorter, with nothing looping. */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.22s!important;animation-iteration-count:1!important;transition-duration:.2s!important;scroll-behavior:auto!important}}
+/* study timer pill: always there once the board is open */
+.studypill{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(20,22,28,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 14px 40px -12px rgba(0,0,0,.8)}
+body:not(.in) .studypill{display:none}
+body.in{padding-bottom:92px}
+.stdot{width:8px;height:8px;border-radius:50%;background:var(--mute);flex:none}
+.studypill.run .stdot{background:var(--violet);box-shadow:0 0 0 0 rgba(255,181,71,.6);animation:stpulse 1.8s infinite}
+@keyframes stpulse{70%{box-shadow:0 0 0 9px rgba(255,181,71,0)}100%{box-shadow:0 0 0 0 rgba(255,181,71,0)}}
+.stt{display:grid;line-height:1.1}.stt b{font:700 20px "Outfit",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}.stt span{font-size:12px;color:var(--mute)}
+.studypill.run .stt b{color:var(--violet);text-shadow:var(--glow)}
+.stbtn,.stpop{font:600 14.5px "DM Sans",sans-serif;border:0;border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
+.stbtn{background:var(--violet);color:var(--on-v)}.studypill.run .stbtn{background:#2a2c36;color:var(--ink)}
+.stpop{background:transparent;color:var(--ink);border:1px solid var(--line)}.stpop:hover{border-color:var(--mute)}
+@media(max-width:560px){.studypill{left:16px;right:16px;justify-content:space-between}.stpop{display:none}}
+/* lecture player */
+.player{width:min(980px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);border-radius:18px;background:var(--sheet);color:var(--ink);box-shadow:0 40px 120px -20px rgba(0,0,0,.9),var(--glow)}
+.player::backdrop{background:rgba(5,6,9,.78);backdrop-filter:blur(6px)}
+.player[open]{animation:plin .28s cubic-bezier(.2,.7,.2,1)}@keyframes plin{from{opacity:0;transform:translateY(14px) scale(.985)}}
+.plhead{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:16px 18px 12px}
+.plhead h2{font:700 clamp(18px,2.6vw,22px)/1.25 "Outfit",sans-serif;margin:0}
+.plby{margin:0 0 2px;font-size:13px;color:var(--violet);font-weight:600}
+.plx{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:16px;cursor:pointer}.plx:hover{background:rgba(255,255,255,.06)}
+.plvid{position:relative;aspect-ratio:16/9;background:#000}.plvid iframe,#plframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.plerr{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:20px;text-align:center;color:var(--mute)}
+.plfoot{display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:12px 18px 16px;font-size:14px}
+.plfoot p{margin:0;color:var(--mute)}.plfoot a{color:var(--violet);font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:560px){.player{width:100vw;max-width:none;max-height:100dvh;height:100dvh;border-radius:0;border:0;margin:0}.plhead{padding-top:max(16px,env(safe-area-inset-top))}}
+/* dark focus mode */
+body{background:radial-gradient(900px 520px at 12% -8%,rgba(255,181,71,.10),transparent 70%),radial-gradient(800px 600px at 110% 30%,rgba(122,110,255,.08),transparent 70%),var(--paper) fixed}
+::selection{background:rgba(255,181,71,.35)}
+.ringv .val{filter:drop-shadow(0 0 6px rgba(255,181,71,.55))}
+.pleft b,.due b{text-shadow:var(--glow)}
+.pmeter i{box-shadow:0 0 12px rgba(255,181,71,.6)}
+.sheet{box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 30px 60px -30px rgba(0,0,0,.7)}
 </style></head><body>
 <svg class="defs" width="0" height="0" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.8"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
 <div class="page">
@@ -698,6 +729,16 @@ body:not(.in) .hero h1{font-size:clamp(42px,5.2vw,62px);white-space:nowrap}body:
 <p class="privacy"><b>Privacy:</b> the board keeps your username, a private ID from Google, your progress, and your study room messages (deleted after 24 hours). Your Google name and email are never stored or shown to anyone. <button class="link" type="button" id="delacct" hidden>Delete my account</button></p>
 </footer>
 </div>
+<div class="studypill" id="studypill" role="group" aria-label="Study timer">
+<span class="stdot" aria-hidden="true"></span><span class="stt"><b id="sttime" aria-live="off">0:00</b><span>studied today</span></span>
+<button type="button" id="sttog" class="stbtn" aria-pressed="false">Start</button>
+<button type="button" id="stpop" class="stpop" hidden title="Float the timer over YouTube or any app">Pop out</button>
+</div>
+<dialog class="player" id="player" aria-labelledby="pltitle">
+<div class="plhead"><div><p class="plby" id="plby"></p><h2 id="pltitle"></h2></div><button type="button" class="plx" id="plclose" aria-label="Close player">✕</button></div>
+<div class="plvid"><div id="plframe"></div><p class="plerr" id="plerr" hidden>This video can’t play here. Use “Open on YouTube”.</p></div>
+<div class="plfoot"><p id="plnote"></p><a id="plyt" href="#" target="_blank" rel="noopener">Open on YouTube ↗</a></div>
+</dialog>
 <script src="app.js" defer></script>
 <script src="/_vercel/insights/script.js" defer></script>
 </body></html>
