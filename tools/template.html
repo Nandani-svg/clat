@@ -739,6 +739,21 @@ h1 .v{color:var(--acc)}
 .pimg,.phimg{border-color:#1f2846}
 ::selection{background:var(--acc);color:var(--on-acc)}
 a:hover .lt,summary:hover .name{color:#fff}
+/* subjects as tall numeral panels (Pinterest "1 2 3 4" reference): vermilion rises as each part gets done */
+.score .parts{gap:0!important;border:1px solid var(--line)}
+.score .parts li{border-left:1px solid var(--line)}.score .parts li:first-child{border-left:0}
+.score .parts a{position:relative;display:flex!important;flex-direction:column;justify-content:space-between;height:250px;padding:14px 16px!important;overflow:hidden;isolation:isolate;transition:background .3s}
+.score .parts a:hover{background:rgba(241,231,216,.04)}
+.pfill{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--acc);z-index:-1;transition:height 1s cubic-bezier(.3,.7,.2,1)}
+.pnum{font:400 150px/.78 "Instrument Serif",Georgia,serif;letter-spacing:-.04em;color:var(--ink);align-self:flex-end;margin:auto 0 0;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.score .parts a:hover .pnum{transform:translateY(-6px)}
+.score .parts .lbl{order:-1;margin:0!important}
+.score .parts .prow{order:-1;margin-top:4px}
+.score .parts .prow b{font-size:20px}
+.phero{grid-template-columns:minmax(0,1fr) auto!important;align-items:end}
+.pbig{grid-column:2;grid-row:1;font:400 clamp(120px,16vw,210px)/.75 "Instrument Serif",Georgia,serif;color:transparent;-webkit-text-stroke:1px rgba(241,231,216,.35);letter-spacing:-.04em;user-select:none}
+@media(max-width:760px){.score .parts a{height:200px}.pnum{font-size:120px}.score .parts li{border-left:1px solid var(--line)}
+ .phero{grid-template-columns:minmax(0,1fr) auto!important}.pbig{grid-row:1;font-size:110px}.phtext{grid-row:1!important}}
 </style></head><body>
 <svg class="defs" width="0" height="0" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.8"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
 <div class="page">
