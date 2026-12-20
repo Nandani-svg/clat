@@ -25,6 +25,29 @@ T('Q3').v.push(['Mixture & alligation one shot', '2AcVWraGWEw', 5590, 'Law Prep 
 T('Q4').v.push(['Statistics in one shot (mean, median, mode)', 'HIJQTslEX6A', 2913, 'Adda247']);
 put('E6', [T('E6').v.find(v => v[1] === 'CQh6LD0hL-0')]); // grammar-only lecture before the 6-hour English marathon
 
+// Logical Reasoning was nearly all critical reasoning: split analytical (logical) reasoning into its own topics.
+// R8 keeps its id (saved ticks and the server's allowed list depend on it) and becomes the overview.
+const LPT = 'Law Prep Tutorial', PW = 'PW CLAT', LE = 'LegalEdge';
+const AR1 = ['Origin CLAT: Analytical Reasoning one shot (CLAT 2027)', 'V5VOVHP9I-Y', 22587];
+Object.assign(T('R8'), { t: 'Analytical reasoning: how CLAT asks it', sub: ['What the analytical part covers', 'How to approach an arrangement set', 'Which types come up most'],
+  v: [['Analytical reasoning: syllabus & strategy', '2c-d88aJglQ', 1220], AR1, ['CLAT 2026 Analytical Reasoning one shot', 'qPjQkLYw8u4', 11512]], q: 'CLAT analytical reasoning' });
+const lr = (id, t, sub, vids, q) => ({ id, s: 'R', t, sub, v: [...vids, AR1], q });
+D.TOP.splice(D.TOP.indexOf(T('R8')) + 1, 0,
+  lr('R9', 'Syllogisms', ['All / some / no statements', 'Venn-diagram method', 'Definite vs possible conclusions', 'Either–or cases'],
+    [['Syllogism: complete concept + questions', 'xJIhpasVktc', 3532, LPT], ['Syllogism one shot', 'gYCtX8x2_jA', 5551, PW]], 'CLAT syllogism'),
+  lr('R10', 'Seating arrangements & puzzles', ['Linear arrangement', 'Circular arrangement (facing in / out)', 'Square & rectangular tables', 'Floor & scheduling puzzles'],
+    [['Seating arrangement one shot', 'caUh9Kpf3Wc', 9458, LPT], ['Puzzles', 'nNMo1nmQVSo', 2251, PW]], 'CLAT seating arrangement'),
+  lr('R11', 'Blood relations', ['Family-tree method', 'Coded relations', 'Mixed relation puzzles'],
+    [['Blood relations: complete concept + questions', 'kQ9a7sooeso', 2775, LPT], ['Blood relation', 'c24gEI1iFQs', 2315, PW]], 'CLAT blood relations'),
+  lr('R12', 'Direction sense', ['Directions & turns', 'Shortest distance', 'Shadows at sunrise & sunset'],
+    [['Direction sense: complete concept + questions', 'vFOKVEGmmzY', 3775, LPT], ['Direction & distance', 'ct7zDYkyaoE', 2631, PW]], 'CLAT direction sense'),
+  lr('R13', 'Coding–decoding', ['Letter shifting', 'Number coding', 'Word & sentence coding'],
+    [['Coding & decoding: complete concept + questions', 'NBl3siiZ-wQ', 3275, LPT], ['Coding–decoding: ultimate revision', 'FB01F9fn_uY', 5275, LE]], 'CLAT coding decoding'),
+  lr('R14', 'Series', ['Number series', 'Letter & alphanumeric series', 'Missing term & wrong term'],
+    [['Alphabetical series', 'rE5nB1aRsfo', 1319, PW], ['Series and sequence', '12VQxj0xzc0', 3795, LE], ['Alphanumeric series tricks', 'MMVRmv1cuJU', 1311, LPT]], 'CLAT series reasoning'),
+  lr('R15', 'Ranking & ordering', ['Position from left and right', 'Ranks in a row or class', 'Ordering by height, age or marks'],
+    [['Ranking arrangement', 'zoi5fHsOHxg', 2414, PW], ['Ranking concepts', 'nnwznRXP7NU', 3750, LE]], 'CLAT ranking ordering'));
+
 // Past-paper videos were mislabelled; these are the verified titles.
 D.SECV = {
   E: [['RC & CR marathon (CLAT 2027)', 'VraL_D8mWlY', 24537]],

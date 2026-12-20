@@ -135,6 +135,9 @@ function drawDue(){
   $('days').textContent=d===1?'1 day to go':d+' days to go';
   $('duetxt').textContent='Exam expected Sunday 5 December 2027 (date not announced yet)';
 }
+// An installed app or a tab left open is never reloaded, so recount on return and every minute (it turns over at midnight).
+setInterval(drawDue,60e3);
+for(const ev of ['visibilitychange','focus','pageshow'])addEventListener(ev,()=>{if(!document.hidden){drawDue();drawPace()}});
 function showBoard(who){
   $('auth').hidden=true;$('board').hidden=false;$('facts').hidden=true;$('explore').hidden=true;document.body.classList.add('in');setCase(who);drawDue();
   $('tabs').hidden=!who;if(!who)showTab('syl');
