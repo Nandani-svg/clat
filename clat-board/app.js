@@ -874,11 +874,11 @@ function stTick(){
   clearTimeout(tickId);if(run)tickId=setTimeout(stTick,1000-(studied()%1000));
 }
 // Pop-out: an always-on-top mini window (Chrome/Edge desktop) that floats over YouTube or any other app.
-const PIPCSS=`*{box-sizing:border-box}body{margin:0;height:100vh;display:grid;place-items:center;background:#0d0d0c;color:#e8e3d7;font:500 11px "Instrument Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+const PIPCSS=`*{box-sizing:border-box}body{margin:0;height:100vh;display:grid;place-items:center;background:#0b0e1a;color:#f1e7d8;font:500 11px "Instrument Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .pp{display:flex;align-items:center;gap:14px;padding:0 14px;width:100%}.pp div{flex:1;display:flex;align-items:baseline;gap:10px}
 #pt{font:italic 400 36px/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;text-transform:none;font-variant-numeric:tabular-nums}
-span{color:#8b877e}
-button{font:500 11px "Instrument Sans",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0d0d0c;background:#e8e3d7;border:1px solid #e8e3d7;padding:9px 14px;cursor:pointer}
+span{color:#8e94aa}body.run #pt{color:#e8452c}
+button{font:500 11px "Instrument Sans",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#e8452c;border:1px solid #e8452c;padding:9px 14px;cursor:pointer}
 body.run button{background:transparent;color:#e8e3d7;border-color:#3a3934}`;
 async function popOut(){
   if(pip){pip.focus();return}

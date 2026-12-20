@@ -63,3 +63,7 @@ main{background:none;border:1px solid var(--line)}
 .brand,.kicker,.top nav,.top nav a{font-family:var(--mono)!important;font-weight:500!important;text-transform:uppercase;letter-spacing:.14em;font-size:12px!important;color:var(--ink)!important}
 .top nav .go{background:var(--ink)!important;color:var(--paper)!important}
 a{color:var(--ink)}
+/* colour, matching the board */
+:root{--paper:#0b0e1a;--sheet:#0f1322;--ink:#f1e7d8;--mute:#8e94aa;--line:#232a41;--acc:#e8452c}
+.top nav .go{background:var(--acc)!important;color:#fff!important}
+.kicker{color:var(--acc)!important}

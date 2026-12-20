@@ -14,7 +14,7 @@
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<meta name="theme-color" content="#0d0d0c">
+<meta name="theme-color" content="#0b0e1a">
 <meta name="apple-mobile-web-app-title" content="CLAT">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -720,6 +720,25 @@ body{font-family:"Instrument Sans",system-ui,sans-serif;font-size:16px;letter-sp
  .score .parts li{scroll-snap-align:start}
  .phero{grid-template-columns:minmax(0,1fr);gap:12px}.phimg{grid-column:1;grid-row:1;aspect-ratio:16/9}.phtext{grid-row:2}
 }
+/* colour: blue-peach duotone photography, blue-black ground, one vermilion accent for what matters */
+:root{--paper:#0b0e1a;--sheet:#0f1322;--ink:#f1e7d8;--mute:#8e94aa;--line:#232a41;--acc:#e8452c;--on-acc:#fff}
+.case{background:linear-gradient(90deg,rgba(11,14,26,.96) 18%,rgba(11,14,26,.55) 52%,rgba(11,14,26,.04)),url(img/justice.webp) right center/cover no-repeat;border-color:#1f2846}
+@media(max-width:700px){.case{background:linear-gradient(180deg,rgba(11,14,26,.08),rgba(11,14,26,.5) 45%,rgba(11,14,26,.97) 75%),url(img/justice-sm.webp) 72% top/auto 72% no-repeat,var(--paper)}}
+h1 .v{color:var(--acc)}
+.due b,.pfin mark{background:var(--acc);color:var(--on-acc)}
+.tabs button[aria-selected=true]{border-bottom-color:var(--acc)}
+.ringv .val{stroke:var(--acc)}
+.pbar i,.pmeter i{background:var(--acc)}
+.chk[aria-pressed=true] span{background:var(--acc)!important;border-color:var(--acc)!important;color:var(--on-acc)!important}
+.core,.pno{color:var(--acc)!important}
+.stamp{color:var(--acc);border-color:var(--acc)}
+.btn,.stbtn,.chips input:checked+label{background:var(--acc)!important;border-color:var(--acc)!important;color:var(--on-acc)!important}
+.studypill.run .stbtn{background:transparent!important;color:var(--ink)!important;border-color:var(--line)!important}
+.studypill.run .stdot{background:var(--acc)}.studypill.run .stt b{color:var(--acc)!important}
+.studypill{background:rgba(11,14,26,.94)}
+.pimg,.phimg{border-color:#1f2846}
+::selection{background:var(--acc);color:var(--on-acc)}
+a:hover .lt,summary:hover .name{color:#fff}
 </style></head><body>
 <svg class="defs" width="0" height="0" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.8"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
 <div class="page">
