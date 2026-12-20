@@ -699,6 +699,27 @@ body{font-family:"Instrument Sans",system-ui,sans-serif;font-size:16px;letter-sp
 .small .pct b{font:400 17px/1 "Instrument Serif",serif!important;font-style:italic}
 .big .pct span,.pleft span{font-family:"Instrument Sans",sans-serif;font-size:13px;letter-spacing:.02em}
 .meta,.lec .dur{font-variant-numeric:tabular-nums}
+/* part images: NOCTRA-style cards for progress, and a picture beside each part title */
+.score{display:grid!important;grid-template-columns:150px minmax(0,1fr);gap:28px;align-items:end}
+.score .big{width:150px;height:150px}.score .big .pct b{font-size:52px}
+.score .parts{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;width:100%}
+.score .parts a{display:grid;gap:6px;justify-items:stretch;padding:0;min-width:0;text-decoration:none;color:var(--ink)}
+.pimg{display:block;aspect-ratio:4/3;background:center/cover no-repeat #000;border:1px solid var(--line);filter:brightness(.82) contrast(1.05);transition:filter .35s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.score .parts a:hover .pimg,.score .parts a:focus-visible .pimg{filter:brightness(1.05) contrast(1.05);transform:translateY(-3px)}
+.pno{font:italic 400 15px/1 "Instrument Serif",serif;color:var(--mute);margin-top:4px}
+.score .parts .lbl{text-align:left;margin-top:-2px}
+.pbar{display:block;height:1px;background:var(--line)}.pbar i{display:block;height:100%;width:0;background:var(--ink);transition:width .9s cubic-bezier(.3,.7,.2,1)}
+.prow{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.prow b{font:italic 400 18px/1 "Instrument Serif",serif}
+.score .parts .sub{margin:0!important;display:block!important;font-size:12.5px}
+.phero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px;align-items:end;margin-bottom:6px}
+.phimg{order:2;aspect-ratio:4/3;background:center/cover no-repeat #000;border:1px solid var(--line);filter:brightness(.85)}
+.phtext{grid-column:1;grid-row:1;align-self:end}.phtext .pmeta{margin:8px 0 0}.phimg{grid-column:2;grid-row:1}
+@media(max-width:760px){
+ .score{grid-template-columns:minmax(0,1fr);gap:20px;justify-items:start}
+ .score .parts{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:42%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+ .score .parts li{scroll-snap-align:start}
+ .phero{grid-template-columns:minmax(0,1fr);gap:12px}.phimg{grid-column:1;grid-row:1;aspect-ratio:16/9}.phtext{grid-row:2}
+}
 </style></head><body>
 <svg class="defs" width="0" height="0" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.8"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
 <div class="page">

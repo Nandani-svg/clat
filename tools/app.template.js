@@ -38,7 +38,7 @@ function render(){
   app.innerHTML=Object.keys(SEC).map(s=>{
     const l=inSec(s).filter(t=>(!hide||!fin(t))&&match(t,q));
     if(!l.length)return'';
-    return`<section class="part" id="sec-${s}"><div class="phead"><span class="rn">${PART[s]}</span><h2>${esc(SEC[s][0])}</h2><span class="ct">${inSec(s).filter(fin).length} of ${plural(inSec(s).length,'topic')} done</span></div><p class="pmeta">${esc(SEC[s][1].replace(/ · /g,', '))}</p>
+    return`<section class="part" id="sec-${s}"><div class="phero"><div class="phimg" style="background-image:url(img/part-${s.toLowerCase()}.webp)" aria-hidden="true"></div><div class="phtext"><div class="phead"><span class="rn">${PART[s]}</span><h2>${esc(SEC[s][0])}</h2><span class="ct">${inSec(s).filter(fin).length} of ${plural(inSec(s).length,'topic')} done</span></div><p class="pmeta">${esc(SEC[s][1].replace(/ · /g,', '))}</p></div></div>
     ${l.map(t=>`<div class="topic ${fin(t)?'done':''} ${justStamped===t.id?'shake':''}"><button class="chk box" data-t="${t.id}" aria-pressed="${fin(t)}" aria-label="Finished: ${esc(t.t)}"><span>${CHECK}</span></button>
     <details data-id="${t.id}" ${open.has(t.id)||q?'open':''}><summary><span class="code">${code(t.id)}</span><span class="name">${hl(t.t,q)}</span>${fin(t)?`<span class="stamp ${justStamped===t.id?'thump':''}" aria-hidden="true"><b>DONE</b><i>${stampDate(S.done[t.id])}</i></span>`:''}<span class="meta">${metaOf(t)}</span></summary>
     <div class="body"><div class="covers"><div class="field">Covers</div><ul>${t.sub.map(x=>`<li>${hl(x,q)}</li>`).join('')}</ul></div>
@@ -237,7 +237,7 @@ function drawScore(){
   const el=$('score');
   if(!scoreBuilt){
     el.innerHTML=`<div class="big">${ringSvg(168,14)}<div class="pct"><b id="pall">0%</b><span>of the syllabus</span></div></div>
-    <ul class="parts">${Object.keys(SEC).map(s=>`<li><a href="#sec-${s}"><span class="small">${ringSvg(72,8)}<span class="pct"><b data-p="${s}">0%</b></span></span><span class="lbl">${SHORT[s]||esc(SEC[s][0])}</span><span class="sub" data-n="${s}"></span></a></li>`).join('')}</ul>`;
+    <ul class="parts">${Object.keys(SEC).map((s,i)=>`<li><a href="#sec-${s}"><span class="pimg" style="background-image:url(img/part-${s.toLowerCase()}.webp)"></span><span class="pno">0${i+1}</span><span class="lbl">${SHORT[s]||esc(SEC[s][0])}</span><span class="pbar"><i data-b="${s}"></i></span><span class="prow"><span class="sub" data-n="${s}"></span><b data-p="${s}">0%</b></span></a></li>`).join('')}</ul>`;
     scoreBuilt=true;
   }
   const pct=(a,b)=>b?Math.round(a/b*100):0;
@@ -247,7 +247,7 @@ function drawScore(){
   requestAnimationFrame(()=>{
     set(el.querySelector('.big .val'),all);$('pall').textContent=all+'%';
     for(const s of Object.keys(SEC)){const ts=inSec(s),d=ts.filter(fin).length,p=pct(d,ts.length);
-      const a=el.querySelector(`[data-p="${s}"]`);set(a.closest('.small').querySelector('.val'),p);a.textContent=p+'%';
+      el.querySelector(`[data-b="${s}"]`).style.width=p+'%';el.querySelector(`[data-p="${s}"]`).textContent=p+'%';
       el.querySelector(`[data-n="${s}"]`).textContent=`${d} of ${ts.length}`;}
     el.querySelector('.big').setAttribute('aria-label',`${all}% of the syllabus done`);
   });
